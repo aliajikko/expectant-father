@@ -193,6 +193,8 @@ textarea:focus,input:focus,button:focus-visible{outline:3px solid var(--lavender
 .namecol .n .keep{color:var(--sage)}
 .nameform{display:grid;grid-template-columns:1fr auto;gap:6px}
 .ioform{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#sync-key{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;letter-spacing:.02em}
+.sync-status{font-weight:600}
 .checkin .q{display:grid;grid-template-columns:1fr;gap:6px;padding:8px 0;border-top:1px solid var(--line)}
 .checkin .q:first-child{border-top:0}
 .checkin .scale{grid-template-columns:repeat(4,1fr)}
@@ -729,9 +731,22 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
       <div class="stack" id="ask-list"></div>
     </div>
 
+    <div class="card stack" id="sync-card">
+      <h3>Cloud copy</h3>
+      <p class="small muted">Optional. With sync on, every change is saved to your own Cloudflare space and comes back on any phone that has the same key. The key is the only thing that unlocks it, so keep it in your notes.</p>
+      <p class="small sync-status" id="sync-status"></p>
+      <input type="text" id="sync-key" placeholder="Sync key" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Sync key">
+      <div class="ioform">
+        <button type="button" class="btn small ghost" id="sync-newkey">New key</button>
+        <button type="button" class="btn small ghost" id="sync-copykey">Copy key</button>
+        <button type="button" class="btn small" id="sync-toggle">Turn sync on</button>
+        <button type="button" class="btn small ghost" id="sync-now">Sync now</button>
+      </div>
+    </div>
+
     <div class="card stack">
       <h3>Backup</h3>
-      <p class="small muted">Everything here lives on this phone. Copy the backup text somewhere safe now and then, and paste it back to restore.</p>
+      <p class="small muted">Everything here lives on this phone, plus the cloud copy if sync is on. Copy the backup text somewhere safe now and then, and paste it back to restore.</p>
       <div class="ioform">
         <button type="button" class="btn small ghost" id="export-btn">Copy backup</button>
         <button type="button" class="btn small ghost" id="import-btn">Restore from paste</button>
@@ -763,8 +778,12 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
   var KEYS = ["lmp","checks","reads","lessons","appts","answers","herday","checkins","kicks","contractions","names","photos","screen","lesson","tool","log"];
   var store = {
     get: function(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
-    set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+    set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} if (SYNC_KEYS.indexOf(k) >= 0 && !syncApplying) touched(); }
   };
+  var SYNC_URL = "https://father-sync.ali-ajeel-rasheed.workers.dev/";
+  var SYNC_KEYS = ["lmp","checks","reads","lessons","appts","answers","herday","checkins","kicks","contractions","names","photos"];
+  var syncApplying = false, syncT = null, syncStamp = 0, syncLastPull = 0;
+  function touched(){ syncStamp = Date.now(); try { localStorage.setItem("father-synct", String(syncStamp)); } catch(e){} schedulePush(); }
   function parse(s){ var p = s.split("-"); return new Date(p[0], p[1]-1, p[2]); }
   function addDays(d, n){ var x = new Date(d); x.setDate(x.getDate()+n); return x; }
   function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
@@ -1200,6 +1219,61 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     try { var obj = JSON.parse(el("io-text").value); if (!obj || typeof obj!=="object") throw 0; KEYS.forEach(function(k){ if (obj[k]!==undefined) store.set(k, obj[k]); }); el("io-msg").textContent="Restored. Reloading."; setTimeout(function(){ location.reload(); }, 600); }
     catch(e){ el("io-msg").textContent="That is not a backup from this app."; }
   });
+
+  // ---------- cloud copy ----------
+  var sync = store.get("father-sync", { key: "", on: false, last: 0 });
+  try { syncStamp = parseInt(localStorage.getItem("father-synct") || "0", 10) || 0; } catch(e){}
+  function syncSave(){ store.set("father-sync", sync); }
+  function syncOn(){ return sync.on && /^[A-Za-z0-9_-]{32,80}$/.test(sync.key); }
+  function syncMsg(t){ el("sync-status").textContent = t; }
+  function syncUI(){
+    el("sync-key").value = sync.key; el("sync-toggle").textContent = sync.on ? "Turn sync off" : "Turn sync on";
+    el("sync-now").disabled = !syncOn();
+    if (!sync.on) syncMsg("Sync is off. Your data is only on this phone.");
+    else if (sync.last) syncMsg("Sync is on. Last saved to the cloud "+hhmm(sync.last)+".");
+    else syncMsg("Sync is on.");
+  }
+  function newKey(){ var a = new Uint8Array(32); crypto.getRandomValues(a); var s = ""; for (var i=0;i<a.length;i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+  function syncCall(method, body){
+    return fetch(SYNC_URL, { method: method, headers: { "Authorization": "Bearer "+sync.key, "Content-Type": "application/json" }, body: body, cache: "no-store", keepalive: method==="PUT" && !!body && body.length < 60000 })
+      .then(function(r){ if (!r.ok) throw new Error(r.status===403 ? "This key does not match the one that owns the cloud copy." : "The cloud replied "+r.status+"."); return method==="GET" ? r.json() : null; });
+  }
+  function snapshot(){ var d = {}; SYNC_KEYS.forEach(function(k){ var v = store.get(k, null); if (v !== null) d[k] = v; }); return JSON.stringify({ _t: syncStamp, app: "father", data: d }); }
+  function schedulePush(){ if (!syncOn()) return; clearTimeout(syncT); syncT = setTimeout(push, 1500); }
+  function push(){
+    if (!syncOn()) return Promise.resolve(); clearTimeout(syncT); syncT = null;
+    return syncCall("PUT", snapshot()).then(function(){ sync.last = Date.now(); syncSave(); syncUI(); }, function(e){ syncMsg("Could not save to the cloud. "+e.message+" It will try again on the next change."); });
+  }
+  function applyRemote(remote){
+    syncApplying = true;
+    try { SYNC_KEYS.forEach(function(k){ if (remote.data[k] !== undefined) store.set(k, remote.data[k]); else try { localStorage.removeItem(k); } catch(e){} }); } finally { syncApplying = false; }
+    syncStamp = remote._t; try { localStorage.setItem("father-synct", String(syncStamp)); } catch(e){}
+    sync.last = Date.now(); syncSave(); syncMsg("Newer data came from the cloud. Reloading."); setTimeout(function(){ location.reload(); }, 600);
+  }
+  function pull(manual, enabling){
+    if (!syncOn()) return Promise.resolve(); syncLastPull = Date.now(); if (manual) syncMsg("Checking the cloud.");
+    return syncCall("GET").then(function(remote){
+      if (!remote || !remote.data) return push();
+      if (enabling && JSON.stringify(remote.data) !== JSON.stringify(JSON.parse(snapshot()).data)){
+        if (confirm("The cloud already has a copy. Use the cloud copy on this phone? Cancel keeps what is on this phone and replaces the cloud copy with it.")) return applyRemote(remote);
+        return push();
+      }
+      if (remote._t > syncStamp) return applyRemote(remote);
+      if (syncStamp > remote._t) return push();
+      sync.last = Date.now(); syncSave(); syncUI();
+    }, function(e){ syncMsg("Could not reach the cloud. "+e.message); });
+  }
+  el("sync-newkey").addEventListener("click", function(){ if (sync.key && !confirm("Make a new key? The old one stops working on this phone. If the cloud copy belongs to the old key, it stays there.")) return; sync.key = newKey(); sync.on = false; sync.last = 0; syncSave(); syncUI(); syncMsg("New key made. Copy it into your notes, then turn sync on."); });
+  el("sync-copykey").addEventListener("click", function(){ if (!sync.key) { syncMsg("No key yet. Make one first."); return; } try { navigator.clipboard.writeText(sync.key).then(function(){ syncMsg("Key copied. Paste it into a note you will not lose."); }, function(){ el("sync-key").select(); syncMsg("Select the key and copy it."); }); } catch(e){ el("sync-key").select(); syncMsg("Select the key and copy it."); } });
+  el("sync-key").addEventListener("change", function(){ var v = el("sync-key").value.trim(); if (v !== sync.key){ sync.key = v; sync.on = false; sync.last = 0; syncSave(); syncUI(); } });
+  el("sync-toggle").addEventListener("click", function(){
+    if (sync.on){ sync.on = false; syncSave(); syncUI(); return; }
+    var v = el("sync-key").value.trim(); if (!/^[A-Za-z0-9_-]{32,80}$/.test(v)) { syncMsg("Make a key first, or paste the key from your other phone."); return; }
+    sync.key = v; sync.on = true; syncSave(); syncUI(); pull(true, true);
+  });
+  el("sync-now").addEventListener("click", function(){ pull(true); });
+  document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible" && syncOn() && Date.now() - syncLastPull > 60000) pull(false); });
+  syncUI(); if (syncOn()) pull(false);
 
   // ---------- subnavs ----------
   function showSub(prefix, name, storeKey){
