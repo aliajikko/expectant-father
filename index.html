@@ -432,6 +432,8 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
 
     <button type="button" class="up goto" data-goto="tools:sos"><span class="ic warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M12 18.5v.5"/></svg></span><span class="t"><b>Emergency card</b><small id="sos-row-sub">Numbers to call, and when to call</small></span><span class="chev">&#8250;</span></button>
 
+    <div class="card stack" id="week-card" hidden style="gap:6px"><span class="eyebrow" id="week-eyebrow"></span><p id="week-line"></p><p class="small muted">From the NHS week-by-week guide. Timings are typical, and babies differ.</p></div>
+
     <div class="stack" id="coming-up"></div>
 
     <div class="tint blush stack" id="herday-today">
@@ -1029,8 +1031,8 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
 
     <div class="card stack">
       <h3>About</h3>
-      <p class="small muted">Built from Brott and Ash Rudick, <em>The Expectant Father</em>, 5th edition, as summarised in the vault. Strong on the father's side, written for the United States, and loose with some figures. The most clearly US-only material has been taken out, and where the book is wrong or dated, that is marked. None of this replaces her doctor.</p>
-      <p class="small muted">Version 8, November 2026.</p>
+      <p class="small muted">Built from Brott and Ash Rudick, <em>The Expectant Father</em>, 5th edition, as summarised in the vault. Strong on the father's side, written for the United States, and loose with some figures. The most clearly US-only material has been taken out, and where the book is wrong or dated, that is marked. The weekly line about the baby comes from the NHS week-by-week guide. None of this replaces her doctor.</p>
+      <p class="small muted">Version 9, November 2026.</p>
     </div>
   </section>
 </div>
@@ -1109,6 +1111,48 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
   var today = new Date(); today.setHours(0,0,0,0);
   var READS = (window.READS || []);
 
+  // One line on the baby for each week, 4 to 41, from the NHS week-by-week guide as summarised on the wiki page Pregnancy Week by Week.
+  // Weeks are completed weeks, the way the rest of the app counts. No lengths are shown: the guide changes how it measures at week 20.
+  var WEEKLY = {
+    4:"The embryo is about 2 mm long and sits in a fluid-filled sac, fed by a tiny yolk sac until the placenta develops.",
+    5:"The spinal cord and brain are taking shape fast, and the heart begins to form and gives its first beats around now.",
+    6:"Small buds appear that will grow into arms and legs, and shallow dents mark the place of the future ears.",
+    7:"The brain is outpacing the body in growth, so the forehead is large, and cartilage is forming in the limb buds as the start of bone.",
+    8:"The head starts to uncurl, the arms and legs are lengthening, and around now the embryo is called a fetus.",
+    9:"The face now has eyelids, a mouth and a tongue with taste buds, and all the major organs are developing.",
+    10:"The baby moves in small jerks that a scan can show, and the jaw already holds miniature milk teeth.",
+    11:"The toes and fingers are separating, small fingernails have appeared, and the baby kicks although it is too early to feel it.",
+    12:"The organs and muscles have grown, soft tissue in the skeleton is turning to bone, and an ultrasound scan can now detect the heartbeat.",
+    13:"Movements are turning from random jerks into something more deliberate, and thumb sucking may begin, which trains the reflex needed for feeding.",
+    14:"The baby swallows small amounts of amniotic fluid, and the kidneys pass it back out as urine.",
+    15:"The baby starts to hear around now, the eyes are sensitive to light, and eyebrows and eyelashes are starting to grow.",
+    16:"The developing nervous system lets the baby move its arms and legs, make fists and pull faces, although the expressions are random.",
+    17:"The baby can move its eyes behind closed lids, react to loud noises, and open and close its mouth.",
+    18:"Reflexes for sucking and swallowing are forming, hearing and touch are developing, and the baby wriggles and moves its limbs a lot.",
+    19:"The second set of teeth, the adult ones, begins to form behind the first, and the baby is gaining weight.",
+    20:"A white greasy layer called vernix now covers the skin, and the baby is more active each day.",
+    21:"The baby now weighs more than the placenta and can hear voices and other sounds from outside the womb.",
+    22:"The lungs are developing, the baby practises breathing, and the taste buds are forming.",
+    23:"The arms and legs are now in proportion, and the baby practises breathing and is developing a rhythm of sleep and wakefulness.",
+    24:"The body is in proportion, and a baby born now has a chance of surviving with care in a neonatal unit.",
+    25:"The baby is very active, a loud noise can make it jump and kick, and its hiccups can sometimes be felt.",
+    26:"The eyes open for the first time around now, and the baby will then learn to blink.",
+    27:"The lungs are now able to breathe, and fat is smoothing out the wrinkled skin.",
+    28:"The heart rate has slowed to about 140 beats a minute, which is still much faster than an adult's.",
+    29:"The baby is fully formed and will spend the coming weeks maturing its organs and gaining fat.",
+    30:"The eyes can now focus, and vision keeps developing before and after birth.",
+    31:"The baby is very active, sucks its fingers and is starting to recognise voices from outside the womb.",
+    32:"The baby is fully formed and probably head down, and the main job left is gaining weight.",
+    33:"The bones are hardening, except the skull bones, which stay soft and separate to ease the birth.",
+    34:"The baby is curled up with its legs bent towards the chest, with little room but still shifting around.",
+    35:"The baby is filling out with fat that will help it hold a steady temperature after birth, and it should still be moving as much as before.",
+    36:"The lungs have probably matured enough to work unaided after birth, and the baby is able to suck and to digest breast milk.",
+    37:"The baby is now full term and tries out facial expressions, frowns and smiles included, which are random.",
+    38:"Most of the soft body hair has gone, and the bowels are storing meconium, which becomes the first stool after birth.",
+    39:"The skin has grown a tougher layer that protects the organs and helps the baby control its temperature.",
+    40:"Space is tight, but the baby should still be moving in its usual pattern.",
+    41:"Rapid growth is over, the average baby weighs about 3 to 4 kg, and it is mature enough to live outside the womb."
+  };
   var FRUIT = {
     1:{name:"a poppy seed", dim:"just settling in", c:"#c9b8d8"}, 2:{name:"an almond", dim:"heart beating", c:"#d8b89a"},
     3:{name:"a lime", dim:"5 to 8 cm", c:"#b6d7a8"}, 4:{name:"an avocado", dim:"10 to 13 cm", c:"#9ec79a"},
@@ -1921,6 +1965,11 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     }); });
   }
   function centreStrip(){ var st = el("month-strip"), b = st.querySelector('[aria-pressed="true"]'); if (b) st.scrollLeft = b.offsetLeft - (st.clientWidth - b.offsetWidth)/2; }
+  function weeksHTML(mm){
+    var nowWeek = Math.floor(Math.floor((today - lmp)/86400000)/7), rows = [];
+    for (var wk = mm.w[0]; wk <= mm.w[1]; wk++){ if (WEEKLY[wk]) rows.push('<div class="kd'+(wk === nowWeek ? ' next' : wk < nowWeek ? ' past' : '')+'"><div class="d">Week '+wk+'<span>'+fmt(weekStart(lmp,wk))+'</span></div><div>'+esc(WEEKLY[wk])+'</div></div>'); }
+    return rows.length ? '<details class="fold"><summary><div class="t"><h3>Week by week</h3><span class="small muted">'+W("The baby","The hatchling")+', from the NHS guide</span></div><span class="chev">›</span></summary><div class="body"><div class="keydates">'+rows.join("")+'</div><p class="small muted">Timings are typical, and babies differ.</p></div></details>' : "";
+  }
   function renderMonthPanel(){
     var box = el("month-panel");
     if (selMonth === "birth"){ box.innerHTML = '<div class="card stack"><span class="eyebrow">Around '+fmt(weekStart(lmp,37))+' to '+fmt(weekStart(lmp,41))+'</span><h2>Labour and birth</h2><p>Real versus false labour, your job in each stage, a C-section and the emergency-birth steps are in Lesson 4. The contraction timer is under Tools.</p><div class="row"><button type="button" class="btn small goto" data-goto="learn:labour">Open lesson 4</button><button type="button" class="btn small ghost goto" data-goto="tools:contractions">Contraction timer</button></div></div>'; bindGotos(); return; }
@@ -1931,6 +1980,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     var mr = readsForMonth(mm.n).filter(function(r){ return r.months; });
     box.innerHTML = '<div class="mhead"><div class="mfruit">'+stageHTML(mm.n)+'</div><div class="stack" style="gap:4px;align-items:flex-start;min-width:0">'+pill+'<h2>'+esc(mm.title)+'</h2><p class="small muted">Month '+mm.n+', '+fmt(start)+' to '+fmt(end)+'. As big as '+esc(f.name)+'.</p></div></div>'
       + '<div class="facets">'+facetsHTML(mm)+'</div>'
+      + weeksHTML(mm)
       + (mm.todo.length ? '<div class="tint butter stack"><h3>To do</h3><ul class="check" id="panel-check"></ul></div>' : '')
       + (mr.length ? '<details class="fold"><summary><div class="t"><h3>Reads for this month</h3><span class="small muted">'+mr.length+' from the book</span></div><span class="chev">›</span></summary><div class="body"><div class="readlist">'+mr.map(readItemHTML).join("")+'</div></div></details>' : '');
     if (mm.todo.length) checklist(el("panel-check"), mm.todo, "m"+mm.n);
@@ -1948,6 +1998,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     el("h-size").textContent = "As big as "+f.name; el("h-dim").textContent = f.dim.charAt(0).toUpperCase()+f.dim.slice(1);
     el("h-due").textContent = W("Due about ","Hatch window \u00b7 ")+fmtY(due);
     el("fruit").innerHTML = stageHTML(m.n);
+    el("week-card").hidden = !WEEKLY[week]; if (WEEKLY[week]){ el("week-eyebrow").textContent = W("The baby, around week ","The hatchling, around week ")+week; el("week-line").textContent = WEEKLY[week]; }
     var pct = Math.max(0, Math.min(100, Math.round(days/280*100))); el("ring").style.setProperty("--p", pct); el("p-pct").textContent = pct+"%";
     el("s-days").textContent = Math.max(0,toDue); el("s-weeks").textContent = Math.max(0, Math.ceil(toDue/7));
     el("month-title").textContent = W("This month: ","This phase: ")+m.title.toLowerCase();

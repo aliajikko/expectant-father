@@ -1,4 +1,4 @@
-const CACHE = "father-v9";
+const CACHE = "father-v10";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./reads.js", "./apple-touch-icon.png", "./fruit-1.webp", "./fruit-2.webp", "./fruit-3.webp", "./fruit-4.webp", "./fruit-5.webp", "./fruit-6.webp", "./fruit-7.webp", "./fruit-8.webp", "./fruit-9.webp", "./icon-192.png", "./icon-512.png", "./mark.webp", "./raptor-1-anim.webp", "./raptor-1.webp", "./raptor-2-anim.webp", "./raptor-2.webp", "./raptor-3-anim.webp", "./raptor-3.webp", "./raptor-4-anim.webp", "./raptor-4.webp", "./raptor-5-anim.webp", "./raptor-5.webp", "./raptor-6-anim.webp", "./raptor-6.webp", "./raptor-7-anim.webp", "./raptor-7.webp", "./raptor-8-anim.webp", "./raptor-8.webp", "./raptor-9-anim.webp", "./raptor-9.webp", "./raptor-mama.webp", "./raptor-mark.webp"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: "reload" }))))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
