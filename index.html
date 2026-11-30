@@ -294,7 +294,7 @@ textarea{min-height:64px;resize:vertical}
 
 /* medicines, movement, notes, appearance */
 .meds{display:flex;flex-direction:column}
-.med{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.med{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .med:first-child{border-top:0}
 .med .t{min-width:0;display:flex;flex-direction:column}
 .med .t b{font-weight:600;line-height:1.3;overflow-wrap:anywhere}
@@ -320,6 +320,28 @@ textarea{min-height:64px;resize:vertical}
 .look .sw i{width:14px;height:14px;border-radius:50%;display:block}
 .look .aa{font-size:1.3rem;line-height:1;font-weight:600}
 .top .acts{display:flex;gap:8px}
+#save-warn{margin-bottom:14px}
+.ic.warn{background:var(--warn-soft);color:var(--warn)}
+.appt.open{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);font:inherit;color:inherit;cursor:pointer;align-items:center}
+.appt.open:first-child{border-top:0}
+.appt.open small{display:block;color:var(--muted);font-size:.84rem;line-height:1.35;overflow-wrap:anywhere}
+.qrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.qrow:first-child{border-top:0}
+.qrow span{overflow-wrap:anywhere}
+.qrow .tick:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.only-open .ask.answered{display:none}
+#log-appts.in-visit > .backbar{display:none}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.sos{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sos:first-child{border-top:0}
+.sos .t{min-width:0;display:flex;flex-direction:column}
+.sos .t b{font-weight:600;overflow-wrap:anywhere}
+.sos .num{font-family:var(--display);font-weight:600;font-size:1.15rem;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.sos a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.facts dt{color:var(--muted);font-weight:600;font-size:.9rem} .facts dd{margin:0;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:360px){.two{grid-template-columns:1fr}}
 
 /* tab bar */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none}
@@ -338,6 +360,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
 <script>(function(){try{var l=JSON.parse(localStorage.getItem("father-look")||"{}"),r=document.documentElement;if(l.c&&l.c!=="sand")r.setAttribute("data-look",l.c);if(l.f&&l.f!=="clean")r.setAttribute("data-font",l.f);}catch(e){}})();</script>
 
 <div class="wrap">
+  <div class="callout" id="save-warn" role="alert" hidden><strong>Not saved.</strong> This phone's storage is full, so the last change was not kept. Remove a few bump photos, then make the change again. <button type="button" class="btn small ghost goto" data-goto="log:photos" style="margin-top:8px">Open bump photos</button></div>
 
   <!-- TODAY -->
   <section id="screen-today" class="screen" aria-labelledby="today-h">
@@ -363,6 +386,8 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
       <p class="hero-due small" id="h-due"></p>
     </div>
 
+    <button type="button" class="up goto" data-goto="tools:sos"><span class="ic warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M12 18.5v.5"/></svg></span><span class="t"><b>Emergency card</b><small id="sos-row-sub">Numbers to call, and when to call</small></span><span class="chev">&#8250;</span></button>
+
     <div class="stack" id="coming-up"></div>
 
     <div class="tint blush stack" id="herday-today">
@@ -378,6 +403,8 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
         <p class="small muted" id="herday-note"></p>
         <button type="button" class="linkbtn" id="herday-done" hidden>Done</button>
       </div>
+      <!-- Outside the folding block on purpose: it stays in reach after the three answers are in. -->
+      <div class="field"><span class="l">Moved today</span><div class="scale three" data-move><button type="button" data-v="15">15 min</button><button type="button" data-v="30">30 min</button><button type="button" data-v="45">45 plus</button></div></div>
     </div>
 
     <div class="read" id="read-card">
@@ -401,7 +428,6 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
 
     <details id="month-fold"><summary><div class="t"><span class="eyebrow" id="month-label"></span><h3 id="month-title"></h3></div><span class="chev">&#8250;</span></summary><div class="body"><div class="facets" id="today-facets"></div><button type="button" class="btn small ghost goto" data-goto="timeline:" style="align-self:flex-start">Open the journey</button></div></details>
 
-    <details class="callout" id="doctor-fold"><summary><div class="t"><strong>When to call the doctor the same day</strong></div><span class="chev">&#8250;</span></summary><div class="body"><p>Bleeding, sharp or severe abdominal pain, severe headache or blurred vision, fever, waters breaking early, or the baby moving noticeably less. This is general guidance. The book has no danger-sign list, so ask for the hospital's own and note it under Ask the doctor.</p><button type="button" class="btn small ghost goto" data-goto="log:ask" style="align-self:flex-start">Ask the doctor</button></div></details>
   </section>
 
   <!-- JOURNEY -->
@@ -532,7 +558,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     </div>
 
     <div id="lesson-labour" class="stack lesson-pane hidden">
-      <div class="callout soft">Full term for this pregnancy starts around <strong id="fullterm-inline"></strong>. Whether you will be allowed in the delivery room and in theatre here, and what pain relief is on offer, are questions under Ask.</div>
+      <div class="callout soft">Full term for this pregnancy starts around <strong id="fullterm-inline"></strong>. Whether you will be allowed in the delivery room and in theatre here, and what pain relief is on offer, are questions under Visits.</div>
       <div class="card stack">
         <h3>Before it starts</h3>
         <ul>
@@ -685,13 +711,17 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
   <!-- TOOLS -->
   <section id="screen-tools" class="screen hidden" aria-labelledby="tools-h">
     <div class="hub" id="tool-hub">
-      <header class="top"><div><span class="eyebrow">Tools</span><h1 id="tools-h">Four things to have ready</h1></div></header>
+      <header class="top"><div><span class="eyebrow">Tools</span><h1 id="tools-h">What you need now</h1></div></header>
       <div class="tiles" id="tool-nav">
-        <button type="button" class="tile" data-tool="kicks"><span class="ic mint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="11.5" cy="15" rx="4" ry="5.5"/><circle cx="7" cy="7.5" r="1.1"/><circle cx="10" cy="5.5" r="1.2"/><circle cx="13.5" cy="5.5" r="1.3"/><circle cx="16.8" cy="7.6" r="1.5"/></svg></span><b>Kick counter</b><small id="st-kicks"></small></button>
-        <button type="button" class="tile" data-tool="contractions"><span class="ic blush"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 13V9M10 3h4"/></svg></span><b>Contraction timer</b><small id="st-contractions"></small></button>
+        <button type="button" class="tile" data-tool="sos"><span class="ic warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M12 18.5v.5"/></svg></span><b>Emergency card</b><small id="st-sos"></small></button>
+        <button type="button" class="tile" data-tool="kicks" data-from="18"><span class="ic mint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="11.5" cy="15" rx="4" ry="5.5"/><circle cx="7" cy="7.5" r="1.1"/><circle cx="10" cy="5.5" r="1.2"/><circle cx="13.5" cy="5.5" r="1.3"/><circle cx="16.8" cy="7.6" r="1.5"/></svg></span><b>Kick counter</b><small id="st-kicks"></small></button>
+        <button type="button" class="tile" data-tool="contractions" data-from="32"><span class="ic blush"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 13V9M10 3h4"/></svg></span><b>Contraction timer</b><small id="st-contractions"></small></button>
         <button type="button" class="tile" data-tool="names"><span class="ic lavender"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V5h7l9 9-7 7z"/><circle cx="8.5" cy="9.5" r="1.3"/></svg></span><b>Names</b><small id="st-names"></small></button>
-        <button type="button" class="tile" data-tool="bag"><span class="ic butter"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="12" rx="2.5"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><b>Hospital bag</b><small id="st-bag"></small></button>
+        <button type="button" class="tile" data-tool="bag" data-from="23"><span class="ic butter"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="12" rx="2.5"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><b>Hospital bag</b><small id="st-bag"></small></button>
+        <button type="button" class="tile" data-tool="gear" data-from="23"><span class="ic mint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/><path d="M9.5 13l1.8 1.8 3.4-3.6"/></svg></span><b>Gear list</b><small id="st-gear"></small></button>
       </div>
+      <p class="small muted" id="tool-later"></p>
+      <button type="button" class="linkbtn" id="tool-all">Show all tools</button>
     </div>
 
     <div id="tool-kicks" class="stack tool-pane hidden">
@@ -743,6 +773,28 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
       </div>
     </div>
 
+    <div id="tool-sos" class="stack tool-pane hidden">
+      <div class="card stack"><div id="sos-view"></div></div>
+      <div class="callout"><strong>Call the doctor the same day for</strong><p style="margin-top:6px">Bleeding, sharp or severe abdominal pain, severe headache or blurred vision, fever, waters breaking early, or the baby moving noticeably less. This is general guidance. The book has no danger-sign list, so ask for the hospital's own and note it under the first question in Visits.</p><div id="sos-own" class="stack" style="margin-top:10px" hidden></div></div>
+      <details class="fold" id="sos-edit"><summary><div class="t"><h3>Numbers and her details</h3></div><span class="chev">&#8250;</span></summary><div class="body">
+        <p class="small muted">Fill this in now, not at 2 am. It stays on this phone and in your cloud copy.</p>
+        <div class="two"><label class="small muted">Hospital<input type="text" data-sos="c0l" placeholder="Hospital name"></label><label class="small muted">Number<input type="text" inputmode="tel" data-sos="c0n" placeholder="Emergency line"></label></div>
+        <div class="two"><label class="small muted">Doctor<input type="text" data-sos="c1l" placeholder="Doctor's name"></label><label class="small muted">Number<input type="text" inputmode="tel" data-sos="c1n"></label></div>
+        <div class="two"><label class="small muted">Someone to drive or help<input type="text" data-sos="c2l" placeholder="Name"></label><label class="small muted">Number<input type="text" inputmode="tel" data-sos="c2n"></label></div>
+        <div class="two"><label class="small muted">Her blood group<input type="text" data-sos="blood"></label><label class="small muted">Her hospital number<input type="text" data-sos="reg"></label></div>
+        <label class="small muted">Allergies and conditions the staff should know<input type="text" data-sos="allergy"></label>
+        <label class="small muted">Anything else, such as which entrance at night<input type="text" data-sos="note"></label>
+      </div></details>
+    </div>
+
+    <div id="tool-gear" class="stack tool-pane hidden">
+      <p class="small muted">From the book's gear chapter. Newborn sizes are outgrown in weeks, so buy few and borrow what you can. Tick as you get each one.</p>
+      <div class="card stack"><h3>Sleep</h3><ul class="check" id="gear-sleep"></ul></div>
+      <div class="card stack"><h3>Changing and care</h3><ul class="check" id="gear-care"></ul></div>
+      <div class="card stack"><h3>Clothes</h3><ul class="check" id="gear-clothes"></ul></div>
+      <div class="card stack"><h3>Out and about, and bathing</h3><ul class="check" id="gear-out"></ul></div>
+    </div>
+
     <div id="tool-bag" class="stack tool-pane hidden">
       <p class="small muted">Packed by month 8. Tick as you pack.</p>
       <div class="card stack"><h3>For her</h3><ul class="check" id="bag-her"></ul></div>
@@ -759,12 +811,10 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
       <div class="tiles" id="log-nav">
         <button type="button" class="tile" data-log="her"><span class="ic blush"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><b>Her day</b><small id="st-her"></small></button>
         <button type="button" class="tile" data-log="you"><span class="ic mint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 14q3 2.6 6 0"/><path d="M9 10h.01M15 10h.01"/></svg></span><b>Your check-in</b><small id="st-you"></small></button>
-        <button type="button" class="tile" data-log="appts"><span class="ic lavender"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><b>Appointments</b><small id="st-appts"></small></button>
+        <button type="button" class="tile" data-log="appts"><span class="ic lavender"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><b>Visits</b><small id="st-appts"></small></button>
         <button type="button" class="tile" data-log="meds"><span class="ic blush"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-40 12 12)"/><path d="M9.8 9.3l4.9 5.9"/></svg></span><b>Medicines</b><small id="st-meds"></small></button>
-        <button type="button" class="tile" data-log="moves"><span class="ic mint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 21l2.2-6-2.4-2.6 1.3-4.6 3.4 1.2 2 2.7 3 .8M10.1 7.8L7 9.4l-1 3.2M13.6 14.2l1.9 2.6.6 4.2"/></svg></span><b>Movement</b><small id="st-moves"></small></button>
         <button type="button" class="tile" data-log="notes"><span class="ic butter"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M14.5 6.5l3 3"/></svg></span><b>Notes</b><small id="st-notes"></small></button>
         <button type="button" class="tile" data-log="photos"><span class="ic butter"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.5-2h7l1.5 2h3V19H4z"/><circle cx="12" cy="13.5" r="3.3"/></svg></span><b>Bump photos</b><small id="st-photos"></small></button>
-        <button type="button" class="tile" data-log="ask"><span class="ic lavender"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v11h-8l-4 3.5V16H5z"/><path d="M10 9.2a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.4M12 14.2h.01"/></svg></span><b>Ask the doctor</b><small id="st-ask"></small></button>
       </div>
     </div>
 
@@ -775,6 +825,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
         <div class="field"><span class="l">Energy</span><div class="scale" data-field="energy"><button type="button" data-v="0">Fine</button><button type="button" data-v="1">Tired</button><button type="button" data-v="2">Wiped</button><button type="button" data-v="3">Flat out</button></div></div>
         <div class="field"><span class="l">Mood</span><div class="scale" data-field="mood"><button type="button" data-v="0">Good</button><button type="button" data-v="1">So-so</button><button type="button" data-v="2">Low</button><button type="button" data-v="3">Tearful</button></div></div>
         <div class="field"><span class="l">Sleep</span><div class="scale" data-field="sleep"><button type="button" data-v="0">Good</button><button type="button" data-v="1">Broken</button><button type="button" data-v="2">Poor</button><button type="button" data-v="3">Barely</button></div></div>
+        <div class="field"><span class="l">Moved</span><div class="scale three" data-move><button type="button" data-v="15">15 min</button><button type="button" data-v="30">30 min</button><button type="button" data-v="45">45 plus</button></div></div>
         <textarea id="herday-text" placeholder="Anything else: cravings, aches, what helped" aria-label="Notes for the day"></textarea>
       </div>
       <div class="card stack">
@@ -782,6 +833,8 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
         <div class="week" id="week-strip"></div>
         <div class="legend"><span><i style="background:var(--sage)"></i>fine</span><span><i style="background:var(--amber)"></i>some</span><span><i style="background:var(--warn)"></i>a hard day</span></div>
         <p class="small" id="week-insight"></p>
+        <p class="small" id="move-line"></p>
+        <details class="info"><summary>Where the 150 minutes comes from</summary><div class="body"><p class="small muted">The book cites obstetric guidance of 150 minutes a week of moderate activity for a healthy pregnancy, about thirty minutes on most days. Her doctor's advice comes first. A week here runs from Sunday.</p></div></details>
         <details class="info"><summary>How to read the dots</summary><div class="body"><p class="small muted">Each day shows nausea, energy, mood and sleep as four dots, in that order. The nausea dot is the one to watch in months 2 and 3, and the mood dot after the birth. Tap a day to see or change it.</p></div></details>
       </div>
       <div class="card stack">
@@ -807,6 +860,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     </div>
 
     <div id="log-appts" class="stack log-pane hidden">
+      <div id="visit-list" class="stack">
       <div class="card stack">
         <h3>Add a visit</h3>
         <div class="apptform">
@@ -817,9 +871,13 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
         </div>
       </div>
       <div class="card stack">
-        <h3>Booked</h3>
+        <h3>Visits</h3>
         <div class="appts" id="appts"></div>
       </div>
+      <details class="fold" id="ask-fold"><summary><div class="t"><h3 id="ask-title">Questions for the doctor</h3></div><span class="chev">&#8250;</span></summary><div class="body">
+        <p class="muted small">The book was written for the United States, so these need the hospital. Note the answers as you get them.</p>
+        <div id="ask-home"><div class="stack" id="ask-list"></div></div>
+      </div></details>
       <details class="fold"><summary><div class="t"><h3>Worth asking at any visit</h3></div><span class="chev">&#8250;</span></summary><div class="body">
         <ul>
           <li>What did today's result or scan show, and is anything to be watched?</li>
@@ -829,11 +887,13 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
           <li>Is there anything I should be doing?</li>
         </ul>
       </div></details>
+      </div>
+      <div id="visit-page" class="stack" hidden></div>
     </div>
 
     <div id="log-meds" class="stack log-pane hidden">
       <div class="card stack">
-        <div class="row between"><h3>Taken today</h3><span class="small muted" id="med-count"></span></div>
+        <div class="row between"><h3>What she takes now</h3><span class="small muted" id="med-count"></span></div>
         <div class="meds" id="med-list"></div>
       </div>
       <div class="card stack">
@@ -855,31 +915,6 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
       </div>
     </div>
 
-    <div id="log-moves" class="stack log-pane hidden">
-      <div class="tint mint stack">
-        <div class="row between"><h3>This week</h3><span class="pill" id="mv-total"></span></div>
-        <div class="bar" role="img" aria-label="Minutes this week"><i id="mv-bar"></i></div>
-        <p class="small" id="mv-line"></p>
-        <details class="info"><summary>Where the 150 minutes comes from</summary><div class="body"><p class="small muted">The book cites obstetric guidance of 150 minutes a week of moderate activity for a healthy pregnancy, about thirty minutes on most days. Her doctor's advice comes first. A week here runs from Sunday.</p></div></details>
-      </div>
-      <div class="card stack">
-        <h3>Add a session</h3>
-        <div class="chips" id="mv-acts"></div>
-        <div class="apptform">
-          <label class="small muted">Date<input type="date" id="mv-date"></label>
-          <label class="small muted">Minutes<input type="text" inputmode="numeric" id="mv-min" placeholder="30"></label>
-          <div class="field" style="grid-column:1 / -1"><span class="l">How it felt for her</span><div class="scale three" id="mv-feel"><button type="button" data-v="1">Easy</button><button type="button" data-v="2">Fine</button><button type="button" data-v="3">Hard</button></div></div>
-          <label class="small muted" style="grid-column:1 / -1">Note<input type="text" id="mv-note" placeholder="Back ache, short of breath, what helped"></label>
-          <button type="button" class="btn small" id="mv-add">Add</button>
-        </div>
-      </div>
-      <div class="card stack">
-        <h3>Sessions</h3>
-        <div class="history" id="mv-list"></div>
-      </div>
-      <div class="stack"><span class="eyebrow">From the book</span><div class="readlist" id="mv-reads"></div></div>
-    </div>
-
     <div id="log-notes" class="stack log-pane hidden">
       <div class="card stack">
         <textarea id="note-text" style="min-height:96px" placeholder="What the doctor said, something to buy, a thought to keep" aria-label="New note"></textarea>
@@ -897,10 +932,6 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
       </div>
     </div>
 
-    <div id="log-ask" class="stack log-pane hidden">
-      <p class="muted small">The book was written for the United States, so these need the hospital. Note the answers as you get them.</p>
-      <div class="stack" id="ask-list"></div>
-    </div>
   </section>
 
   <!-- SETTINGS -->
@@ -960,7 +991,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     <div class="card stack">
       <h3>About</h3>
       <p class="small muted">Built from Brott and Ash Rudick, <em>The Expectant Father</em>, 5th edition, as summarised in the vault. Strong on the father's side, written for the United States, and loose with some figures. The most clearly US-only material has been taken out, and where the book is wrong or dated, that is marked. None of this replaces her doctor.</p>
-      <p class="small muted">Version 6, November 2026.</p>
+      <p class="small muted">Version 7, November 2026.</p>
     </div>
   </section>
 </div>
@@ -986,17 +1017,19 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
 <script>
 (function(){
   var DEFAULT_LMP = "2026-09-08"; // due 15 June 2027, the date the first scan gives
-  var KEYS = ["lmp","checks","reads","lessons","appts","answers","herday","checkins","kicks","contractions","names","photos","father-meds","father-moves","father-notes","father-look","screen","lesson","tool","log"];
+  var KEYS = ["lmp","checks","reads","lessons","appts","answers","herday","checkins","kicks","contractions","names","photos","father-meds","father-moves","father-notes","father-visits","father-sos","father-look","screen","lesson","tool","log"];
   var store = {
     get: function(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
-    set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} if (SYNC_KEYS.indexOf(k) >= 0 && !syncApplying) touched(); }
+    // Returns false when the phone refused the write. A full store is the one case worth telling the user about.
+    set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ if (e && (e.name === "QuotaExceededError" || e.name === "NS_ERROR_DOM_QUOTA_REACHED" || e.code === 22 || e.code === 1014)) saveFailed(); return false; } if (SYNC_KEYS.indexOf(k) >= 0 && !syncApplying) touched(); return true; }
   };
   var SYNC_URL = "https://father-sync.ali-ajeel-rasheed.workers.dev/";
-  var SYNC_KEYS = ["lmp","checks","reads","lessons","appts","answers","herday","checkins","kicks","contractions","names","photos","father-meds","father-moves","father-notes"];
-  // Keys added in version 6. A cloud record written by an older copy of the app has none of them, and that must not erase them here.
-  var SYNC_ADDED = ["father-meds","father-moves","father-notes"];
+  var SYNC_KEYS = ["lmp","checks","reads","lessons","appts","answers","herday","checkins","kicks","contractions","names","photos","father-meds","father-moves","father-notes","father-visits","father-sos"];
+  // Keys added in versions 6 and 7. A cloud record written by an older copy of the app has none of them, and that must not erase them here.
+  var SYNC_ADDED = ["father-meds","father-moves","father-notes","father-visits","father-sos"];
   var syncApplying = false, syncT = null, syncStamp = 0, syncLastPull = 0;
   function touched(){ syncStamp = Date.now(); try { localStorage.setItem("father-synct", String(syncStamp)); } catch(e){} schedulePush(); }
+  function saveFailed(){ var w = document.getElementById("save-warn"); if (w){ w.hidden = false; window.scrollTo(0,0); } }
   function parse(s){ var p = s.split("-"); return new Date(p[0], p[1]-1, p[2]); }
   function addDays(d, n){ var x = new Date(d); x.setDate(x.getDate()+n); return x; }
   function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
@@ -1140,6 +1173,13 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     you:["Snacks and water for you","Charger and a power bank","Change of clothes, toothbrush","Something for back rubs, two tennis balls in a sock","Notebook and pen for timing and questions","Cash and cards","Swimwear or shorts if you may be in a shower or pool with her"],
     papers:["Her hospital registration and antenatal notes","ID for both of you","Birth preferences, one page","The doctor's and hospital's numbers written down","The transport plan and the backup","List of people to call, in order","The list of medicines she takes, from the Log"]
   };
+  // What to buy or borrow, taken from the book's gear reads. Ticks are stored by position, so reword in place and never reorder.
+  var GEAR = {
+    sleep:["A cot with no corner posts, bars no more than about 6 cm apart, and no drop side","A firm mattress with a waterproof cover, fitting with no more than a finger's width of gap","A bassinet or Moses basket for your room in the first months, borrowed if you can","The cot kept bare: no pillows and no bumper pads"],
+    care:["A waist-high changing surface with a foam pad and two washable covers","Nappies, about a dozen a day for a newborn, with a week's stock at home","Wipes and barrier cream","Cotton buds for the cord stump","A forehead or ear thermometer","A bulb for clearing a blocked nose","Baby nail scissors","A small first aid kit the doctor has approved"],
+    clothes:["Five or six bodysuits","A few vests","Three or four two-piece outfits with poppers","Three or four sleepsuits","Four or five blankets","Two hooded towels","A hat"],
+    out:["A car seat, if the baby will travel by car or taxi, fitted and practised","A pushchair you can fold with one hand and push without stooping","A carrier that adjusts to fit you both","A small plastic basin for baths"]
+  };
   var CHECKIN = [
     ["Short-tempered or irritable more than usual","irritable"],
     ["Pulling away from her or from friends","withdrawn"],
@@ -1274,11 +1314,15 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
       var src = sc.closest("#herday-today") ? (log[iso(today)] || {}) : d, f = sc.dataset.field, v = src[f];
       sc.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(v!==undefined && String(v)===b.dataset.v)); });
     });
+    document.querySelectorAll(".scale[data-move]").forEach(function(sc){
+      var cur = quickMove(sc.closest("#herday-today") ? iso(today) : herDate);
+      sc.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(cur === parseInt(b.dataset.v,10))); });
+    });
     el("herday-text").value = d.text || "";
     var t = log[iso(today)] || {}, full = t.nausea!==undefined && t.energy!==undefined && t.mood!==undefined, showSum = full && !herEdit;
-    el("herday-note").textContent = full ? "Logged for today." : "Three taps. It builds a week-by-week picture under Log.";
+    el("herday-note").textContent = full ? "Logged for today." : "A few taps. It builds a week-by-week picture under Log.";
     el("herday-summary").hidden = !showSum; el("herday-quick").hidden = showSum; el("herday-done").hidden = !(herEdit && full);
-    if (showSum) el("herday-pills").innerHTML = ["nausea","energy","mood"].map(function(f){ return '<span class="pill">'+HER_NAMES[f]+": "+HER_LABELS[f][t[f]].toLowerCase()+'</span>'; }).join("");
+    if (showSum) el("herday-pills").innerHTML = ["nausea","energy","mood"].map(function(f){ return '<span class="pill">'+HER_NAMES[f]+": "+HER_LABELS[f][t[f]].toLowerCase()+'</span>'; }).join("") + (movedOn(iso(today)) ? '<span class="pill">Moved: '+movedOn(iso(today))+' min</span>' : "");
     renderWeek();
   }
   document.querySelectorAll(".scale[data-field]").forEach(function(sc){
@@ -1289,6 +1333,12 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
         if (d[sc.dataset.field]===v) delete d[sc.dataset.field]; else d[sc.dataset.field]=v; log[key]=d; store.set("herday", log);
         if (inToday) herDate = iso(today); renderHerDay();
       });
+    });
+  });
+  document.querySelectorAll(".scale[data-move] button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var inToday = !!b.closest("#herday-today"), key = inToday ? iso(today) : herDate, v = parseInt(b.dataset.v,10);
+      setQuickMove(key, quickMove(key) === v ? 0 : v); if (inToday) herDate = iso(today); renderHerDay(); renderHubs();
     });
   });
   el("herday-change").addEventListener("click", function(){ herEdit = true; renderHerDay(); });
@@ -1310,7 +1360,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     if (lowMood>=3) msg += "Three or more low days this week. After the birth, that pattern past two weeks is the line between blues and depression. Worth a gentle conversation, and a doctor if it holds.";
     else if (nauseaDays>=4) msg += "Four or more rough nausea days. Small frequent meals and fluids are the first line. If she is losing weight or keeping nothing down, call the doctor.";
     else msg += "Nothing stands out this week.";
-    el("week-insight").textContent = msg;
+    el("week-insight").textContent = msg; el("move-line").textContent = moveLine();
   }
   el("week-prev").addEventListener("click", function(){ weekOffset--; renderWeek(); });
   el("week-next").addEventListener("click", function(){ if (weekOffset<0) weekOffset++; renderWeek(); });
@@ -1338,25 +1388,60 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
   function renderAppts(){
     var a = appts();
     el("appts").innerHTML = a.length ? a.map(function(x,i){
-      var d = parse(x.d), past = d < today;
-      return '<div class="appt"><div class="d'+(past?' muted':'')+'">'+fmt(d)+'<br><span class="small muted" style="font-family:var(--body);font-weight:600">'+DOW[d.getDay()].slice(0,3)+(x.t?' '+esc(x.t):'')+'</span></div><div><div style="font-weight:600">'+esc(x.l)+'</div><textarea data-i="'+i+'" placeholder="'+(past?'What was said, what is next':'Questions to bring')+'">'+esc(x.n||"")+'</textarea></div><button type="button" class="x" data-i="'+i+'" aria-label="Remove">×</button></div>';
+      var d = parse(x.d), past = d < today, v = visits()[visitKey(x)] || {}, open = (v.q||[]).filter(function(q){ return !q.k; }).length;
+      var sub = past ? (x.n ? esc(x.n.slice(0,80)) : "Add what was said") : (open ? open+(open===1?" question":" questions")+" to bring" : "Add questions to bring");
+      return '<button type="button" class="appt open" data-i="'+i+'"><div class="d'+(past?' muted':'')+'">'+fmt(d)+'<br><span class="small muted" style="font-family:var(--body);font-weight:600">'+DOW[d.getDay()].slice(0,3)+(x.t?' '+esc(x.t):'')+'</span></div><div style="min-width:0"><div style="font-weight:600;overflow-wrap:anywhere">'+esc(x.l)+'</div><small>'+sub+'</small></div><span class="chev">›</span></button>';
     }).join("") : '<p class="small muted">Nothing booked yet. Add the next scan or clinic visit.</p>';
-    el("appts").querySelectorAll(".x").forEach(function(b){ b.addEventListener("click", function(){ var list=appts(), i=parseInt(b.dataset.i,10); ask("Remove \u201c"+list[i].l+"\u201d from the appointments?", "Remove", "Keep it").then(function(ok){ if (!ok) return; list.splice(i,1); store.set("appts", list); renderAppts(); }); }); });
-    el("appts").querySelectorAll("textarea").forEach(function(t){ t.addEventListener("input", function(){ var list=appts(); list[parseInt(t.dataset.i,10)].n=t.value; store.set("appts", list); renderNextAppt(); }); });
+    el("appts").querySelectorAll(".appt.open").forEach(function(b){ b.addEventListener("click", function(){ openVisitAt(parseInt(b.dataset.i,10)); }); });
     renderNextAppt();
+  }
+  // father-visits: { "date|time|label": { q:[{x, k}] } } his own questions for that visit, k true once asked. What was said stays in the appointment's own note.
+  function visitKey(x){ return x.d+"|"+(x.t||"")+"|"+x.l; }
+  function visitIndex(key){ var a = appts(); for (var i=0;i<a.length;i++){ if (visitKey(a[i]) === key) return i; } return -1; }
+  function visits(){ var v = store.get("father-visits", null); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
+  var curVisit = null;
+  function closeVisit(){ curVisit = null; el("log-appts").classList.remove("in-visit"); el("ask-home").appendChild(el("ask-list")); el("ask-list").classList.remove("only-open"); el("visit-page").hidden = true; el("visit-page").innerHTML = ""; el("visit-list").hidden = false; }
+  function openVisitAt(i){ var x = appts()[i]; if (x) openVisit(visitKey(x)); }
+  function openVisit(key){
+    var x = appts().filter(function(y){ return visitKey(y) === key; })[0]; if (!x){ closeVisit(); return; }
+    curVisit = key; var d = parse(x.d), past = d < today, v = visits()[key] || {}, qs = v.q || [], act = meds().list.filter(function(m){ return !m.off; });
+    var page = el("visit-page"); el("ask-home").appendChild(el("ask-list"));
+    page.innerHTML = '<div class="backbar"><button type="button" class="back" id="visit-back">‹ All visits</button><h2>'+esc(x.l)+'</h2><p class="small muted">'+DOW[d.getDay()]+', '+fmtY(d)+(x.t?' at '+esc(x.t):'')+'</p></div>'
+      + '<div class="card stack"><h3>Questions to bring</h3><div id="vq-list">'+(qs.length ? qs.map(function(q,i){ return '<div class="qrow"><input type="checkbox" class="tick" data-i="'+i+'"'+(q.k?' checked':'')+' aria-label="Asked"><span>'+esc(q.x)+'</span><button type="button" class="x" data-i="'+i+'" aria-label="Remove">×</button></div>'; }).join("") : '<p class="small muted">Add your own below. Tick each one once it has been asked.</p>')+'</div>'
+      + '<div class="nameform"><input type="text" id="vq-input" placeholder="A question for this visit" aria-label="A question for this visit"><button type="button" class="btn small" id="vq-add">Add</button></div></div>'
+      + '<div class="stack"><span class="eyebrow">Still to ask the hospital</span><div id="ask-slot"></div><button type="button" class="linkbtn" id="ask-more">Show the answered ones too</button></div>'
+      + '<div class="card stack"><h3>Her medicines now</h3>'+(act.length ? '<ul>'+act.map(function(m){ return '<li>'+esc(m.n)+(medLine(m)?', '+esc(medLine(m)):'')+'</li>'; }).join("")+'</ul>' : '<p class="small muted">None listed.</p>')+'<button type="button" class="linkbtn goto" data-goto="log:meds">Open medicines</button></div>'
+      + '<div class="card stack"><h3>Her last four weeks</h3><p class="small pre" id="visit-sum"></p><div class="row"><button type="button" class="btn small ghost" id="visit-copy">Copy</button><span class="small muted" id="visit-copy-msg"></span></div></div>'
+      + '<div class="card stack"><h3>What was said</h3><textarea id="visit-said" style="min-height:120px" placeholder="'+(past?'What the doctor said, and what is next':'Fill this in after the visit')+'">'+esc(x.n||"")+'</textarea></div>'
+      + '<button type="button" class="linkbtn" id="visit-remove" style="color:var(--warn)">Remove this visit</button>';
+    el("ask-slot").appendChild(el("ask-list")); el("ask-list").classList.add("only-open");
+    el("visit-sum").textContent = summaryText();
+    el("visit-list").hidden = true; page.hidden = false; el("log-appts").classList.add("in-visit"); bindGotos(); window.scrollTo(0,0);
+    function saveQ(list){ var all = visits(), cur = all[key] || {}; cur.q = list; all[key] = cur; store.set("father-visits", all); }
+    el("visit-back").addEventListener("click", function(){ closeVisit(); renderAppts(); window.scrollTo(0,0); });
+    el("vq-add").addEventListener("click", function(){ var t = el("vq-input").value.trim(); if (!t) return; var l = (visits()[key]||{}).q || []; l.push({ x:t, k:false }); saveQ(l); openVisit(key); });
+    page.querySelectorAll("#vq-list .tick").forEach(function(c){ c.addEventListener("change", function(){ var l = (visits()[key]||{}).q || []; if (l[c.dataset.i]) l[c.dataset.i].k = c.checked; saveQ(l); }); });
+    page.querySelectorAll("#vq-list .x").forEach(function(b){ b.addEventListener("click", function(){ var l = (visits()[key]||{}).q || []; l.splice(parseInt(b.dataset.i,10),1); saveQ(l); openVisit(key); }); });
+    el("ask-more").addEventListener("click", function(){ var on = el("ask-list").classList.toggle("only-open"); el("ask-more").textContent = on ? "Show the answered ones too" : "Hide the answered ones"; });
+    el("visit-copy").addEventListener("click", function(){ copyText(summaryText(), el("visit-copy-msg")); });
+    el("visit-said").addEventListener("input", function(){ var list = store.get("appts", []), hit = list.filter(function(y){ return visitKey(y) === key; })[0]; if (hit){ hit.n = el("visit-said").value; store.set("appts", list); } });
+    el("visit-remove").addEventListener("click", function(){ ask("Remove “"+x.l+"” and its questions?", "Remove", "Keep it").then(function(ok){ if (!ok) return;
+      var list = store.get("appts", []), i = -1; list.forEach(function(y,j){ if (i < 0 && visitKey(y) === key) i = j; }); if (i >= 0) list.splice(i,1); store.set("appts", list);
+      if (!list.some(function(y){ return visitKey(y) === key; })){ var all = visits(); if (all[key]){ delete all[key]; store.set("father-visits", all); } }
+      closeVisit(); renderAppts(); renderHubs(); }); });
   }
   function renderNextAppt(){ renderComingUp(); }
   el("appt-add").addEventListener("click", function(){ var d=el("appt-date").value, l=el("appt-label").value.trim(), t=el("appt-time").value; if (!d||!l) return; var a=store.get("appts",[]); a.push({d:d,l:l,t:t,n:""}); store.set("appts",a); el("appt-label").value=""; el("appt-time").value=""; renderAppts(); });
 
   // ---------- doctor summary ----------
-  el("doc-summary").addEventListener("click", function(){
+  function summaryText(){
     var log=herLog(), c={nausea:0,energy:0,mood:0,sleep:0}, n=0, notes=[];
     for (var i=27;i>=0;i--){ var k=iso(addDays(today,-i)), e=log[k]; if (!e) continue; n++; ["nausea","energy","mood","sleep"].forEach(function(f){ if (e[f]>=2) c[f]++; }); if (e.text) notes.push(fmt(parse(k))+": "+e.text); }
-    var days=Math.floor((today-lmp)/86400000);
-    var txt="Four weeks to "+fmtY(today)+", pregnancy week "+Math.floor(days/7)+"\nDays logged: "+n+" of 28\nRough nausea days: "+c.nausea+"\nLow mood days: "+c.mood+"\nPoor sleep nights: "+c.sleep+"\nWiped-out days: "+c.energy+(notes.length?"\n\nNotes\n"+notes.join("\n"):"");
-    el("doc-text").value=txt; el("doc-text").hidden=false;
-    try { navigator.clipboard.writeText(txt).then(function(){ el("doc-msg").textContent="Copied."; }, function(){ el("doc-msg").textContent="Select the text and copy it."; }); } catch(e){ el("doc-msg").textContent="Select the text and copy it."; }
-  });
+    var days=Math.floor((today-lmp)/86400000), from=iso(addDays(today,-27)), mv=moves().reduce(function(t,x){ return x.d >= from ? t+(x.m||0) : t; }, 0);
+    return "Four weeks to "+fmtY(today)+", pregnancy week "+Math.floor(days/7)+"\nDays logged: "+n+" of 28\nRough nausea days: "+c.nausea+"\nLow mood days: "+c.mood+"\nPoor sleep nights: "+c.sleep+"\nWiped-out days: "+c.energy+"\nMovement logged: "+mv+" minutes"+(notes.length?"\n\nNotes\n"+notes.join("\n"):"");
+  }
+  function copyText(txt, msgEl){ try { navigator.clipboard.writeText(txt).then(function(){ msgEl.textContent="Copied."; }, function(){ msgEl.textContent="Select the text and copy it."; }); } catch(e){ msgEl.textContent="Select the text and copy it."; } }
+  el("doc-summary").addEventListener("click", function(){ var txt = summaryText(); el("doc-text").value=txt; el("doc-text").hidden=false; copyText(txt, el("doc-msg")); });
 
   // ---------- medicines and vitamins ----------
   // father-meds: { list:[{id, n, dose, when, note, off}], log:{ "YYYY-MM-DD":[id, ...] } }
@@ -1364,16 +1449,15 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
   function medLine(x){ return [x.dose, x.when].filter(Boolean).join(", "); }
   function renderMeds(){
     var m = meds(), k = iso(today), took = m.log[k] || [], act = m.list.filter(function(x){ return !x.off; }), off = m.list.filter(function(x){ return x.off; });
-    el("med-count").textContent = act.length ? act.filter(function(x){ return took.indexOf(x.id) >= 0; }).length+" of "+act.length : "";
+    el("med-count").textContent = act.length ? act.length+" listed" : "";
     el("med-list").innerHTML = act.length ? act.map(function(x){
-      return '<div class="med"><input type="checkbox" class="tick" data-id="'+esc(x.id)+'"'+(took.indexOf(x.id)>=0?' checked':'')+' aria-label="'+esc(x.n)+' taken today"><div class="t"><b>'+esc(x.n)+'</b>'+(medLine(x)?'<small>'+esc(medLine(x))+'</small>':'')+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</div><div class="acts"><button type="button" class="linkbtn stop" data-id="'+esc(x.id)+'">Stop</button></div></div>';
+      return '<div class="med"><div class="t"><b>'+esc(x.n)+'</b>'+(medLine(x)?'<small>'+esc(medLine(x))+'</small>':'')+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</div><div class="acts"><button type="button" class="linkbtn stop" data-id="'+esc(x.id)+'">Stop</button></div></div>';
     }).join("") : '<p class="small muted">Nothing listed yet. Add what she takes, copied from the pack or the prescription.</p>';
     el("med-off-fold").hidden = !off.length; el("med-off-title").textContent = "Stopped ("+off.length+")";
     el("med-off-list").innerHTML = off.map(function(x){
-      return '<div class="med off"><span></span><div class="t"><b>'+esc(x.n)+'</b>'+(medLine(x)?'<small>'+esc(medLine(x))+'</small>':'')+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</div><div class="acts"><button type="button" class="linkbtn restart" data-id="'+esc(x.id)+'">Restart</button><button type="button" class="x" data-id="'+esc(x.id)+'" aria-label="Remove">×</button></div></div>';
+      return '<div class="med off"><div class="t"><b>'+esc(x.n)+'</b>'+(medLine(x)?'<small>'+esc(medLine(x))+'</small>':'')+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</div><div class="acts"><button type="button" class="linkbtn restart" data-id="'+esc(x.id)+'">Restart</button><button type="button" class="x" data-id="'+esc(x.id)+'" aria-label="Remove">×</button></div></div>';
     }).join("");
     function find(mm, id){ return mm.list.filter(function(x){ return x.id === id; })[0]; }
-    el("med-list").querySelectorAll(".tick").forEach(function(c){ c.addEventListener("change", function(){ var mm = meds(), t = mm.log[k] || [], i = t.indexOf(c.dataset.id); if (c.checked && i < 0) t.push(c.dataset.id); if (!c.checked && i >= 0) t.splice(i,1); mm.log[k] = t; store.set("father-meds", mm); renderMeds(); renderHubs(); }); });
     el("med-list").querySelectorAll(".stop").forEach(function(b){ b.addEventListener("click", function(){ var mm = meds(), x = find(mm, b.dataset.id); if (!x) return; x.off = true; store.set("father-meds", mm); renderMeds(); }); });
     el("med-off-list").querySelectorAll(".restart").forEach(function(b){ b.addEventListener("click", function(){ var mm = meds(), x = find(mm, b.dataset.id); if (!x) return; x.off = false; store.set("father-meds", mm); renderMeds(); }); });
     el("med-off-list").querySelectorAll(".x").forEach(function(b){ b.addEventListener("click", function(){ var mm = meds(), x = find(mm, b.dataset.id); if (!x) return; ask("Remove “"+x.n+"” from the list for good?", "Remove", "Keep it").then(function(ok){ if (!ok) return; var m2 = meds(); m2.list = m2.list.filter(function(y){ return y.id !== b.dataset.id; }); store.set("father-meds", m2); renderMeds(); }); }); });
@@ -1390,32 +1474,19 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     try { navigator.clipboard.writeText(txt).then(function(){ el("med-msg").textContent="Copied."; }, function(){ el("med-msg").textContent="Select the text and copy it."; }); } catch(e){ el("med-msg").textContent="Select the text and copy it."; }
   });
 
-  // ---------- movement ----------
-  // father-moves: [{d, a, m, f, n}] date, activity, minutes, how it felt (1 to 3), note
-  var MOVE_ACTS = ["Walk","Swim","Stretch or yoga","Other"], MOVE_FEEL = {1:"easy", 2:"fine", 3:"hard"}, mvAct = "Walk", mvFeel = 0;
+  // ---------- movement: one tap a day on her card ----------
+  // father-moves: [{d, a, m, q}] date, activity, minutes. q marks the day's one-tap entry. Sessions logged in version 6 have no q and still count.
   function moves(){ var v = store.get("father-moves", []); return Array.isArray(v) ? v : []; }
   function weekOf(d){ return addDays(d, -d.getDay()); } // Sunday, the same week the her-day strip shows
   function weekMinutes(){ var from = iso(weekOf(today)), to = iso(addDays(weekOf(today), 6)); return moves().reduce(function(t,x){ return x.d >= from && x.d <= to ? t+(x.m||0) : t; }, 0); }
-  function renderMoves(){
-    var wk = weekMinutes(), list = moves().map(function(x,i){ return {x:x,i:i}; }).sort(function(a,b){ return a.x.d < b.x.d ? 1 : a.x.d > b.x.d ? -1 : b.i-a.i; });
-    el("mv-total").textContent = wk+" min"; el("mv-bar").style.width = Math.min(100, Math.round(wk/150*100))+"%";
-    el("mv-line").textContent = wk >= 150 ? "Past 150 minutes this week." : wk ? (150-wk)+" minutes short of 150 this week. Regular beats heroic." : "Nothing logged this week yet. A walk together counts.";
-    el("mv-acts").innerHTML = MOVE_ACTS.map(function(a){ return '<button type="button" class="chip" data-a="'+a+'" aria-pressed="'+(a===mvAct)+'">'+a+'</button>'; }).join("");
-    el("mv-acts").querySelectorAll(".chip").forEach(function(b){ b.addEventListener("click", function(){ mvAct = b.dataset.a; renderMoves(); }); });
-    el("mv-feel").querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(parseInt(b.dataset.v,10)===mvFeel)); });
-    if (!el("mv-date").value) el("mv-date").value = iso(today);
-    el("mv-list").innerHTML = list.length ? list.slice(0,40).map(function(o){ var x = o.x, d = parse(x.d);
-      return '<div class="mv"><div class="d">'+fmt(d)+'</div><div><div style="font-weight:600">'+esc(x.a)+', '+(x.m||0)+' min'+(x.f?' · '+MOVE_FEEL[x.f]:'')+'</div>'+(x.n?'<small>'+esc(x.n)+'</small>':'')+'</div><button type="button" class="x" data-i="'+o.i+'" aria-label="Remove">×</button></div>';
-    }).join("") : '<p class="small muted">No sessions yet.</p>';
-    el("mv-list").querySelectorAll(".x").forEach(function(b){ b.addEventListener("click", function(){ ask("Remove this session?", "Remove", "Keep it").then(function(ok){ if (!ok) return; var l = moves(); l.splice(parseInt(b.dataset.i,10),1); store.set("father-moves", l); renderMoves(); renderHubs(); }); }); });
-    var box = el("mv-reads"); if (!box.dataset.done){ box.dataset.done = "1"; box.innerHTML = ["keep-moving","train-together","not-do"].map(function(id){ var r = READS.filter(function(y){ return y.id===id; })[0]; return r ? readItemHTML(r) : ""; }).join(""); bindReadToggles(box); }
+  function movedOn(k){ return moves().reduce(function(t,x){ return x.d === k ? t+(x.m||0) : t; }, 0); }
+  function quickMove(k){ var q = moves().filter(function(x){ return x.d === k && x.q; })[0]; return q ? q.m : 0; }
+  function setQuickMove(k, m){ var l = moves().filter(function(x){ return !(x.d === k && x.q); }); if (m > 0) l.push({ d:k, a:"Moved", m:m, q:1 }); store.set("father-moves", l); }
+  function moveLine(){
+    var from = weekOf(today), days = 0, mins = weekMinutes();
+    for (var i=0;i<7;i++){ if (movedOn(iso(addDays(from,i))) > 0) days++; }
+    return days ? "Moved on "+days+(days===1?" day":" days")+" this week, "+mins+" of about 150 minutes." : "No movement logged this week. A walk together counts.";
   }
-  el("mv-feel").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ var v = parseInt(b.dataset.v,10); mvFeel = mvFeel===v ? 0 : v; renderMoves(); }); });
-  el("mv-add").addEventListener("click", function(){
-    var d = el("mv-date").value, m = parseInt(el("mv-min").value, 10); if (!d || !(m > 0) || m > 600){ el("mv-min").value = ""; el("mv-min").focus(); return; }
-    var l = moves(), e = { d:d, a:mvAct, m:m }; if (mvFeel) e.f = mvFeel; var n = el("mv-note").value.trim(); if (n) e.n = n;
-    l.push(e); store.set("father-moves", l); el("mv-min").value = ""; el("mv-note").value = ""; mvFeel = 0; renderMoves(); renderHubs();
-  });
 
   // ---------- notes ----------
   // father-notes: [{t, d, x}] time saved (also the id), date, text
@@ -1439,6 +1510,35 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     el("note-text").value = ""; el("note-msg").textContent = "Saved."; setTimeout(function(){ el("note-msg").textContent = ""; }, 2000); renderNotes(); renderHubs();
   });
   el("note-q").addEventListener("input", renderNotes);
+
+  // ---------- emergency card ----------
+  // father-sos: { c:[{l, n} x3] hospital, doctor, helper, blood, reg, allergy, note }
+  function sos(){
+    var v = store.get("father-sos", null); if (!v || typeof v !== "object") v = {};
+    var c = Array.isArray(v.c) ? v.c : []; for (var i=0;i<3;i++){ if (!c[i] || typeof c[i] !== "object") c[i] = { l:"", n:"" }; }
+    return { c:c, blood:v.blood||"", reg:v.reg||"", allergy:v.allergy||"", note:v.note||"" };
+  }
+  var SOS_ROLES = ["Hospital","Doctor","Driver or helper"];
+  function renderSos(){
+    var v = sos(), rows = v.c.map(function(c,i){ return c.n ? '<div class="sos"><div class="t"><b>'+esc(c.l || SOS_ROLES[i])+'</b><span class="num">'+esc(c.n)+'</span></div><a class="btn" href="tel:'+esc(c.n.replace(/[^0-9+]/g,""))+'">Call</a></div>' : ""; }).join("");
+    var facts = [["Blood group", v.blood],["Hospital number", v.reg],["Allergies and conditions", v.allergy],["Note", v.note]].filter(function(f){ return f[1]; });
+    el("sos-view").innerHTML = (rows || '<p class="small">No numbers yet. Open the section below and add the hospital and the doctor now, while there is time to check them.</p>')
+      + (facts.length ? '<dl class="facts" style="margin-top:12px">'+facts.map(function(f){ return '<dt>'+f[0]+'</dt><dd>'+esc(f[1])+'</dd>'; }).join("")+'</dl>' : "");
+    var own = String(store.get("answers", {})[0] || "").trim();
+    el("sos-own").hidden = !own; el("sos-own").innerHTML = own ? '<strong>The hospital\'s own list, from your notes</strong><p class="pre">'+esc(own)+'</p>' : "";
+    document.querySelectorAll("[data-sos]").forEach(function(inp){ var k = inp.dataset.sos, val = k.charAt(0)==="c" && k.length===3 ? v.c[parseInt(k.charAt(1),10)][k.charAt(2)] : v[k]; if (document.activeElement !== inp) inp.value = val || ""; });
+    if (!rows) el("sos-edit").open = true;
+  }
+  document.querySelectorAll("[data-sos]").forEach(function(inp){
+    inp.addEventListener("input", function(){
+      var v = sos(), k = inp.dataset.sos;
+      if (k.charAt(0)==="c" && k.length===3) v.c[parseInt(k.charAt(1),10)][k.charAt(2)] = inp.value.trim(); else v[k] = inp.value.trim();
+      store.set("father-sos", v);
+    });
+    inp.addEventListener("change", function(){ renderSos(); renderHubs(); });
+  });
+  var toolsAll = false;
+  el("tool-all").addEventListener("click", function(){ toolsAll = !toolsAll; renderHubs(); });
 
   // ---------- appearance: colours and heading typeface, kept on this phone ----------
   function look(){ var l = store.get("father-look", null); if (!l || typeof l !== "object") l = {}; return { c: ["sand","sea","blossom"].indexOf(l.c) >= 0 ? l.c : "sand", f: ["clean","serif","rounded"].indexOf(l.f) >= 0 ? l.f : "clean" }; }
@@ -1481,8 +1581,13 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
 
   // ---------- ask ----------
   var answers = store.get("answers", {});
-  el("ask-list").innerHTML = QUESTIONS.map(function(q,i){ return '<div class="card stack"><h3>'+esc(q[0])+'</h3><p class="small muted">'+esc(q[1])+'</p><textarea id="ans-'+i+'" data-i="'+i+'" placeholder="What the doctor or hospital said, and when">'+esc(answers[i]||"")+'</textarea></div>'; }).join("");
-  document.querySelectorAll("#ask-list textarea").forEach(function(t){ t.addEventListener("input", function(){ var a=store.get("answers",{}); a[t.dataset.i]=t.value; store.set("answers",a); }); });
+  function answered(i){ return !!String(store.get("answers", {})[i] || "").trim(); }
+  el("ask-list").innerHTML = QUESTIONS.map(function(q,i){ return '<div class="card stack ask'+(answered(i)?' answered':'')+'"><h3>'+esc(q[0])+'</h3><p class="small muted">'+esc(q[1])+'</p><textarea id="ans-'+i+'" data-i="'+i+'" placeholder="What the doctor or hospital said, and when">'+esc(answers[i]||"")+'</textarea></div>'; }).join("");
+  document.querySelectorAll("#ask-list textarea").forEach(function(t){
+    t.addEventListener("input", function(){ var a=store.get("answers",{}); a[t.dataset.i]=t.value; store.set("answers",a); });
+    // The card only drops out of a visit page once the box is left, never while it is being typed in.
+    t.addEventListener("change", function(){ t.closest(".ask").classList.toggle("answered", !!t.value.trim()); renderHubs(); });
+  });
 
   // ---------- kicks ----------
   var kick = {n:0, start:null, times:[]};
@@ -1538,6 +1643,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
 
   // ---------- bag ----------
   checklist(el("bag-her"), BAG.her, "bag-her"); checklist(el("bag-baby"), BAG.baby, "bag-baby"); checklist(el("bag-you"), BAG.you, "bag-you"); checklist(el("bag-papers"), BAG.papers, "bag-papers");
+  checklist(el("gear-sleep"), GEAR.sleep, "gear-sleep"); checklist(el("gear-care"), GEAR.care, "gear-care"); checklist(el("gear-clothes"), GEAR.clothes, "gear-clothes"); checklist(el("gear-out"), GEAR.out, "gear-out");
 
   // ---------- backup ----------
   el("export-btn").addEventListener("click", function(){
@@ -1624,8 +1730,8 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
   // ---------- navigation: tabs, hubs and the panes behind them ----------
   var BACK_LABEL = { lesson:"Lessons", tool:"Tools", log:"Log" };
   var PANE_TITLES = { "lesson-feelings":"Your feelings, month by month", "lesson-her":"Looking after her", "lesson-food":"Food and nutrition", "lesson-labour":"Labour and birth", "lesson-prep":"Preparing for after the birth", "lesson-home":"The first weeks home", "lesson-library":"The whole library",
-    "tool-kicks":"Kick counter", "tool-contractions":"Contraction timer", "tool-names":"Ten names each", "tool-bag":"Hospital bag",
-    "log-her":"Her day", "log-you":"Your weekly check-in", "log-appts":"Appointments", "log-photos":"Bump photos", "log-ask":"Ask the doctor", "log-meds":"Medicines and vitamins", "log-moves":"Movement", "log-notes":"Notes" };
+    "tool-kicks":"Kick counter", "tool-contractions":"Contraction timer", "tool-names":"Ten names each", "tool-bag":"Hospital bag", "tool-sos":"Emergency card", "tool-gear":"Gear list",
+    "log-her":"Her day", "log-you":"Your weekly check-in", "log-appts":"Visits to the doctor", "log-photos":"Bump photos", "log-meds":"Medicines and vitamins", "log-notes":"Notes" };
   function showHub(prefix){
     document.querySelectorAll("."+prefix+"-pane").forEach(function(p){ p.classList.add("hidden"); });
     el(prefix+"-hub").classList.remove("hidden"); renderHubs(); window.scrollTo(0,0);
@@ -1635,8 +1741,8 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     el(prefix+"-hub").classList.add("hidden");
     if (storeKey) store.set(storeKey, name);
     if (prefix==="log" && name==="her") renderHerDay(); if (prefix==="log" && name==="you") renderCheckin();
-    if (prefix==="log" && name==="meds") renderMeds(); if (prefix==="log" && name==="moves") renderMoves(); if (prefix==="log" && name==="notes") renderNotes();
-    if (prefix==="tool" && name==="names") renderNames(); if (prefix==="tool" && name==="kicks") renderKicks(); if (prefix==="tool" && name==="contractions") renderCons();
+    if (prefix==="log" && name==="meds") renderMeds(); if (prefix==="log" && name==="appts") closeVisit(); if (prefix==="log" && name==="notes") renderNotes();
+    if (prefix==="tool" && name==="sos") renderSos(); if (prefix==="tool" && name==="names") renderNames(); if (prefix==="tool" && name==="kicks") renderKicks(); if (prefix==="tool" && name==="contractions") renderCons();
     window.scrollTo(0,0);
   }
   document.querySelectorAll("#tool-nav [data-tool]").forEach(function(b){ b.addEventListener("click", function(){ showSub("tool", b.dataset.tool, "tool"); }); });
@@ -1665,7 +1771,8 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
   function go(target){
     var p = target.split(":");
     if (p[0]==="learn"){ showScreen("learn"); if (p[1]) showLesson(p[1]); }
-    else if (p[0]==="log"){ showScreen("log"); if (p[1]) showSub("log", p[1], "log"); }
+    else if (p[0]==="log"){ showScreen("log"); if (p[1]==="ask"){ showSub("log","appts","log"); el("ask-fold").open = true; el("ask-fold").scrollIntoView(); } else if (p[1]) showSub("log", p[1], "log"); }
+    else if (p[0]==="visit"){ showScreen("log"); showSub("log","appts","log"); openVisitAt(parseInt(p[1],10)); }
     else if (p[0]==="tools"){ showScreen("tools"); if (p[1]) showSub("tool", p[1], "tool"); }
     else showScreen(p[0]);
   }
@@ -1690,10 +1797,18 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     else el("st-appts").textContent = "None booked";
     var ph = photos(); el("st-photos").textContent = ph.length ? ph.length+(ph.length===1?" photo":" photos") : "None yet";
     var ans = store.get("answers", {}), an = Object.keys(ans).filter(function(k){ return String(ans[k]||"").trim(); }).length;
-    el("st-ask").textContent = an+" of "+QUESTIONS.length+" answered";
-    var md = meds(), act = md.list.filter(function(x){ return !x.off; }), took = (md.log[iso(today)]||[]).filter(function(id){ return act.some(function(x){ return x.id===id; }); }).length;
-    el("st-meds").textContent = act.length ? took+" of "+act.length+" taken today" : "Add what she takes";
-    var wk = weekMinutes(); el("st-moves").textContent = wk ? wk+" minutes this week" : "Nothing this week";
+    el("ask-title").textContent = "Questions for the doctor, "+an+" of "+QUESTIONS.length+" answered";
+    var md = meds(), act = md.list.filter(function(x){ return !x.off; });
+    el("st-meds").textContent = act.length ? act.length+" listed" : "Add what she takes";
+    var gearN = GEAR.sleep.length+GEAR.care.length+GEAR.clothes.length+GEAR.out.length, gearDone = Object.keys(ch).filter(function(k){ return k.indexOf("gear-")===0 && ch[k]; }).length;
+    el("st-gear").textContent = gearDone ? gearDone+" of "+gearN+" sorted" : "What to buy or borrow";
+    var so = sos(), nums = so.c.filter(function(c){ return c.n; }).length;
+    el("st-sos").textContent = nums ? nums+(nums===1?" number saved":" numbers saved") : "Add the numbers now";
+    el("sos-row-sub").textContent = nums ? "Numbers to call, and when to call" : "Add the hospital and doctor numbers";
+    var later = [];
+    document.querySelectorAll("#tool-nav .tile[data-from]").forEach(function(tl){ var from = parseInt(tl.dataset.from,10), hide = !toolsAll && week < from; tl.hidden = hide; if (hide) later.push(tl.querySelector("b").textContent.toLowerCase()+" from month "+monthFor(from).n); });
+    el("tool-later").textContent = later.length ? "Arriving later: "+later.join(", ")+"." : ""; el("tool-later").hidden = !later.length;
+    el("tool-all").hidden = !toolsAll && !later.length; el("tool-all").textContent = toolsAll ? "Hide the later tools" : "Show all tools";
     var nt = store.get("father-notes", []); el("st-notes").textContent = nt.length ? nt.length+(nt.length===1?" note":" notes") : "Write the first one";
     el("lib-count").textContent = READS.length+" reads, by topic or search";
   }
@@ -1704,7 +1819,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
   }
   function renderComingUp(){
     var rows = [], next = appts().filter(function(x){ return parse(x.d) >= today; })[0];
-    if (next){ var nd = parse(next.d), n = Math.round((nd-today)/86400000); rows.push(upRow("cal","lavender", esc(next.l), DOW[nd.getDay()]+", "+fmt(nd)+(next.t ? " at "+esc(next.t) : ""), dayWord(n), "log:appts", n<=1 ? "now" : "")); }
+    if (next){ var nd = parse(next.d), n = Math.round((nd-today)/86400000); rows.push(upRow("cal","lavender", esc(next.l), DOW[nd.getDay()]+", "+fmt(nd)+(next.t ? " at "+esc(next.t) : ""), dayWord(n), "visit:"+visitIndex(visitKey(next)), n<=1 ? "now" : "")); }
     else rows.push(upRow("cal","lavender","No appointment booked","Add the next scan or clinic visit","","log:appts"));
     var kd = keyDates().map(function(k){ return {k:k, d:weekStart(lmp,k.w)}; }).filter(function(x){ return x.d >= today; })[0];
     if (kd) rows.push(upRow("flag","mint", esc(kd.k.label), fmt(kd.d)+", week "+kd.k.w, dayWord(Math.round((kd.d-today)/86400000)), "timeline:"));
