@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f5f0e6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141a1a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#081014" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#081014" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Fredoka:wght@500;600&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Chakra+Petch:wght@500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
 /* Layout: one calm column for a phone. A ring hero with the month's character, short cards for today, hubs of tiles for everything else, a floating pill tab bar. */
-/* Three looks, each with a light and a dark set. Sand is the default. The tint names (blush, lavender, mint, butter) are the four soft backgrounds, with clay, plum, sage and amber as their ink. */
+/* Two looks. Sand, below, has a light and a dark set. The hatchery look is at the end of this sheet. The tint names (blush, lavender, mint, butter) are the four soft backgrounds, with clay, plum, sage and amber as their ink. */
 :root{
   --bg:#f5f0e6; --surface:#fffdf9; --surface-2:#eee7d9; --fg:#1e2a2b; --muted:#5d6763; --line:#e3dbca; --blush:#eee0cd; --lavender:#dde4ee; --mint:#d8e7dc; --butter:#f2e5c2; --accent:#2f5d50; --on-accent:#ffffff; --accent-deep:#24493f; --sage:#2c6650; --plum:#34507f; --amber:#76520f; --clay:#8a4a2f; --warn-soft:#f6dcd4; --warn:#a33a2f; --ring-bg:rgba(255,255,255,.7); --hero:linear-gradient(150deg,#2f5d50 0%,#27494f 100%); --hero-fg:#fbf7ee; --hero-muted:#c9d8cf; --hero-chip:rgba(255,255,255,.13); --hero-ring:#e8c26a; --hero-track:rgba(255,255,255,.2); --shadow:0 8px 24px rgba(60,50,30,.08); --shadow-sm:0 2px 8px rgba(60,50,30,.07); --nav-shadow:0 10px 30px rgba(50,45,30,.18); --ring-shade:rgba(60,50,30,.1); --scrim:rgba(30,42,43,.45);
   --display:"Plus Jakarta Sans","Figtree",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
@@ -36,30 +36,6 @@
 :root[data-theme="dark"]{
   --bg:#141a1a; --surface:#1e2626; --surface-2:#283131; --fg:#ece7db; --muted:#a2aba5; --line:#333e3d; --blush:#40302a; --lavender:#29334a; --mint:#213a30; --butter:#3f3620; --accent:#84c4a8; --on-accent:#0e211a; --accent-deep:#a8d9c2; --sage:#8fcbb0; --plum:#a9bfea; --amber:#e3c27c; --clay:#e8b094; --warn-soft:#472925; --warn:#f0a59c; --ring-bg:rgba(0,0,0,.25); --hero:linear-gradient(150deg,#24483e 0%,#1d3740 100%); --hero-fg:#f3eee2; --hero-muted:#b5c7bd; --hero-chip:rgba(255,255,255,.09); --hero-ring:#e3c27c; --hero-track:rgba(255,255,255,.14); --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-sm:0 2px 8px rgba(0,0,0,.22); --nav-shadow:0 10px 30px rgba(0,0,0,.4); --ring-shade:rgba(0,0,0,.2); --scrim:rgba(0,0,0,.55); color-scheme:dark;
 }
-:root[data-look="sea"]{
-  --bg:#f1f4f6; --surface:#ffffff; --surface-2:#e6ebef; --fg:#16243a; --muted:#566376; --line:#dbe2e8; --blush:#ebe5db; --lavender:#dfe3f3; --mint:#d5eae6; --butter:#f3e8c8; --accent:#1f4e79; --on-accent:#ffffff; --accent-deep:#173d60; --sage:#1f6b63; --plum:#3d4a8a; --amber:#76520f; --clay:#96482f; --warn-soft:#f6dcd4; --warn:#a33a2f; --ring-bg:rgba(255,255,255,.7); --hero:linear-gradient(150deg,#1f4e79 0%,#1b3a5c 60%,#1d5560 100%); --hero-fg:#f4f7fa; --hero-muted:#c3d0de; --hero-chip:rgba(255,255,255,.13); --hero-ring:#f0b676; --hero-track:rgba(255,255,255,.2); --shadow:0 8px 24px rgba(30,50,80,.08); --shadow-sm:0 2px 8px rgba(30,50,80,.07); --nav-shadow:0 10px 30px rgba(30,50,80,.18); --ring-shade:rgba(30,50,80,.1); --scrim:rgba(22,36,58,.45);
-}
-@media (prefers-color-scheme: dark){
-  :root[data-look="sea"]:not([data-theme="light"]){
-    --bg:#10161d; --surface:#19212b; --surface-2:#222c38; --fg:#e6ebf1; --muted:#9ca9b8; --line:#2c3745; --blush:#3f2e29; --lavender:#2a2f4d; --mint:#1d3936; --butter:#3d3521; --accent:#8bb8e3; --on-accent:#0c1b2b; --accent-deep:#b0d0ef; --sage:#86cbc0; --plum:#b0b9ee; --amber:#e3c27c; --clay:#e8b094; --warn-soft:#472925; --warn:#f0a59c; --ring-bg:rgba(0,0,0,.25); --hero:linear-gradient(150deg,#1b3f63 0%,#18304b 60%,#19434c 100%); --hero-fg:#eef3f8; --hero-muted:#b3c2d3; --hero-chip:rgba(255,255,255,.09); --hero-ring:#f0b676; --hero-track:rgba(255,255,255,.14); --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-sm:0 2px 8px rgba(0,0,0,.22); --nav-shadow:0 10px 30px rgba(0,0,0,.4); --ring-shade:rgba(0,0,0,.2); --scrim:rgba(0,0,0,.55);
-  }
-}
-:root[data-look="sea"][data-theme="dark"]{
-  --bg:#10161d; --surface:#19212b; --surface-2:#222c38; --fg:#e6ebf1; --muted:#9ca9b8; --line:#2c3745; --blush:#3f2e29; --lavender:#2a2f4d; --mint:#1d3936; --butter:#3d3521; --accent:#8bb8e3; --on-accent:#0c1b2b; --accent-deep:#b0d0ef; --sage:#86cbc0; --plum:#b0b9ee; --amber:#e3c27c; --clay:#e8b094; --warn-soft:#472925; --warn:#f0a59c; --ring-bg:rgba(0,0,0,.25); --hero:linear-gradient(150deg,#1b3f63 0%,#18304b 60%,#19434c 100%); --hero-fg:#eef3f8; --hero-muted:#b3c2d3; --hero-chip:rgba(255,255,255,.09); --hero-ring:#f0b676; --hero-track:rgba(255,255,255,.14); --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-sm:0 2px 8px rgba(0,0,0,.22); --nav-shadow:0 10px 30px rgba(0,0,0,.4); --ring-shade:rgba(0,0,0,.2); --scrim:rgba(0,0,0,.55);
-}
-:root[data-look="blossom"]{
-  --bg:#fdf6f1; --surface:#ffffff; --surface-2:#fbefeb; --fg:#40313a; --muted:#75626d; --line:#f1e4e0; --blush:#fbdcd8; --lavender:#e9e1f8; --mint:#d9f0e6; --butter:#fdefd0; --accent:#b54c4b; --on-accent:#ffffff; --accent-deep:#9c4243; --sage:#35705d; --plum:#5f4f8a; --amber:#80530f; --clay:#9c4243; --warn-soft:#fde2de; --warn:#b0403d; --ring-bg:rgba(255,255,255,.7); --hero:linear-gradient(140deg,#fbdcd8 0%,#e9e1f8 58%,#d9f0e6 100%); --hero-fg:#40313a; --hero-muted:#6f5c67; --hero-chip:rgba(255,255,255,.7); --hero-ring:#b54c4b; --hero-track:rgba(255,255,255,.7); --shadow:0 8px 24px rgba(120,70,80,.09); --shadow-sm:0 2px 8px rgba(120,70,80,.07); --nav-shadow:0 10px 30px rgba(90,60,60,.2); --ring-shade:rgba(120,70,80,.08); --scrim:rgba(64,49,58,.42);
-}
-@media (prefers-color-scheme: dark){
-  :root[data-look="blossom"]:not([data-theme="light"]){
-    --bg:#211a1f; --surface:#2d242a; --surface-2:#372c33; --fg:#f5e9e8; --muted:#b8a2a9; --line:#44373e; --blush:#4d3238; --lavender:#3c334b; --mint:#2b4039; --butter:#473a28; --accent:#e08f8a; --on-accent:#2a181b; --accent-deep:#f2b5af; --sage:#8fc4b0; --plum:#b9a9dc; --amber:#ecc98d; --clay:#f2b5af; --warn-soft:#4b2b2c; --warn:#f2a6a0; --ring-bg:rgba(0,0,0,.25); --hero:linear-gradient(140deg,#4d3238 0%,#3c334b 58%,#2b4039 100%); --hero-fg:#f5e9e8; --hero-muted:#b8a2a9; --hero-chip:rgba(0,0,0,.25); --hero-ring:#e08f8a; --hero-track:rgba(0,0,0,.25); --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-sm:0 2px 8px rgba(0,0,0,.22); --nav-shadow:0 10px 30px rgba(0,0,0,.4); --ring-shade:rgba(0,0,0,.2); --scrim:rgba(0,0,0,.55);
-  }
-}
-:root[data-look="blossom"][data-theme="dark"]{
-  --bg:#211a1f; --surface:#2d242a; --surface-2:#372c33; --fg:#f5e9e8; --muted:#b8a2a9; --line:#44373e; --blush:#4d3238; --lavender:#3c334b; --mint:#2b4039; --butter:#473a28; --accent:#e08f8a; --on-accent:#2a181b; --accent-deep:#f2b5af; --sage:#8fc4b0; --plum:#b9a9dc; --amber:#ecc98d; --clay:#f2b5af; --warn-soft:#4b2b2c; --warn:#f2a6a0; --ring-bg:rgba(0,0,0,.25); --hero:linear-gradient(140deg,#4d3238 0%,#3c334b 58%,#2b4039 100%); --hero-fg:#f5e9e8; --hero-muted:#b8a2a9; --hero-chip:rgba(0,0,0,.25); --hero-ring:#e08f8a; --hero-track:rgba(0,0,0,.25); --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-sm:0 2px 8px rgba(0,0,0,.22); --nav-shadow:0 10px 30px rgba(0,0,0,.4); --ring-shade:rgba(0,0,0,.2); --scrim:rgba(0,0,0,.55);
-}
-:root[data-font="serif"]{ --display:"Fraunces",Georgia,"Times New Roman",serif; }
-:root[data-font="rounded"]{ --display:"Fredoka","Quicksand",ui-rounded,-apple-system,"Segoe UI",sans-serif; }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;margin:0;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
@@ -320,6 +296,8 @@ textarea{min-height:64px;resize:vertical}
 .look .sw i{width:14px;height:14px;border-radius:50%;display:block}
 .look .aa{font-size:1.3rem;line-height:1;font-weight:600}
 .top .acts{display:flex;gap:8px}
+.cam{display:none}
+.mamarow{display:flex;align-items:center;gap:10px;min-width:0}
 #save-warn{margin-bottom:14px}
 .ic.warn{background:var(--warn-soft);color:var(--warn)}
 .appt.open{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);font:inherit;color:inherit;cursor:pointer;align-items:center}
@@ -356,21 +334,87 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
 .sheet-in .acts{display:flex;flex-direction:column;gap:8px}
 .sheet-in .acts .btn{width:100%}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;scroll-behavior:auto !important}}
+
+/* ---------- the hatchery look: one dark set, used whatever the phone's light or dark setting ---------- */
+:root[data-look="hatchery"]{--bg:#081014; --surface:#0f1b20; --surface-2:#15262c; --fg:#dcefeb; --muted:#86aaa3; --line:#1f3a40;
+  --blush:#2b2114; --lavender:#12283a; --mint:#0f302b; --butter:#2a2611;
+  --accent:#f2a93b; --on-accent:#1a1204; --accent-deep:#ffc46b; --sage:#5fe0c0; --plum:#86cdfa; --amber:#f2cf5a; --clay:#f0b56a;
+  --warn-soft:#3a1a17; --warn:#ff9486; --ring-bg:rgba(95,224,192,.08);
+  --hero:linear-gradient(165deg,#10292c 0%,#0a161a 70%); --hero-fg:#e8fff9; --hero-muted:#7fb8ad; --hero-chip:rgba(95,224,192,.09); --hero-ring:#f2a93b; --hero-track:rgba(95,224,192,.16);
+  --shadow:none; --shadow-sm:none; --nav-shadow:0 0 0 1px #1f3a40, 0 12px 30px rgba(0,0,0,.6); --ring-shade:rgba(0,0,0,.5); --scrim:rgba(0,0,0,.65);
+  --display:"Chakra Petch","Plus Jakarta Sans",-apple-system,"Segoe UI",sans-serif;
+  --glow:rgba(95,224,192,.35);
+  color-scheme:dark;}
+:root[data-look="hatchery"] body{background-image:linear-gradient(rgba(95,224,192,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(95,224,192,.035) 1px,transparent 1px);background-size:28px 28px;background-attachment:fixed}
+:root[data-look="hatchery"] h1,:root[data-look="hatchery"] h2,:root[data-look="hatchery"] h3{letter-spacing:.01em}
+:root[data-look="hatchery"] .eyebrow{color:var(--sage);letter-spacing:.16em}
+:root[data-look="hatchery"] .card,:root[data-look="hatchery"] .read,:root[data-look="hatchery"] .tile,:root[data-look="hatchery"] .up,:root[data-look="hatchery"] .lrow,:root[data-look="hatchery"] .lesson,:root[data-look="hatchery"] .readitem,:root[data-look="hatchery"] .note,:root[data-look="hatchery"] details,:root[data-look="hatchery"] .mbtn,:root[data-look="hatchery"] .iconbtn,:root[data-look="hatchery"] .back,:root[data-look="hatchery"] .chip,:root[data-look="hatchery"] .sheet-in,:root[data-look="hatchery"] .tint,:root[data-look="hatchery"] .facet,:root[data-look="hatchery"] .callout,:root[data-look="hatchery"] .hero,:root[data-look="hatchery"] .hero-stats div,:root[data-look="hatchery"] .ic,:root[data-look="hatchery"] .btn,:root[data-look="hatchery"] .scale button,:root[data-look="hatchery"] .look button,:root[data-look="hatchery"] textarea,:root[data-look="hatchery"] input,:root[data-look="hatchery"] .mfruit,:root[data-look="hatchery"] .day,:root[data-look="hatchery"] .pill,:root[data-look="hatchery"] .tag,:root[data-look="hatchery"] summary{border-radius:8px}
+:root[data-look="hatchery"] .card,:root[data-look="hatchery"] .read,:root[data-look="hatchery"] .tile,:root[data-look="hatchery"] .up,:root[data-look="hatchery"] .lrow,:root[data-look="hatchery"] .lesson,:root[data-look="hatchery"] .readitem,:root[data-look="hatchery"] .note,:root[data-look="hatchery"] details,:root[data-look="hatchery"] .mbtn,:root[data-look="hatchery"] .iconbtn,:root[data-look="hatchery"] .back,:root[data-look="hatchery"] .chip,:root[data-look="hatchery"] .sheet-in{border:1px solid var(--line)}
+:root[data-look="hatchery"] details.info,:root[data-look="hatchery"] details.info summary{border:0}
+:root[data-look="hatchery"] .tint,:root[data-look="hatchery"] .facet{border:1px solid rgba(95,224,192,.14)}
+:root[data-look="hatchery"] .tint.blush,:root[data-look="hatchery"] .facet.her{border-color:rgba(242,169,59,.22)}
+:root[data-look="hatchery"] .pill,:root[data-look="hatchery"] .tag{text-transform:uppercase;letter-spacing:.08em;border-radius:4px}
+:root[data-look="hatchery"] .btn{text-transform:uppercase;letter-spacing:.06em;font-size:.84rem}
+:root[data-look="hatchery"] .btn.ghost{background:transparent;box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent-deep)}
+:root[data-look="hatchery"] .mark{border-radius:8px;box-shadow:0 0 0 1px var(--line),0 0 14px rgba(242,169,59,.25)}
+:root[data-look="hatchery"] .hero{position:relative;border:1px solid rgba(95,224,192,.38);box-shadow:inset 0 0 40px rgba(95,224,192,.06),0 0 24px rgba(95,224,192,.08);overflow:hidden}
+:root[data-look="hatchery"] .hero::before{content:"";position:absolute;inset:8px;pointer-events:none;background:
+  linear-gradient(var(--sage),var(--sage)) top left/14px 2px no-repeat,linear-gradient(var(--sage),var(--sage)) top left/2px 14px no-repeat,
+  linear-gradient(var(--sage),var(--sage)) top right/14px 2px no-repeat,linear-gradient(var(--sage),var(--sage)) top right/2px 14px no-repeat,
+  linear-gradient(var(--sage),var(--sage)) bottom left/14px 2px no-repeat,linear-gradient(var(--sage),var(--sage)) bottom left/2px 14px no-repeat,
+  linear-gradient(var(--sage),var(--sage)) bottom right/14px 2px no-repeat,linear-gradient(var(--sage),var(--sage)) bottom right/2px 14px no-repeat;opacity:.8}
+:root[data-look="hatchery"] .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.025) 0 1px,transparent 1px 4px)}
+:root[data-look="hatchery"] .hero > *{position:relative;z-index:1}
+:root[data-look="hatchery"] .ring{box-shadow:0 0 22px rgba(242,169,59,.28)}
+:root[data-look="hatchery"] .ring-in{background:radial-gradient(circle at 50% 62%,#3d2a0c 0%,#12191a 62%,#0a1114 100%)}
+:root[data-look="hatchery"] .ring-in .fr,:root[data-look="hatchery"] .ring-in svg{width:96px;height:96px}
+:root[data-look="hatchery"] .hero .big{letter-spacing:.02em;text-shadow:0 0 18px rgba(95,224,192,.35)}
+:root[data-look="hatchery"] .hero-stats div{border:1px solid rgba(95,224,192,.2)}
+:root[data-look="hatchery"] .hero-stats b{color:var(--accent-deep)}
+:root[data-look="hatchery"] .hero-stats span,:root[data-look="hatchery"] .hero-due{display:block;line-height:1.4;text-transform:uppercase;letter-spacing:.08em;font-family:var(--display);font-size:.64rem}
+:root[data-look="hatchery"] .hero-due{font-size:.74rem;color:var(--sage)}
+:root[data-look="hatchery"] .pill.soft{border:1px solid rgba(95,224,192,.3);color:var(--sage)}
+:root[data-look="hatchery"] .mfruit{background:radial-gradient(circle at 50% 62%,#3d2a0c 0%,#12191a 70%);border:1px solid var(--line)}
+:root[data-look="hatchery"] .mbtn[aria-pressed="true"]{background:var(--surface-2);border-color:var(--accent);box-shadow:0 0 12px rgba(242,169,59,.3)}
+:root[data-look="hatchery"] .mbtn[aria-pressed="true"] span{color:var(--accent-deep)}
+:root[data-look="hatchery"] nav.tabs .in{border-radius:12px;background:rgba(12,22,26,.94);backdrop-filter:blur(8px)}
+:root[data-look="hatchery"] nav.tabs button{border-radius:8px;text-transform:uppercase;letter-spacing:.08em;font-size:.62rem}
+:root[data-look="hatchery"] nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:rgba(242,169,59,.1);box-shadow:inset 0 -2px 0 var(--accent)}
+:root[data-look="hatchery"] .check input,:root[data-look="hatchery"] .tick{border-radius:4px}
+:root[data-look="hatchery"] .bar{border-radius:2px}
+:root[data-look="hatchery"] .bar i{border-radius:2px;background:var(--accent)}
+@media (max-width:350px){:root[data-look="hatchery"] .ring-in .fr,:root[data-look="hatchery"] .ring-in svg{width:78px;height:78px}}
+:root[data-look="hatchery"] .hero{padding-top:34px}
+:root[data-look="hatchery"] .cam{position:absolute;top:12px;left:30px;font-family:var(--display);font-weight:600;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);display:flex;align-items:center;gap:6px}
+:root[data-look="hatchery"] .cam i{width:7px;height:7px;border-radius:50%;background:#ff6a5a;box-shadow:0 0 8px #ff6a5a;animation:blink 1.6s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.2}}
+:root[data-look="hatchery"] .ring-in{overflow:hidden;position:relative}
+:root[data-look="hatchery"] .ring-in .fr.anim{width:100%;height:100%;object-fit:cover}
+:root[data-look="hatchery"] .mfruit{overflow:hidden}
+:root[data-look="hatchery"] .mfruit .fr.anim{width:100%;height:100%;object-fit:cover}
+:root[data-look="hatchery"] .ring::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,rgba(95,224,192,.0) 0 82%,rgba(95,224,192,.35) 96%,rgba(95,224,192,0) 100%);animation:sweep 5s linear infinite;-webkit-mask:radial-gradient(circle,transparent 0 53px,#000 54px);mask:radial-gradient(circle,transparent 0 53px,#000 54px)}
+:root[data-look="hatchery"] .ring{position:relative}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){:root[data-look="hatchery"] .ring::after,:root[data-look="hatchery"] .cam i{animation:none}}
+:root[data-look="hatchery"] .mama{width:64px;height:64px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 0 10px rgba(242,169,59,.25))}
+:root[data-look="hatchery"] .mamarow{display:flex;align-items:center;gap:10px;min-width:0}
+:root[data-look="hatchery"] .mama.big{width:104px;height:104px}
 </style>
-<script>(function(){try{var l=JSON.parse(localStorage.getItem("father-look")||"{}"),r=document.documentElement;if(l.c&&l.c!=="sand")r.setAttribute("data-look",l.c);if(l.f&&l.f!=="clean")r.setAttribute("data-font",l.f);}catch(e){}})();</script>
+<script>(function(){var r=document.documentElement,h=true;try{var l=JSON.parse(localStorage.getItem("father-look")||"{}");if(l&&l.v===2&&l.c==="sand")h=false;}catch(e){}r.setAttribute("data-look",h?"hatchery":"sand");})();</script>
 
 <div class="wrap">
-  <div class="callout" id="save-warn" role="alert" hidden><strong>Not saved.</strong> This phone's storage is full, so the last change was not kept. Remove a few bump photos, then make the change again. <button type="button" class="btn small ghost goto" data-goto="log:photos" style="margin-top:8px">Open bump photos</button></div>
+  <div class="callout" id="save-warn" role="alert" hidden><strong>Not saved.</strong> This phone's storage is full, so the last change was not kept. Remove a few <span id="warn-what">bump photos</span>, then make the change again. <button type="button" class="btn small ghost goto" data-goto="log:photos" style="margin-top:8px" id="warn-open">Open bump photos</button></div>
 
   <!-- TODAY -->
   <section id="screen-today" class="screen" aria-labelledby="today-h">
     <header class="top">
-      <div class="brand"><img class="mark" src="mark.webp" alt="" width="40" height="40"><div><span class="eyebrow">Father</span><h1 id="today-h"></h1></div></div>
+      <div class="brand"><img class="mark" alt="" width="40" height="40"><div><span class="eyebrow">Father</span><h1 id="today-h"></h1></div></div>
       <div class="acts"><button type="button" class="iconbtn goto" data-goto="log:notes" aria-label="Notes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M14.5 6.5l3 3"/></svg></button>
       <button type="button" class="iconbtn goto" data-goto="settings:" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button></div>
     </header>
 
     <div class="hero">
+      <span class="cam"><i></i>Nest cam 01</span>
       <div class="ring" id="ring"><div class="ring-in" id="fruit"></div></div>
       <div class="hero-txt">
         <span class="pill soft" id="tri-pill"></span>
@@ -391,7 +435,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     <div class="stack" id="coming-up"></div>
 
     <div class="tint blush stack" id="herday-today">
-      <div class="row between"><h3>How is she today?</h3><button type="button" class="btn small ghost goto" data-goto="log:her">Full log</button></div>
+      <div class="row between"><div class="mamarow"><img class="mama" alt="" hidden><h3 id="herday-h">How is she today?</h3></div><button type="button" class="btn small ghost goto" data-goto="log:her">Full log</button></div>
       <div class="stack" id="herday-summary" hidden>
         <div class="sumrow" id="herday-pills"></div>
         <button type="button" class="linkbtn" id="herday-change">Change</button>
@@ -404,7 +448,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
         <button type="button" class="linkbtn" id="herday-done" hidden>Done</button>
       </div>
       <!-- Outside the folding block on purpose: it stays in reach after the three answers are in. -->
-      <div class="field"><span class="l">Moved today</span><div class="scale three" data-move><button type="button" data-v="15">15 min</button><button type="button" data-v="30">30 min</button><button type="button" data-v="45">45 plus</button></div></div>
+      <div class="field"><span class="l" id="move-l-today">Moved today</span><div class="scale three" data-move><button type="button" data-v="15">15 min</button><button type="button" data-v="30">30 min</button><button type="button" data-v="45">45 plus</button></div></div>
     </div>
 
     <div class="read" id="read-card">
@@ -420,7 +464,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     </div>
 
     <div class="tint butter stack">
-      <div class="row between"><h3>To do this month</h3><span class="small" id="todo-count"></span></div>
+      <div class="row between"><h3 id="todo-h">To do this month</h3><span class="small" id="todo-count"></span></div>
       <ul class="check" id="today-check"></ul>
       <p class="small" id="todo-note" hidden></p>
       <button type="button" class="linkbtn" id="todo-all" hidden></button>
@@ -820,12 +864,13 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
 
     <div id="log-her" class="stack log-pane hidden">
       <div class="tint blush stack">
+        <div class="mamarow" id="mama-intro" hidden><img class="mama big" alt="" hidden><p class="small">Guarding the nest. Log how she is and the week builds itself.</p></div>
         <div class="row between"><h3 id="herday-title">Today</h3><input type="date" id="herday-date" style="width:auto" aria-label="Log date"></div>
         <div class="field"><span class="l">Nausea</span><div class="scale" data-field="nausea"><button type="button" data-v="0">None</button><button type="button" data-v="1">A bit</button><button type="button" data-v="2">Rough</button><button type="button" data-v="3">Awful</button></div></div>
         <div class="field"><span class="l">Energy</span><div class="scale" data-field="energy"><button type="button" data-v="0">Fine</button><button type="button" data-v="1">Tired</button><button type="button" data-v="2">Wiped</button><button type="button" data-v="3">Flat out</button></div></div>
         <div class="field"><span class="l">Mood</span><div class="scale" data-field="mood"><button type="button" data-v="0">Good</button><button type="button" data-v="1">So-so</button><button type="button" data-v="2">Low</button><button type="button" data-v="3">Tearful</button></div></div>
         <div class="field"><span class="l">Sleep</span><div class="scale" data-field="sleep"><button type="button" data-v="0">Good</button><button type="button" data-v="1">Broken</button><button type="button" data-v="2">Poor</button><button type="button" data-v="3">Barely</button></div></div>
-        <div class="field"><span class="l">Moved</span><div class="scale three" data-move><button type="button" data-v="15">15 min</button><button type="button" data-v="30">30 min</button><button type="button" data-v="45">45 plus</button></div></div>
+        <div class="field"><span class="l" id="move-l">Moved</span><div class="scale three" data-move><button type="button" data-v="15">15 min</button><button type="button" data-v="30">30 min</button><button type="button" data-v="45">45 plus</button></div></div>
         <textarea id="herday-text" placeholder="Anything else: cravings, aches, what helped" aria-label="Notes for the day"></textarea>
       </div>
       <div class="card stack">
@@ -951,17 +996,11 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
 
     <div class="card stack">
       <h3>Appearance</h3>
-      <div class="field"><span class="l">Colours</span><div class="look" id="look-c">
+      <div class="look" id="look-c" style="grid-template-columns:1fr 1fr">
+        <button type="button" data-v="hatchery"><span class="sw"><i style="background:#081014"></i><i style="background:#f2a93b"></i><i style="background:#5fe0c0"></i></span>Hatchery</button>
         <button type="button" data-v="sand"><span class="sw"><i style="background:#2f5d50"></i><i style="background:#f5f0e6"></i><i style="background:#e8c26a"></i></span>Sand</button>
-        <button type="button" data-v="sea"><span class="sw"><i style="background:#1f4e79"></i><i style="background:#f1f4f6"></i><i style="background:#f0b676"></i></span>Sea</button>
-        <button type="button" data-v="blossom"><span class="sw"><i style="background:#b54c4b"></i><i style="background:#fbdcd8"></i><i style="background:#e9e1f8"></i></span>Blossom</button>
-      </div></div>
-      <div class="field"><span class="l">Headings</span><div class="look" id="look-f">
-        <button type="button" data-v="clean"><span class="aa" style="font-family:'Plus Jakarta Sans',sans-serif">Aa</span>Clean</button>
-        <button type="button" data-v="serif"><span class="aa" style="font-family:'Fraunces',Georgia,serif">Aa</span>Serif</button>
-        <button type="button" data-v="rounded"><span class="aa" style="font-family:'Fredoka',sans-serif">Aa</span>Rounded</button>
-      </div></div>
-      <p class="small muted">Saved on this phone only.</p>
+      </div>
+      <p class="small muted">Hatchery is the raptor version. Sand is the plain one. Saved on this phone only.</p>
     </div>
 
     <div class="card stack" id="sync-card">
@@ -991,7 +1030,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     <div class="card stack">
       <h3>About</h3>
       <p class="small muted">Built from Brott and Ash Rudick, <em>The Expectant Father</em>, 5th edition, as summarised in the vault. Strong on the father's side, written for the United States, and loose with some figures. The most clearly US-only material has been taken out, and where the book is wrong or dated, that is marked. None of this replaces her doctor.</p>
-      <p class="small muted">Version 7, November 2026.</p>
+      <p class="small muted">Version 8, November 2026.</p>
     </div>
   </section>
 </div>
@@ -1017,6 +1056,29 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
 <script>
 (function(){
   var DEFAULT_LMP = "2026-09-08"; // due 15 June 2027, the date the first scan gives
+  // The look is fixed for the life of the page by the small script in the head. Changing it in Settings reloads.
+  var LOOK = document.documentElement.getAttribute("data-look") === "sand" ? "sand" : "hatchery";
+  document.documentElement.setAttribute("data-look", LOOK);
+  function W(plain, dino){ return LOOK === "hatchery" ? dino : plain; }
+  // Hatchery wording for fixed text. Medical wording is left plain on purpose: visits, medicines, the emergency card, kick counting and contraction timing read the same in both looks.
+  (function dress(){
+    var mk = document.querySelector("img.mark"); if (mk) mk.src = W("mark.webp", "raptor-mark.webp");
+    if (LOOK !== "hatchery") return;
+    function t(sel, text){ var n = document.querySelector(sel); if (n) n.textContent = text; }
+    function tab(name, text){ var b = document.querySelector('nav.tabs [data-screen="'+name+'"]'); if (b && b.lastChild) b.lastChild.nodeValue = text; }
+    t("#screen-today .top .eyebrow", "Hatchery \u00b7 Asset 01");
+    tab("today","Monitor"); tab("timeline","Growth"); tab("learn","Guide"); tab("tools","Kit");
+    t("#screen-timeline .top .eyebrow","Growth chart"); t("#timeline-h","Egg to hatchling");
+    t("#lesson-hub .top .eyebrow","Field guide"); t("#learn-h","Raptor-rearing manual");
+    t("#tool-hub .top .eyebrow","Kit"); t("#tools-h","What the nest needs now");
+    t("#log-hub .top .eyebrow","Logbook"); t("#log-h","Mama raptor, papa raptor");
+    t("#settings-h","Control room");
+    t('[data-log="her"] b',"Mama raptor"); t('[data-log="you"] b',"Papa raptor"); t('[data-log="notes"] b',"Field notes"); t('[data-log="photos"] b',"Nest photos");
+    t('[data-tool="names"] b',"Name the hatchling"); t('[data-tool="bag"] b',"Hatch-day bag"); t('[data-tool="gear"] b',"Nest gear"); t('[data-lesson="library"] b',"The whole field guide");
+    t("#warn-what","nest photos"); t("#warn-open","Open nest photos"); t("#herday-h","Mama raptor today"); t("#todo-h","Papa raptor duties"); t("#move-l-today","On the prowl today"); t("#move-l","On the prowl");
+    document.querySelectorAll("img.mama").forEach(function(i){ i.src = "raptor-mama.webp"; i.hidden = false; });
+    var mi = document.getElementById("mama-intro"); if (mi) mi.hidden = false;
+  })();
   var KEYS = ["lmp","checks","reads","lessons","appts","answers","herday","checkins","kicks","contractions","names","photos","father-meds","father-moves","father-notes","father-visits","father-sos","father-look","screen","lesson","tool","log"];
   var store = {
     get: function(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
@@ -1077,9 +1139,10 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
   };
   var FACES = { 1:[32,38,0.75], 2:[32,40,0.9], 3:[32,42,1], 4:[32,44,0.95], 5:[33,41,1], 6:[32,43,0.9], 7:[32,42,1], 8:[32,46,0.95], 9:[32,42,1] };
   function fruitSVG(n){ var f = FACES[n]; return '<svg viewBox="0 0 64 64" aria-hidden="true">'+BODIES[n]+face(f[0],f[1],f[2])+'</svg>'; }
-  function fruitHTML(n){ return '<img class="fr" src="fruit-'+n+'.webp" alt="" data-n="'+n+'">'; }
+  function fruitHTML(n){ return '<img class="fr" src="'+W("fruit-","raptor-")+n+'.webp" alt="" data-n="'+n+'">'; }
+  // In the hatchery the stage moves, on the monitor and on the selected month, unless the phone asks for less motion.
+  function stageHTML(n){ var still = false; try { still = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){} return (LOOK === "hatchery" && !still) ? '<img class="fr anim" src="raptor-'+n+'-anim.webp" alt="" data-n="'+n+'">' : fruitHTML(n); }
   document.addEventListener("error", function(e){ var t = e.target; if (!t || !t.classList) return; if (t.classList.contains("fr") && t.parentNode) t.outerHTML = fruitSVG(parseInt(t.dataset.n,10)); else if (t.classList.contains("mark")) t.remove(); }, true);
-  (function(){ var mk = document.querySelector(".mark"); if (mk && mk.complete && mk.naturalWidth === 0) mk.remove(); })();
   var IC = {cal:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>',flag:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></svg>',smile:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 14q3 2.6 6 0"/><path d="M9 10h.01M15 10h.01"/></svg>',star:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.3 4.9 5.2.7-3.8 3.7.9 5.3L12 16l-4.6 2.6.9-5.3L4.5 9.6l5.2-.7z"/></svg>',home:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>'};
   function ask(text, yes, no, cancel){
     return new Promise(function(resolve){
@@ -1216,7 +1279,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
   }
   function facetsHTML(m){
     function list(a){ return "<ul>"+a.map(function(x){ return "<li>"+esc(x)+"</li>"; }).join("")+"</ul>"; }
-    return '<div class="facet her"><span class="eyebrow">Her</span>'+list(m.her)+'</div><div class="facet baby"><span class="eyebrow">The baby</span><p class="small">'+esc(m.baby)+'</p>'+(m.babyPts.length? list(m.babyPts):"")+'</div><div class="facet you"><span class="eyebrow">You</span>'+list(m.you)+'</div>';
+    return '<div class="facet her"><span class="eyebrow">'+W("Her","Mama raptor")+'</span>'+list(m.her)+'</div><div class="facet baby"><span class="eyebrow">'+W("The baby","The hatchling")+'</span><p class="small">'+esc(m.baby)+'</p>'+(m.babyPts.length? list(m.babyPts):"")+'</div><div class="facet you"><span class="eyebrow">'+W("You","Papa raptor")+'</span>'+list(m.you)+'</div>';
   }
 
   // ---------- reads ----------
@@ -1236,7 +1299,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
   function renderRead(m, days){
     var r = currentRead(m, days), reads = store.get("reads", {});
     if (!r){ el("read-title").textContent = "The library is loading"; el("read-body").textContent = "If this stays, the reads file did not load."; el("read-more").hidden = true; return; }
-    el("read-tag").textContent = "Today's read \u00b7 "+(TOPICS[r.topic]||r.topic);
+    el("read-tag").textContent = W("Today's read","Field note")+" \u00b7 "+(TOPICS[r.topic]||r.topic);
     el("read-tag").className = "tag "+topicClass(r.topic);
     el("read-title").textContent = r.title; el("read-body").textContent = r.text;
     if (readShown !== r.id){ readShown = r.id; el("read-body").classList.add("clamp"); }
@@ -1305,7 +1368,10 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
   // ---------- her day log ----------
   var herDate = iso(today), weekOffset = 0, herEdit = false;
   var HER_NAMES = {nausea:"Nausea", energy:"Energy", mood:"Mood", sleep:"Sleep"};
-  var HER_LABELS = {nausea:["None","A bit","Rough","Awful"], energy:["Fine","Tired","Wiped","Flat out"], mood:["Good","So-so","Low","Tearful"], sleep:["Good","Broken","Poor","Barely"]};
+  // The hatchery labels are display text only. The log stores the same 0 to 3 values in both looks.
+  var HER_LABELS = W({nausea:["None","A bit","Rough","Awful"], energy:["Fine","Tired","Wiped","Flat out"], mood:["Good","So-so","Low","Tearful"], sleep:["Good","Broken","Poor","Barely"]},
+    {nausea:["Calm","Queasy","Rough","Savage"], energy:["Hunting","Prowling","Dragging","Dormant"], mood:["Purring","Restless","Low","Tearful"], sleep:["Curled up","Broken","Poor","On watch"]});
+  document.querySelectorAll(".scale[data-field]").forEach(function(sc){ sc.querySelectorAll("button").forEach(function(b){ b.textContent = HER_LABELS[sc.dataset.field][parseInt(b.dataset.v,10)]; }); });
   function herLog(){ return store.get("herday", {}); }
   function renderHerDay(){
     var log = herLog(), d = log[herDate] || {};
@@ -1320,7 +1386,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     });
     el("herday-text").value = d.text || "";
     var t = log[iso(today)] || {}, full = t.nausea!==undefined && t.energy!==undefined && t.mood!==undefined, showSum = full && !herEdit;
-    el("herday-note").textContent = full ? "Logged for today." : "A few taps. It builds a week-by-week picture under Log.";
+    el("herday-note").textContent = full ? "Logged for today." : W("A few taps. It builds a week-by-week picture under Log.", "A few taps. It builds a week-by-week picture in the logbook.");
     el("herday-summary").hidden = !showSum; el("herday-quick").hidden = showSum; el("herday-done").hidden = !(herEdit && full);
     if (showSum) el("herday-pills").innerHTML = ["nausea","energy","mood"].map(function(f){ return '<span class="pill">'+HER_NAMES[f]+": "+HER_LABELS[f][t[f]].toLowerCase()+'</span>'; }).join("") + (movedOn(iso(today)) ? '<span class="pill">Moved: '+movedOn(iso(today))+' min</span>' : "");
     renderWeek();
@@ -1540,20 +1606,15 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
   var toolsAll = false;
   el("tool-all").addEventListener("click", function(){ toolsAll = !toolsAll; renderHubs(); });
 
-  // ---------- appearance: colours and heading typeface, kept on this phone ----------
-  function look(){ var l = store.get("father-look", null); if (!l || typeof l !== "object") l = {}; return { c: ["sand","sea","blossom"].indexOf(l.c) >= 0 ? l.c : "sand", f: ["clean","serif","rounded"].indexOf(l.f) >= 0 ? l.f : "clean" }; }
+  // ---------- appearance: the hatchery look or the plain Sand one, kept on this phone ----------
+  // father-look: { v:2, c:"hatchery" or "sand" }. Anything saved before version 8 counts as hatchery.
   function applyLook(){
-    var l = look(), r = document.documentElement;
-    if (l.c === "sand") r.removeAttribute("data-look"); else r.setAttribute("data-look", l.c);
-    if (l.f === "clean") r.removeAttribute("data-font"); else r.setAttribute("data-font", l.f);
-    el("look-c").querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.v===l.c)); });
-    el("look-f").querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.v===l.f)); });
+    el("look-c").querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.v === LOOK)); });
     // The installed app paints the status bar from this tag.
-    var bg = getComputedStyle(r).getPropertyValue("--bg").trim();
+    var bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
     if (bg) document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.setAttribute("content", bg); });
   }
-  el("look-c").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ var l = look(); l.c = b.dataset.v; store.set("father-look", l); applyLook(); }); });
-  el("look-f").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ var l = look(); l.f = b.dataset.v; store.set("father-look", l); applyLook(); }); });
+  el("look-c").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ if (b.dataset.v === LOOK) return; if (store.set("father-look", { v:2, c:b.dataset.v })) location.reload(); }); });
   try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyLook); } catch(e){}
   applyLook();
 
@@ -1728,10 +1789,11 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
   syncUI(); if (syncOn()) pull(false);
 
   // ---------- navigation: tabs, hubs and the panes behind them ----------
-  var BACK_LABEL = { lesson:"Lessons", tool:"Tools", log:"Log" };
+  var BACK_LABEL = W({ lesson:"Lessons", tool:"Tools", log:"Log" }, { lesson:"Guide", tool:"Kit", log:"Logbook" });
   var PANE_TITLES = { "lesson-feelings":"Your feelings, month by month", "lesson-her":"Looking after her", "lesson-food":"Food and nutrition", "lesson-labour":"Labour and birth", "lesson-prep":"Preparing for after the birth", "lesson-home":"The first weeks home", "lesson-library":"The whole library",
     "tool-kicks":"Kick counter", "tool-contractions":"Contraction timer", "tool-names":"Ten names each", "tool-bag":"Hospital bag", "tool-sos":"Emergency card", "tool-gear":"Gear list",
     "log-her":"Her day", "log-you":"Your weekly check-in", "log-appts":"Visits to the doctor", "log-photos":"Bump photos", "log-meds":"Medicines and vitamins", "log-notes":"Notes" };
+  if (LOOK === "hatchery"){ var PT = { "lesson-library":"The whole field guide", "tool-bag":"Hatch-day bag", "tool-gear":"Nest gear", "log-her":"Mama raptor's day", "log-you":"Papa raptor check-in", "log-photos":"Nest photos", "log-notes":"Field notes" }; Object.keys(PT).forEach(function(k){ PANE_TITLES[k] = PT[k]; }); }
   function showHub(prefix){
     document.querySelectorAll("."+prefix+"-pane").forEach(function(p){ p.classList.add("hidden"); });
     el(prefix+"-hub").classList.remove("hidden"); renderHubs(); window.scrollTo(0,0);
@@ -1810,7 +1872,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     el("tool-later").textContent = later.length ? "Arriving later: "+later.join(", ")+"." : ""; el("tool-later").hidden = !later.length;
     el("tool-all").hidden = !toolsAll && !later.length; el("tool-all").textContent = toolsAll ? "Hide the later tools" : "Show all tools";
     var nt = store.get("father-notes", []); el("st-notes").textContent = nt.length ? nt.length+(nt.length===1?" note":" notes") : "Write the first one";
-    el("lib-count").textContent = READS.length+" reads, by topic or search";
+    el("lib-count").textContent = READS.length+W(" reads, by topic or search"," field notes, by topic or search");
   }
 
   // ---------- today: coming up, and a short to-do list ----------
@@ -1824,8 +1886,8 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     var kd = keyDates().map(function(k){ return {k:k, d:weekStart(lmp,k.w)}; }).filter(function(x){ return x.d >= today; })[0];
     if (kd) rows.push(upRow("flag","mint", esc(kd.k.label), fmt(kd.d)+", week "+kd.k.w, dayWord(Math.round((kd.d-today)/86400000)), "timeline:"));
     var hist = store.get("checkins", []), last = hist.length ? parse(hist[hist.length-1].d) : null;
-    if (!last || Math.round((today-last)/86400000) >= 7) rows.push(upRow("smile","butter","Your weekly check-in", last ? "Last saved "+fmt(last) : "Five questions, once a week", "Due", "log:you", "due"));
-    el("coming-up").innerHTML = '<h3 class="sech">Coming up</h3>'+rows.join(""); bindGotos();
+    if (!last || Math.round((today-last)/86400000) >= 7) rows.push(upRow("smile","butter",W("Your weekly check-in","Papa raptor check-in"), last ? "Last saved "+fmt(last) : "Five questions, once a week", "Due", "log:you", "due"));
+    el("coming-up").innerHTML = '<h3 class="sech">'+W("Coming up","Incoming")+'</h3>'+rows.join(""); bindGotos();
   }
   var todoAll = false;
   function trimTodo(){
@@ -1867,7 +1929,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     var state = end < today ? "past" : start > today ? "" : "now";
     var pill = state==="now" ? '<span class="pill now">Now</span>' : state==="past" ? '<span class="pill past">Done</span>' : '<span class="pill">Ahead</span>';
     var mr = readsForMonth(mm.n).filter(function(r){ return r.months; });
-    box.innerHTML = '<div class="mhead"><div class="mfruit">'+fruitHTML(mm.n)+'</div><div class="stack" style="gap:4px;align-items:flex-start;min-width:0">'+pill+'<h2>'+esc(mm.title)+'</h2><p class="small muted">Month '+mm.n+', '+fmt(start)+' to '+fmt(end)+'. As big as '+esc(f.name)+'.</p></div></div>'
+    box.innerHTML = '<div class="mhead"><div class="mfruit">'+stageHTML(mm.n)+'</div><div class="stack" style="gap:4px;align-items:flex-start;min-width:0">'+pill+'<h2>'+esc(mm.title)+'</h2><p class="small muted">Month '+mm.n+', '+fmt(start)+' to '+fmt(end)+'. As big as '+esc(f.name)+'.</p></div></div>'
       + '<div class="facets">'+facetsHTML(mm)+'</div>'
       + (mm.todo.length ? '<div class="tint butter stack"><h3>To do</h3><ul class="check" id="panel-check"></ul></div>' : '')
       + (mr.length ? '<details class="fold"><summary><div class="t"><h3>Reads for this month</h3><span class="small muted">'+mr.length+' from the book</span></div><span class="chev">›</span></summary><div class="body"><div class="readlist">'+mr.map(readItemHTML).join("")+'</div></div></details>' : '');
@@ -1881,14 +1943,14 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     var due = weekStart(lmp, 40), toDue = Math.round((due - today)/86400000), m = monthFor(week), tri = week<14 ? 1 : week<28 ? 2 : 3, f = FRUIT[m.n];
     curMonth = m.n; if (selMonth === null) selMonth = String(m.n);
     el("today-h").textContent = DOW[today.getDay()]+", "+fmt(today);
-    el("tri-pill").textContent = "Trimester "+tri+" · Month "+m.n;
+    el("tri-pill").textContent = W("Trimester ","Phase ")+tri+" · Month "+m.n;
     el("h-week").textContent = "Week "+Math.max(0,week); el("h-day").textContent = day === 0 ? "to the day" : "and "+day+(day === 1 ? " day" : " days");
     el("h-size").textContent = "As big as "+f.name; el("h-dim").textContent = f.dim.charAt(0).toUpperCase()+f.dim.slice(1);
-    el("h-due").textContent = "Due about "+fmtY(due);
-    el("fruit").innerHTML = fruitHTML(m.n);
+    el("h-due").textContent = W("Due about ","Hatch window \u00b7 ")+fmtY(due);
+    el("fruit").innerHTML = stageHTML(m.n);
     var pct = Math.max(0, Math.min(100, Math.round(days/280*100))); el("ring").style.setProperty("--p", pct); el("p-pct").textContent = pct+"%";
     el("s-days").textContent = Math.max(0,toDue); el("s-weeks").textContent = Math.max(0, Math.ceil(toDue/7));
-    el("month-title").textContent = "This month: "+m.title.toLowerCase();
+    el("month-title").textContent = W("This month: ","This phase: ")+m.title.toLowerCase();
     el("month-label").textContent = "Weeks "+m.w[0]+" to "+m.w[1]+", "+fmt(weekStart(lmp,m.w[0]))+" to "+fmt(addDays(weekStart(lmp,m.w[1]+1),-1));
     el("today-facets").innerHTML = facetsHTML(m);
     checklist(el("today-check"), m.todo.length ? m.todo : ["Nothing on the list yet. Open the Journey to read ahead."], "m"+m.n); trimTodo();
