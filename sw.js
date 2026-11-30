@@ -1,8 +1,9 @@
-const CACHE = "father-v4";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./reads.js", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); self.skipWaiting(); });
+const CACHE = "father-v5";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./reads.js", "./apple-touch-icon.png", "./fruit-1.webp", "./fruit-2.webp", "./fruit-3.webp", "./fruit-4.webp", "./fruit-5.webp", "./fruit-6.webp", "./fruit-7.webp", "./fruit-8.webp", "./fruit-9.webp", "./icon-192.png", "./icon-512.png", "./mark.webp"];
+self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: "reload" }))))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+  // Only this app's old caches. Other apps served from the same address keep theirs.
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("father-") && k !== CACHE).map(k => caches.delete(k)))));
   self.clients.claim();
 });
 self.addEventListener("fetch", e => {
@@ -11,11 +12,11 @@ self.addEventListener("fetch", e => {
   if (url.origin === location.origin) {
     if (e.request.mode === "navigate") {
       // Network first so updates arrive, cached copy when offline
-      e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put("./index.html", cp)); return r; })
-        .catch(() => caches.match("./index.html")));
+      e.respondWith(fetch(new Request(e.request.url, { cache: "no-cache" })).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put("./index.html", cp)); return r; })
+        .catch(() => caches.open(CACHE).then(c => c.match("./index.html"))));
       return;
     }
-    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+    e.respondWith(caches.open(CACHE).then(c => c.match(e.request)).then(r => r || fetch(e.request)));
     return;
   }
   if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {

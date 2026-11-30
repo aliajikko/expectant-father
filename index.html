@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbf6f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#241c20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fdf6f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211a1f" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -19,297 +19,373 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
-/* Layout: a natal tracker. Soft gradient hero, a daily read, tinted rounded cards in one column, a pill tab bar. */
+/* Layout: one calm column for a phone. A ring hero with the month's character, short cards for today, hubs of tiles for everything else, a floating pill tab bar. */
 :root{
-  --bg:#fbf6f2; --surface:#ffffff; --fg:#4a3a3c; --muted:#8e7c7e; --line:#efe3df;
-  --blush:#f8dcd8; --lavender:#e9e0f6; --mint:#dcefe6; --butter:#fdf0d5;
-  --rose:#d9847f; --rose-deep:#b8615c; --sage:#6f9e8d; --plum:#7b6b9c; --amber:#9a6a1f;
-  --warn-soft:#fde3df; --warn:#b4514b; --shadow:0 6px 20px rgba(120,80,80,.08);
-  --display:"Quicksand", "Nunito", -apple-system, "Segoe UI", sans-serif;
-  --body:"Nunito", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --bg:#fdf6f1; --surface:#ffffff; --surface-2:#fbefeb; --fg:#40313a; --muted:#8b7884; --line:#f1e4e0;
+  --blush:#fbdcd8; --lavender:#e9e1f8; --mint:#d9f0e6; --butter:#fdefd0;
+  --rose:#cf6a68; --on-rose:#ffffff; --rose-deep:#a94b4c; --sage:#4f8a78; --plum:#70609a; --amber:#8f5e14;
+  --warn-soft:#fde2de; --warn:#b0403d; --ring-bg:rgba(255,255,255,.7);
+  --shadow:0 8px 24px rgba(120,70,80,.09); --shadow-sm:0 2px 8px rgba(120,70,80,.07); --scrim:rgba(64,49,58,.42);
+  --display:"Fredoka","Quicksand",ui-rounded,-apple-system,"Segoe UI",sans-serif;
+  --body:"Figtree","Nunito",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#241c20; --surface:#2f262b; --fg:#f3e8e6; --muted:#b39c9e; --line:#43373c;
-    --blush:#4a3237; --lavender:#3b3348; --mint:#2d3f39; --butter:#46392a;
-    --rose:#e49a94; --rose-deep:#f0b3ad; --sage:#8fbfae; --plum:#b2a3d4; --amber:#e9c58a;
-    --warn-soft:#4a2c2c; --warn:#f0a39d; --shadow:0 6px 20px rgba(0,0,0,.25); color-scheme:dark;
+    --bg:#211a1f; --surface:#2d242a; --surface-2:#372c33; --fg:#f5e9e8; --muted:#b8a2a9; --line:#44373e;
+    --blush:#4d3238; --lavender:#3c334b; --mint:#2b4039; --butter:#473a28;
+    --rose:#e08f8a; --on-rose:#2a181b; --rose-deep:#f2b5af; --sage:#8fc4b0; --plum:#b9a9dc; --amber:#ecc98d;
+    --warn-soft:#4b2b2c; --warn:#f2a6a0; --ring-bg:rgba(0,0,0,.25);
+    --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-sm:0 2px 8px rgba(0,0,0,.22); --scrim:rgba(0,0,0,.55); color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#241c20; --surface:#2f262b; --fg:#f3e8e6; --muted:#b39c9e; --line:#43373c;
-  --blush:#4a3237; --lavender:#3b3348; --mint:#2d3f39; --butter:#46392a;
-  --rose:#e49a94; --rose-deep:#f0b3ad; --sage:#8fbfae; --plum:#b2a3d4; --amber:#e9c58a;
-  --warn-soft:#4a2c2c; --warn:#f0a39d; --shadow:0 6px 20px rgba(0,0,0,.25); color-scheme:dark;
+  --bg:#211a1f; --surface:#2d242a; --surface-2:#372c33; --fg:#f5e9e8; --muted:#b8a2a9; --line:#44373e;
+  --blush:#4d3238; --lavender:#3c334b; --mint:#2b4039; --butter:#473a28;
+  --rose:#e08f8a; --on-rose:#2a181b; --rose-deep:#f2b5af; --sage:#8fc4b0; --plum:#b9a9dc; --amber:#ecc98d;
+  --warn-soft:#4b2b2c; --warn:#f2a6a0; --ring-bg:rgba(0,0,0,.25);
+  --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-sm:0 2px 8px rgba(0,0,0,.22); --scrim:rgba(0,0,0,.55); color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;margin:0;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 120px}
-h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.2;text-wrap:balance;margin:0}
-h1{font-size:2.1rem} h2{font-size:1.45rem} h3{font-size:1.1rem}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 124px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2;text-wrap:balance;margin:0;letter-spacing:.005em}
+h1{font-size:1.6rem} h2{font-size:1.35rem} h3{font-size:1.08rem}
 p{margin:0}
 a{color:var(--rose-deep)}
-.eyebrow{font-family:var(--display);font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+button{font:inherit;color:inherit}
+.eyebrow{font-family:var(--display);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .muted{color:var(--muted)} .small{font-size:.9rem}
-.screen{display:flex;flex-direction:column;gap:18px}
+.hidden{display:none !important}
+[hidden]{display:none !important}
+.screen{display:flex;flex-direction:column;gap:16px}
+.hub{display:flex;flex-direction:column;gap:16px}
 .stack{display:flex;flex-direction:column;gap:10px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .between{justify-content:space-between}
-.card{background:var(--surface);border-radius:22px;padding:18px;box-shadow:var(--shadow);min-width:0}
-.tint{border-radius:22px;padding:18px;min-width:0}
+
+/* page header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:40px;height:40px;border-radius:12px;box-shadow:var(--shadow-sm);flex:0 0 auto}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);box-shadow:var(--shadow-sm);display:grid;place-items:center;cursor:pointer;color:var(--muted);flex:0 0 auto}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+.backbar{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.back{font-family:var(--display);font-weight:600;font-size:.92rem;background:var(--surface);border:0;border-radius:999px;padding:8px 14px 8px 10px;box-shadow:var(--shadow-sm);color:var(--rose-deep);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+
+/* surfaces */
+.card{background:var(--surface);border-radius:24px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.tint{border-radius:24px;padding:18px;min-width:0}
 .tint.blush{background:var(--blush)} .tint.lavender{background:var(--lavender)} .tint.mint{background:var(--mint)} .tint.butter{background:var(--butter)}
-.hero{border-radius:28px;padding:22px 20px 18px;background:linear-gradient(135deg,var(--blush) 0%,var(--lavender) 60%,var(--mint) 100%);display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;box-shadow:var(--shadow)}
-.hero .big{font-family:var(--display);font-size:3.2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-.hero .big small{font-size:1.1rem;font-weight:600;color:var(--muted);margin-left:4px}
-.hero .sub{font-weight:600}
-.fruit{width:112px;height:112px;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;box-shadow:var(--shadow);padding:8px}
-.fruit svg{width:66px;height:66px}
-.fruit .name{font-family:var(--display);font-weight:700;font-size:.85rem;line-height:1.1}
-.fruit .dim{font-size:.68rem;color:var(--muted);line-height:1.1}
-@media (max-width:380px){.hero{grid-template-columns:1fr}.fruit{width:96px;height:96px}}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:var(--surface);border-radius:18px;padding:12px 10px;text-align:center;box-shadow:var(--shadow)}
-.stat .n{font-family:var(--display);font-size:1.5rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
-.stat .l{font-size:.72rem;color:var(--muted);font-weight:600}
-.ring{height:10px;background:var(--surface);border-radius:5px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.06)}
-.ring i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--rose),var(--plum))}
-.read{background:var(--surface);border-radius:22px;padding:18px;box-shadow:var(--shadow);border:2px solid var(--lavender)}
-.tag{display:inline-flex;align-items:center;gap:6px;background:var(--lavender);color:var(--plum);font-family:var(--display);font-weight:700;font-size:.72rem;padding:4px 10px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
-.tag.her{background:var(--blush);color:var(--rose-deep)} .tag.food{background:var(--butter);color:var(--amber)} .tag.you{background:var(--mint);color:var(--sage)}
-.read h3{margin-top:10px;font-size:1.2rem} .read p{margin-top:6px}
-.btn{font-family:var(--display);font-weight:700;font-size:.9rem;padding:10px 16px;border-radius:999px;border:0;background:var(--rose);color:#fff;cursor:pointer;box-shadow:var(--shadow)}
-.btn.ghost{background:var(--surface);color:var(--rose-deep);border:2px solid var(--blush);box-shadow:none}
-.btn.small{padding:7px 12px;font-size:.8rem}
-.btn.big{font-size:1.1rem;padding:16px 26px}
-.btn[aria-pressed="true"]{background:var(--sage);color:#fff;border-color:transparent}
+.pill{display:inline-block;font-family:var(--display);font-size:.74rem;font-weight:600;letter-spacing:.03em;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--sage);white-space:nowrap}
+.pill.now{background:var(--rose);color:var(--on-rose)} .pill.past{background:var(--line);color:var(--muted)} .pill.soft{background:var(--ring-bg);color:var(--fg)}
+.pill.due{background:var(--butter);color:var(--amber)}
+
+/* hero */
+.hero{border-radius:30px;padding:18px;background:linear-gradient(140deg,var(--blush) 0%,var(--lavender) 58%,var(--mint) 100%);box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center}
+.ring{--p:0;width:128px;height:128px;border-radius:50%;background:conic-gradient(var(--rose) calc(var(--p)*1%),var(--ring-bg) 0);display:grid;place-items:center;flex:0 0 auto}
+.ring-in{width:108px;height:108px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:inset 0 2px 8px rgba(120,70,80,.08)}
+.ring-in .fr,.ring-in svg{width:84px;height:84px}
+.fr{display:block;object-fit:contain}
+.hero-txt{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.hero .big{font-family:var(--display);font-size:2.3rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero .big small{display:block;font-size:.95rem;font-weight:500;color:var(--muted);margin-top:4px}
+.hero .sub{font-family:var(--display);font-weight:500;font-size:1.05rem;line-height:1.25}
+.hero-stats{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hero-stats div{background:var(--ring-bg);border-radius:16px;padding:8px 6px;text-align:center}
+.hero-stats b{display:block;font-family:var(--display);font-size:1.25rem;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.hero-stats span{font-size:.72rem;color:var(--muted);font-weight:600}
+.hero-due{grid-column:1 / -1;text-align:center;color:var(--muted);font-weight:600}
+@media (max-width:350px){.ring{width:108px;height:108px}.ring-in{width:90px;height:90px}.ring-in .fr,.ring-in svg{width:68px;height:68px}.hero .big{font-size:2rem}}
+
+/* coming up rows */
+.sech{font-size:1rem}
+.up{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--surface);border:0;border-radius:20px;padding:12px 14px;box-shadow:var(--shadow-sm);cursor:pointer}
+.up .t{min-width:0;display:flex;flex-direction:column}
+.up .t b{font-weight:600;line-height:1.3}
+.up .t small{color:var(--muted);font-size:.84rem;line-height:1.3}
+.ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto}
+.ic.blush{background:var(--blush);color:var(--rose-deep)} .ic.lavender{background:var(--lavender);color:var(--plum)} .ic.mint{background:var(--mint);color:var(--sage)} .ic.butter{background:var(--butter);color:var(--amber)}
+
+/* buttons */
+.btn{font-family:var(--display);font-weight:600;font-size:.95rem;padding:10px 18px;border-radius:999px;border:0;background:var(--rose);color:var(--on-rose);cursor:pointer;box-shadow:var(--shadow-sm);min-height:42px}
+.btn.ghost{background:var(--surface);color:var(--rose-deep);box-shadow:inset 0 0 0 2px var(--blush)}
+.btn.small{padding:7px 14px;font-size:.84rem;min-height:36px}
+.btn.big{font-size:1.15rem;padding:16px 30px;min-height:56px}
+.btn[aria-pressed="true"]{background:var(--sage);color:var(--on-rose);box-shadow:none}
 .btn:disabled{opacity:.5;cursor:default}
+.linkbtn{background:none;border:0;padding:4px 0;font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--rose-deep);cursor:pointer;align-self:flex-start}
+textarea:focus,input:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+
+/* read card */
+.read{background:var(--surface);border-radius:24px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--lavender);color:var(--plum);font-family:var(--display);font-weight:600;font-size:.72rem;padding:4px 10px;border-radius:999px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.tag.her{background:var(--blush);color:var(--rose-deep)} .tag.food{background:var(--butter);color:var(--amber)} .tag.you{background:var(--mint);color:var(--sage)}
+.read h3{font-size:1.2rem}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+
+/* lists and checks */
 ul{margin:0;padding-left:1.15em} li{margin:5px 0}
-.check{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px}
+.check{list-style:none;padding:0;display:flex;flex-direction:column;gap:2px}
 .check li{margin:0}
-.check label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:7px 0}
-.check input{appearance:none;-webkit-appearance:none;margin:3px 0 0;width:22px;height:22px;flex:0 0 auto;border-radius:50%;border:2px solid var(--rose);background:var(--surface);position:relative;cursor:pointer}
+.check label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:8px 0}
+.check input{appearance:none;-webkit-appearance:none;margin:1px 0 0;width:24px;height:24px;flex:0 0 auto;border-radius:50%;border:2px solid var(--rose);background:var(--surface);position:relative;cursor:pointer}
 .check input:checked{background:var(--rose);border-color:var(--rose)}
-.check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.check input:checked::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid var(--on-rose);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .check input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
-.pill{display:inline-block;font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--sage)}
-.pill.now{background:var(--rose);color:#fff} .pill.past{background:var(--line);color:var(--muted)}
-details{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);min-width:0}
-details.now{outline:2px solid var(--rose)}
-summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:center}
+
+/* folds */
+details{background:var(--surface);border-radius:24px;box-shadow:var(--shadow);min-width:0}
+summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:center;border-radius:24px}
 summary::-webkit-details-marker{display:none}
 summary .t{flex:1;min-width:0}
-summary .chev{color:var(--muted);transition:transform .2s;font-size:1.3rem}
-details[open] summary .chev{transform:rotate(90deg)}
+.chev{color:var(--muted);transition:transform .2s;font-size:1.3rem;line-height:1;font-family:var(--display)}
+details[open] > summary .chev{transform:rotate(90deg)}
 details .body{padding:0 18px 18px;display:flex;flex-direction:column;gap:12px}
+details.info{background:none;box-shadow:none;border-radius:0}
+details.info summary{padding:0;font-family:var(--display);font-weight:600;font-size:.86rem;color:var(--plum);display:inline-flex;gap:6px}
+details.info .body{padding:8px 0 0}
+details.callout{background:var(--warn-soft);box-shadow:none}
+details.callout summary strong{color:var(--warn);font-family:var(--display);font-weight:600}
+.callout{border-radius:20px;background:var(--warn-soft);padding:14px 16px;color:var(--fg)}
+.callout strong{color:var(--warn)} .callout.soft{background:var(--mint)}
+
+/* month facets */
 .facets{display:grid;grid-template-columns:1fr;gap:10px}
-.facet{border-radius:18px;padding:14px 16px;min-width:0}
+.facet{border-radius:20px;padding:14px 16px;min-width:0}
 .facet .eyebrow{display:block;margin-bottom:4px}
 .facet.her{background:var(--blush)} .facet.her .eyebrow{color:var(--rose-deep)}
 .facet.baby{background:var(--lavender)} .facet.baby .eyebrow{color:var(--plum)}
 .facet.you{background:var(--mint)} .facet.you .eyebrow{color:var(--sage)}
-.facet.do{background:var(--butter)} .facet.do .eyebrow{color:var(--amber)}
+
+/* journey */
+.mstrip{position:relative;display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.mstrip::-webkit-scrollbar{display:none}
+.mbtn{flex:0 0 auto;width:74px;border:0;background:var(--surface);border-radius:20px;padding:8px 4px 8px;box-shadow:var(--shadow-sm);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;scroll-snap-align:center;position:relative}
+.mbtn .fr,.mbtn svg{width:42px;height:42px}
+.mbtn .glyph{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--lavender);color:var(--plum)}
+.mbtn span{font-family:var(--display);font-weight:600;font-size:.74rem;color:var(--muted);line-height:1.2}
+.mbtn[aria-pressed="true"]{background:var(--rose)} .mbtn[aria-pressed="true"] span{color:var(--on-rose)}
+.mbtn.cur::after{content:"";position:absolute;top:7px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 2px var(--surface)}
+.mhead{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.mfruit{width:84px;height:84px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-sm);display:grid;place-items:center}
+.mfruit .fr,.mfruit svg{width:64px;height:64px}
 .keydates{display:flex;flex-direction:column}
-.kd{display:grid;grid-template-columns:5.5em 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.kd{display:grid;grid-template-columns:4.6em 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
 .kd:first-child{border-top:0}
-.kd .d{font-family:var(--display);font-variant-numeric:tabular-nums;font-weight:700;font-size:.9rem;line-height:1.2}
+.kd .d{font-family:var(--display);font-variant-numeric:tabular-nums;font-weight:600;font-size:.92rem;line-height:1.25}
 .kd .d span{display:block;font-family:var(--body);font-weight:600;font-size:.72rem;color:var(--muted)}
 .kd.past{opacity:.55} .kd.next .d{color:var(--rose-deep)}
-.callout{border-radius:18px;background:var(--warn-soft);padding:14px 16px;color:var(--fg)}
-.callout strong{color:var(--warn)} .callout.soft{background:var(--mint)}
+
+/* tables */
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-top:1px solid var(--line)}
-th{font-family:var(--display);font-weight:700;border-top:0}
+th{font-family:var(--display);font-weight:600;border-top:0}
 .tablewrap{overflow-x:auto}
+
+/* learn */
+.lessons{display:flex;flex-direction:column;gap:10px}
+.lrow{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--surface);border:0;border-radius:22px;padding:12px 14px;box-shadow:var(--shadow-sm);cursor:pointer}
+.lrow .num{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:1.1rem}
+.lrow .t{min-width:0;display:flex;flex-direction:column}
+.lrow .t b{font-family:var(--display);font-weight:600;line-height:1.25}
+.lrow .t small{color:var(--muted);font-size:.84rem;line-height:1.3}
+.lrow .done{font-family:var(--display);font-size:.74rem;font-weight:600;color:var(--sage)}
 .lesson-grid{display:grid;grid-template-columns:1fr;gap:10px}
-.lesson{border-radius:18px;padding:14px 16px;background:var(--surface);box-shadow:var(--shadow)}
-.lesson .when{font-family:var(--display);color:var(--plum);font-weight:700;font-size:.78rem;letter-spacing:.03em;text-transform:uppercase}
+.lesson{border-radius:20px;padding:14px 16px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.lesson .when{font-family:var(--display);color:var(--plum);font-weight:600;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase}
 .lesson h3{margin-top:2px}
-.library{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:380px){.library{grid-template-columns:1fr}}
-.libcard{border:0;text-align:left;font:inherit;color:var(--fg);border-radius:22px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:110px;box-shadow:var(--shadow)}
-.libcard h3{font-size:1.02rem} .libcard .n{font-size:.76rem;color:var(--muted);font-weight:600}
-.libcard[aria-pressed="true"]{outline:3px solid var(--rose)}
-.libcard .done{font-family:var(--display);font-size:.72rem;font-weight:700;color:var(--sage)}
-textarea,input[type="date"],input[type="text"],input[type="search"],input[type="time"]{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:.95rem;background:var(--surface);color:var(--fg)}
-textarea{min-height:64px;resize:vertical}
-textarea:focus,input:focus,button:focus-visible{outline:3px solid var(--lavender);outline-offset:1px}
 .steps{counter-reset:s;list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:2.2em 1fr;gap:8px;align-items:start;margin:0}
-.steps li::before{content:counter(s);font-family:var(--display);font-weight:700;width:1.8em;height:1.8em;border-radius:50%;background:var(--lavender);color:var(--plum);display:flex;align-items:center;justify-content:center;font-size:.85rem}
-.appts{display:flex;flex-direction:column;gap:6px}
-.appt{display:grid;grid-template-columns:5.5em 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:600;width:1.8em;height:1.8em;border-radius:50%;background:var(--lavender);color:var(--plum);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--display);font-weight:600;font-size:.8rem;padding:7px 13px;border-radius:999px;border:0;background:var(--surface);box-shadow:var(--shadow-sm);color:var(--fg);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--plum);color:var(--bg)}
+.readlist{display:flex;flex-direction:column;gap:8px}
+.readitem{background:var(--surface);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+.readitem summary{padding:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-radius:8px}
+.readitem summary h3{font-size:1rem;flex:1 1 60%;min-width:0}
+.readitem .body{padding:10px 0 0}
+.readitem.done summary h3{color:var(--muted)}
+.fold .readitem{background:var(--surface-2);box-shadow:none}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:var(--surface);border:0;border-radius:24px;padding:16px;box-shadow:var(--shadow);cursor:pointer;min-height:132px;min-width:0}
+.tile b{font-family:var(--display);font-weight:600;font-size:1.05rem;line-height:1.2}
+.tile small{color:var(--muted);font-size:.84rem;line-height:1.3}
+.tile.wide{grid-column:1 / -1;flex-direction:row;align-items:center;min-height:0}
+.tile.wide .t{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+
+/* forms */
+textarea,input[type="date"],input[type="text"],input[type="search"],input[type="time"]{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px 12px;font:inherit;font-size:1rem;background:var(--surface);color:var(--fg);min-height:44px}
+textarea{min-height:64px;resize:vertical}
+.field{display:flex;flex-direction:column;gap:6px}
+.field .l{font-weight:600;font-family:var(--display);font-size:.9rem}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.scale button{font-family:var(--display);font-weight:600;font-size:.82rem;padding:10px 2px;border-radius:14px;border:0;background:var(--surface);box-shadow:var(--shadow-sm);color:var(--fg);cursor:pointer;line-height:1.1;white-space:nowrap;min-height:42px}
+.scale button[aria-pressed="true"]{background:var(--rose);color:var(--on-rose)}
+.sumrow{display:flex;gap:6px;flex-wrap:wrap}
+.sumrow .pill{background:var(--surface);color:var(--fg);font-size:.8rem;padding:5px 12px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.day{min-width:0;border:0;border-radius:14px;padding:7px 0;text-align:center;font-size:.72rem;background:var(--surface-2);cursor:pointer;color:var(--fg)}
+.day .dn{font-family:var(--display);font-weight:600}
+.day .dots{display:flex;justify-content:center;gap:2px;margin-top:3px}
+.day .dots i{width:6px;height:6px;flex:0 0 auto;border-radius:50%;background:var(--line);display:block}
+.day .dots i.l1{background:var(--sage)} .day .dots i.l2{background:var(--amber)} .day .dots i.l3{background:var(--rose)}
+.day.today{box-shadow:inset 0 0 0 2px var(--rose)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.checkin .q{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.checkin .q:first-child{border-top:0}
+.appts{display:flex;flex-direction:column}
+.appt{display:grid;grid-template-columns:4.6em 1fr auto;gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
 .appt:first-child{border-top:0}
-.appt .d{font-family:var(--display);font-weight:700;font-size:.9rem}
-.appt .x{background:none;border:0;color:var(--muted);font-size:1.1rem;cursor:pointer;padding:4px 8px}
+.appt .d{font-family:var(--display);font-weight:600;font-size:.92rem;line-height:1.25}
+.x{background:none;border:0;color:var(--muted);font-size:1.2rem;cursor:pointer;width:36px;height:36px;border-radius:50%}
 .appt textarea{margin-top:6px;min-height:44px}
 .apptform{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
 .apptform .btn{grid-column:1 / -1;width:max-content}
+.apptform label{display:flex;flex-direction:column;gap:4px;min-width:0}
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ph{margin:0;position:relative;background:var(--surface);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.ph{margin:0;position:relative;background:var(--surface-2);border-radius:16px;overflow:hidden}
 .ph img{width:100%;aspect-ratio:3 / 4;object-fit:cover;display:block}
-.ph figcaption{font-size:.72rem;padding:6px 8px;font-weight:600;line-height:1.2}
-.ph .x{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.45);color:#fff;border:0;border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:1rem;line-height:1}
-#month-fold summary .t h3{margin-top:4px}
+.ph figcaption{font-size:.74rem;padding:6px 8px;font-weight:600;line-height:1.2}
+.ph .x{position:absolute;top:4px;right:4px;background:var(--scrim);color:#fff;width:28px;height:28px;font-size:1rem;line-height:1}
 .duedate{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
 @media (max-width:460px){.duedate{grid-template-columns:1fr 1fr}.duedate input{grid-column:1 / -1}}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{font-family:var(--display);font-weight:700;font-size:.78rem;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
-.readlist{display:flex;flex-direction:column;gap:8px}
-.readitem{background:var(--surface);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
-.readitem summary{padding:0;display:flex;gap:10px;align-items:center}
-.readitem summary h3{font-size:1rem;flex:1}
-.readitem .body{padding:10px 0 0}
-.readitem.done summary h3{color:var(--muted)}
-/* scale pickers for the her-day log */
-.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.scale button{font-family:var(--display);font-weight:700;font-size:.78rem;padding:9px 4px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;line-height:1.1}
-.scale button[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
-.logrow{display:grid;grid-template-columns:6.5em 1fr;gap:10px;align-items:center}
-.logrow .l{font-weight:700;font-family:var(--display);font-size:.88rem}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.day{border-radius:12px;padding:6px 2px;text-align:center;font-size:.7rem;background:var(--surface);box-shadow:var(--shadow)}
-.day .dn{font-family:var(--display);font-weight:700}
-.day .dots{display:flex;justify-content:center;gap:2px;margin-top:3px}
-.day .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
-.day .dots i.l1{background:var(--mint)} .day .dots i.l2{background:var(--butter)} .day .dots i.l3{background:var(--blush)}
-.day.today{outline:2px solid var(--rose)}
-/* tools */
-.toolhead{display:flex;gap:12px;align-items:center}
-.counter{text-align:center;padding:10px 0}
-.counter .n{font-family:var(--display);font-size:4rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-.counter .l{color:var(--muted);font-weight:600}
-.history{display:flex;flex-direction:column;gap:4px}
-.hrow{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem;font-variant-numeric:tabular-nums}
-.hrow:first-child{border-top:0}
-.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.namecol{display:flex;flex-direction:column;gap:6px}
-.namecol .n{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:12px;background:var(--surface);box-shadow:var(--shadow);font-weight:600}
-.namecol .n.struck{text-decoration:line-through;color:var(--muted);opacity:.7}
-.namecol .n button{background:none;border:0;color:var(--muted);cursor:pointer;padding:2px 4px;font-size:.95rem}
-.namecol .n .keep{color:var(--sage)}
-.nameform{display:grid;grid-template-columns:1fr auto;gap:6px}
 .ioform{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #sync-key{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;letter-spacing:.02em}
 .sync-status{font-weight:600}
-.checkin .q{display:grid;grid-template-columns:1fr;gap:6px;padding:8px 0;border-top:1px solid var(--line)}
-.checkin .q:first-child{border-top:0}
-.checkin .scale{grid-template-columns:repeat(4,1fr)}
+
+/* tools */
+.counter{text-align:center;padding:6px 0}
+.counter .n{font-family:var(--display);font-size:4.2rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.counter .l{color:var(--muted);font-weight:600}
+.history{display:flex;flex-direction:column}
+.hrow{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.92rem;font-variant-numeric:tabular-nums}
+.hrow:first-child{border-top:0}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.names{grid-template-columns:1fr}}
+.namecol{display:flex;flex-direction:column;gap:6px;min-width:0}
+.namecol .n{display:flex;align-items:center;gap:2px;padding:4px 4px 4px 12px;border-radius:14px;background:var(--surface-2);font-weight:600;min-width:0}
+.namecol .n > span{overflow-wrap:anywhere}
+.namecol .n.struck > span{text-decoration:line-through;color:var(--muted)}
+.namecol .n button{background:none;border:0;color:var(--muted);cursor:pointer;width:30px;height:34px;font-size:1rem;flex:0 0 auto}
+.namecol .n .keep{color:var(--sage)}
+.nameform{display:grid;grid-template-columns:1fr auto;gap:6px}
+
+/* tab bar */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none}
-nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(90,60,60,.18);pointer-events:auto}
-nav.tabs button{font-family:var(--display);font-size:.68rem;font-weight:700;background:none;border:0;color:var(--muted);padding:8px 2px 6px;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-radius:28px;padding:6px;box-shadow:0 10px 30px rgba(90,60,60,.2);pointer-events:auto}
+nav.tabs button{font-family:var(--display);font-size:.7rem;font-weight:600;background:none;border:0;color:var(--muted);padding:7px 2px 6px;border-radius:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px}
+nav.tabs button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blush)}
-.hidden{display:none}
-@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+
+/* confirm sheet */
+.sheet{position:fixed;inset:0;z-index:40;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet-in{background:var(--surface);border-radius:28px;padding:22px 20px;max-width:480px;width:100%;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.sheet-in .acts{display:flex;flex-direction:column;gap:8px}
+.sheet-in .acts .btn{width:100%}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;scroll-behavior:auto !important}}
 </style>
 
 <div class="wrap">
 
   <!-- TODAY -->
   <section id="screen-today" class="screen" aria-labelledby="today-h">
-    <div class="row between">
-      <div><span class="eyebrow">For the father</span><h2 id="today-h" style="font-size:1.2rem"></h2></div>
-      <span class="pill now" id="tri-pill"></span>
-    </div>
+    <header class="top">
+      <div class="brand"><img class="mark" src="mark.webp" alt="" width="40" height="40"><div><span class="eyebrow">Father</span><h1 id="today-h"></h1></div></div>
+      <button type="button" class="iconbtn goto" data-goto="settings:" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button>
+    </header>
+
     <div class="hero">
-      <div>
+      <div class="ring" id="ring"><div class="ring-in" id="fruit"></div></div>
+      <div class="hero-txt">
+        <span class="pill soft" id="tri-pill"></span>
         <div class="big"><span id="h-week"></span><small id="h-day"></small></div>
-        <p class="sub" id="h-month"></p>
-        <p class="small muted" id="h-due"></p>
+        <p class="sub" id="h-size"></p>
+        <p class="small muted" id="h-dim"></p>
       </div>
-      <div class="fruit" id="fruit"></div>
-    </div>
-    <div class="stack" style="gap:6px">
-      <div class="ring"><i id="progress" style="width:0%"></i></div>
-      <div class="row between small muted"><span>Last period</span><span id="p-pct"></span><span>Due</span></div>
-    </div>
-    <div class="stats">
-      <div class="stat"><div class="n" id="s-days"></div><div class="l">days to go</div></div>
-      <div class="stat"><div class="n" id="s-weeks"></div><div class="l">weeks left</div></div>
-      <div class="stat"><div class="n" id="s-read"></div><div class="l">reads done</div></div>
+      <div class="hero-stats">
+        <div><b id="s-days"></b><span>days to go</span></div>
+        <div><b id="s-weeks"></b><span>weeks left</span></div>
+        <div><b id="p-pct"></b><span>of the way</span></div>
+      </div>
+      <p class="hero-due small" id="h-due"></p>
     </div>
 
-    <div class="read">
-      <span class="tag" id="read-tag">Today's read</span>
+    <div class="stack" id="coming-up"></div>
+
+    <div class="tint blush stack" id="herday-today">
+      <div class="row between"><h3>How is she today?</h3><button type="button" class="btn small ghost goto" data-goto="log:her">Full log</button></div>
+      <div class="stack" id="herday-summary" hidden>
+        <div class="sumrow" id="herday-pills"></div>
+        <button type="button" class="linkbtn" id="herday-change">Change</button>
+      </div>
+      <div class="stack" id="herday-quick">
+        <div class="field"><span class="l">Nausea</span><div class="scale" data-field="nausea"><button type="button" data-v="0">None</button><button type="button" data-v="1">A bit</button><button type="button" data-v="2">Rough</button><button type="button" data-v="3">Awful</button></div></div>
+        <div class="field"><span class="l">Energy</span><div class="scale" data-field="energy"><button type="button" data-v="0">Fine</button><button type="button" data-v="1">Tired</button><button type="button" data-v="2">Wiped</button><button type="button" data-v="3">Flat out</button></div></div>
+        <div class="field"><span class="l">Mood</span><div class="scale" data-field="mood"><button type="button" data-v="0">Good</button><button type="button" data-v="1">So-so</button><button type="button" data-v="2">Low</button><button type="button" data-v="3">Tearful</button></div></div>
+        <p class="small muted" id="herday-note"></p>
+        <button type="button" class="linkbtn" id="herday-done" hidden>Done</button>
+      </div>
+    </div>
+
+    <div class="read" id="read-card">
+      <div class="row between"><span class="tag" id="read-tag">Today's read</span></div>
       <h3 id="read-title"></h3>
-      <p id="read-body"></p>
-      <p class="small muted" id="read-page" style="margin-top:8px"></p>
-      <div class="row" style="margin-top:12px">
+      <p id="read-body" class="clamp"></p>
+      <button type="button" class="linkbtn" id="read-more">Read more</button>
+      <p class="small muted" id="read-page"></p>
+      <div class="row">
         <button type="button" class="btn small" id="read-done">Mark as read</button>
         <button type="button" class="btn small ghost" id="read-next">Another one</button>
       </div>
     </div>
 
-    <div class="tint blush stack" id="herday-today">
-      <div class="row between"><h3>How is she today?</h3><button type="button" class="btn small ghost goto" data-goto="log:her">Full log</button></div>
-      <div class="logrow"><span class="l">Nausea</span><div class="scale" data-field="nausea"><button type="button" data-v="0">None</button><button type="button" data-v="1">A bit</button><button type="button" data-v="2">Rough</button><button type="button" data-v="3">Awful</button></div></div>
-      <div class="logrow"><span class="l">Energy</span><div class="scale" data-field="energy"><button type="button" data-v="0">Fine</button><button type="button" data-v="1">Tired</button><button type="button" data-v="2">Wiped</button><button type="button" data-v="3">Flat out</button></div></div>
-      <div class="logrow"><span class="l">Mood</span><div class="scale" data-field="mood"><button type="button" data-v="0">Good</button><button type="button" data-v="1">So-so</button><button type="button" data-v="2">Low</button><button type="button" data-v="3">Tearful</button></div></div>
-      <p class="small muted" id="herday-note"></p>
-    </div>
-
     <div class="tint butter stack">
-      <span class="eyebrow" style="color:var(--amber)">For you to do this month</span>
+      <div class="row between"><h3>To do this month</h3><span class="small" id="todo-count"></span></div>
       <ul class="check" id="today-check"></ul>
+      <p class="small" id="todo-note" hidden></p>
+      <button type="button" class="linkbtn" id="todo-all" hidden></button>
     </div>
 
-    <details id="month-fold"><summary><div class="t"><span class="eyebrow" id="month-label"></span><h3 id="month-title"></h3></div><span class="chev">&#8250;</span></summary><div class="body"><div class="facets" id="today-facets"></div><button type="button" class="btn small ghost goto" data-goto="timeline:">Open the journey</button></div></details>
+    <details id="month-fold"><summary><div class="t"><span class="eyebrow" id="month-label"></span><h3 id="month-title"></h3></div><span class="chev">&#8250;</span></summary><div class="body"><div class="facets" id="today-facets"></div><button type="button" class="btn small ghost goto" data-goto="timeline:" style="align-self:flex-start">Open the journey</button></div></details>
 
-    <div class="card stack">
-      <div class="row between"><h3>Next appointment</h3><button type="button" class="btn small ghost goto" data-goto="log:appts">All</button></div>
-      <div id="next-appt"></div>
-    </div>
-
-    <div class="callout">
-      <strong>Call the doctor the same day</strong> for bleeding, sharp or severe abdominal pain, severe headache or blurred vision, fever, waters breaking early, or the baby moving noticeably less. This is general guidance. The book has no danger-sign list, so ask for the hospital's own and note it under Ask.
-    </div>
+    <details class="callout" id="doctor-fold"><summary><div class="t"><strong>When to call the doctor the same day</strong></div><span class="chev">&#8250;</span></summary><div class="body"><p>Bleeding, sharp or severe abdominal pain, severe headache or blurred vision, fever, waters breaking early, or the baby moving noticeably less. This is general guidance. The book has no danger-sign list, so ask for the hospital's own and note it under Ask the doctor.</p><button type="button" class="btn small ghost goto" data-goto="log:ask" style="align-self:flex-start">Ask the doctor</button></div></details>
   </section>
 
   <!-- JOURNEY -->
   <section id="screen-timeline" class="screen hidden" aria-labelledby="timeline-h">
-    <div class="stack" style="gap:4px">
-      <span class="eyebrow">The journey</span>
-      <h2 id="timeline-h">Nine months, then birth, then home</h2>
-      <p class="muted small">Tap a month. Each has what she is going through, what the baby is doing, what you are likely to feel, and what to do. Ticks are kept on this phone.</p>
-    </div>
+    <header class="top"><div><span class="eyebrow">The journey</span><h1 id="timeline-h">Month by month</h1></div></header>
+    <div class="mstrip" id="month-strip"></div>
+    <div class="stack" id="month-panel" style="gap:14px"></div>
     <div class="card stack">
-      <h3>Key dates</h3>
+      <div class="row between"><h3>Key dates</h3><button type="button" class="btn small ghost" id="kd-toggle">Show all</button></div>
       <div class="keydates" id="keydates"></div>
       <p class="small muted">Counted in completed weeks from the first day of her last period, the way doctors count. Only about one baby in twenty arrives on the due date.</p>
-    </div>
-    <div class="stack" id="timeline"></div>
-    <div class="card stack">
-      <h3>Adjust the due date</h3>
-      <p class="small muted">The first scan usually moves it by a few days. Enter the doctor's date and everything here shifts to match.</p>
-      <div class="duedate">
-        <input type="date" id="due-input" aria-label="Due date">
-        <button type="button" class="btn small" id="due-save">Save</button>
-        <button type="button" class="btn small ghost" id="due-reset">Reset</button>
-      </div>
     </div>
   </section>
 
   <!-- LEARN -->
   <section id="screen-learn" class="screen hidden" aria-labelledby="learn-h">
-    <div class="stack" style="gap:4px">
-      <span class="eyebrow">Learn</span>
-      <h2 id="learn-h">Lessons and the library</h2>
+    <div class="hub" id="lesson-hub">
+      <header class="top"><div><span class="eyebrow">Learn</span><h1 id="learn-h">Lessons and reads</h1></div></header>
       <p class="muted small" id="learn-progress"></p>
+      <div class="lessons" id="learn-nav">
+        <button type="button" class="lrow" data-lesson="feelings"><span class="num ic mint">1</span><span class="t"><b>Your feelings, month by month</b><small>What you are likely to feel and what to do with it</small></span><span class="done" data-done="feelings"></span><span class="chev">&#8250;</span></button>
+        <button type="button" class="lrow" data-lesson="her"><span class="num ic blush">2</span><span class="t"><b>Looking after her</b><small>Morning sickness, the rules, the appointments</small></span><span class="done" data-done="her"></span><span class="chev">&#8250;</span></button>
+        <button type="button" class="lrow" data-lesson="food"><span class="num ic butter">3</span><span class="t"><b>Food and nutrition</b><small>What she should eat and what to avoid</small></span><span class="done" data-done="food"></span><span class="chev">&#8250;</span></button>
+        <button type="button" class="lrow" data-lesson="labour"><span class="num ic lavender">4</span><span class="t"><b>Labour and birth</b><small>The stages, your job, a C-section, emergencies</small></span><span class="done" data-done="labour"></span><span class="chev">&#8250;</span></button>
+        <button type="button" class="lrow" data-lesson="prep"><span class="num ic mint">5</span><span class="t"><b>Preparing for after the birth</b><small>Gear and arrangements to sort in advance</small></span><span class="done" data-done="prep"></span><span class="chev">&#8250;</span></button>
+        <button type="button" class="lrow" data-lesson="home"><span class="num ic blush">6</span><span class="t"><b>The first weeks home</b><small>Her recovery, moods, safe sleep, and you</small></span><span class="done" data-done="home"></span><span class="chev">&#8250;</span></button>
+        <button type="button" class="lrow" data-lesson="library"><span class="num ic lavender"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg></span><span class="t"><b>The whole library</b><small id="lib-count"></small></span><span class="done"></span><span class="chev">&#8250;</span></button>
+      </div>
     </div>
-    <div class="library" id="learn-nav">
-      <button type="button" class="libcard tint mint" data-lesson="feelings"><span class="n">Lesson 1</span><h3>Your feelings, month by month</h3><span class="done" data-done="feelings"></span></button>
-      <button type="button" class="libcard tint blush" data-lesson="her"><span class="n">Lesson 2</span><h3>Looking after her</h3><span class="done" data-done="her"></span></button>
-      <button type="button" class="libcard tint butter" data-lesson="food"><span class="n">Lesson 3</span><h3>Food and nutrition</h3><span class="done" data-done="food"></span></button>
-      <button type="button" class="libcard tint lavender" data-lesson="labour"><span class="n">Lesson 4</span><h3>Labour and birth</h3><span class="done" data-done="labour"></span></button>
-      <button type="button" class="libcard tint mint" data-lesson="prep"><span class="n">Lesson 5</span><h3>Preparing for after the birth</h3><span class="done" data-done="prep"></span></button>
-      <button type="button" class="libcard tint blush" data-lesson="home"><span class="n">Lesson 6</span><h3>The first weeks home</h3><span class="done" data-done="home"></span></button>
-      <button type="button" class="libcard tint lavender" data-lesson="library"><span class="n">Browse</span><h3>The whole library</h3><span class="done" id="lib-count"></span></button>
-    </div>
-
     <div id="lesson-feelings" class="stack lesson-pane hidden">
       <div class="callout soft">The book's central idea: you run about a trimester behind her. She feels pregnant from the start. For you it becomes real in steps, the heartbeat, the scan, the first kick, and for many men only on meeting the baby. Nearly every feeling on this list is normal, and saying it out loud works better than hiding it.</div>
       <div class="lesson-grid" id="feelings-grid"></div>
@@ -558,31 +634,29 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
       <p class="small muted" id="lib-summary"></p>
       <div class="readlist" id="lib-list"></div>
     </div>
+
   </section>
 
   <!-- TOOLS -->
   <section id="screen-tools" class="screen hidden" aria-labelledby="tools-h">
-    <div class="stack" style="gap:4px">
-      <span class="eyebrow">Tools</span>
-      <h2 id="tools-h">Four things to have ready</h2>
-      <p class="muted small">Kicks from month 5, contractions at the end, names and the bag from month 7. All kept on this phone.</p>
-    </div>
-    <div class="chips" id="tool-nav">
-      <button type="button" class="chip" data-tool="kicks" aria-pressed="true">Kick counter</button>
-      <button type="button" class="chip" data-tool="contractions" aria-pressed="false">Contractions</button>
-      <button type="button" class="chip" data-tool="names" aria-pressed="false">Names</button>
-      <button type="button" class="chip" data-tool="bag" aria-pressed="false">Hospital bag</button>
+    <div class="hub" id="tool-hub">
+      <header class="top"><div><span class="eyebrow">Tools</span><h1 id="tools-h">Four things to have ready</h1></div></header>
+      <div class="tiles" id="tool-nav">
+        <button type="button" class="tile" data-tool="kicks"><span class="ic mint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="11.5" cy="15" rx="4" ry="5.5"/><circle cx="7" cy="7.5" r="1.1"/><circle cx="10" cy="5.5" r="1.2"/><circle cx="13.5" cy="5.5" r="1.3"/><circle cx="16.8" cy="7.6" r="1.5"/></svg></span><b>Kick counter</b><small id="st-kicks"></small></button>
+        <button type="button" class="tile" data-tool="contractions"><span class="ic blush"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 13V9M10 3h4"/></svg></span><b>Contraction timer</b><small id="st-contractions"></small></button>
+        <button type="button" class="tile" data-tool="names"><span class="ic lavender"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V5h7l9 9-7 7z"/><circle cx="8.5" cy="9.5" r="1.3"/></svg></span><b>Names</b><small id="st-names"></small></button>
+        <button type="button" class="tile" data-tool="bag"><span class="ic butter"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="12" rx="2.5"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><b>Hospital bag</b><small id="st-bag"></small></button>
+      </div>
     </div>
 
-    <div id="tool-kicks" class="stack tool-pane">
+    <div id="tool-kicks" class="stack tool-pane hidden">
       <div class="card stack">
-        <h3>Kick counter</h3>
-        <p class="small muted">From about month 5 she will feel the baby move. A common way to count is to time how long it takes to feel ten movements, at a time of day when the baby is usually active. Tap once per kick, roll or jab. A clear change from the baby's usual pattern, especially much less movement, is a reason to call the doctor the same day. The book has no counting rule of its own, so this is the general method.</p>
         <div class="counter"><div class="n" id="kick-n">0</div><div class="l" id="kick-l">kicks in this session</div></div>
         <div class="row" style="justify-content:center">
           <button type="button" class="btn big" id="kick-tap">Kick</button>
           <button type="button" class="btn ghost" id="kick-reset">Finish session</button>
         </div>
+        <details class="info"><summary>How to count</summary><div class="body"><p class="small muted">From about month 5 she will feel the baby move. A common way to count is to time how long it takes to feel ten movements, at a time of day when the baby is usually active. Tap once per kick, roll or jab. A clear change from the baby's usual pattern, especially much less movement, is a reason to call the doctor the same day. The book has no counting rule of its own, so this is the general method.</p></div></details>
       </div>
       <div class="card stack">
         <h3>Past sessions</h3>
@@ -592,14 +666,13 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
 
     <div id="tool-contractions" class="stack tool-pane hidden">
       <div class="card stack">
-        <h3>Contraction timer</h3>
-        <p class="small muted">Tap when one starts and again when it ends. The timer shows how long each lasts and the gap between them. Real labour gets longer, stronger and closer together whatever she does, and is often felt in the back. Call the doctor before you leave for the hospital. Their instruction outranks anything here.</p>
         <div class="counter"><div class="n" id="con-n">0:00</div><div class="l" id="con-l">tap to start a contraction</div></div>
         <div class="row" style="justify-content:center">
           <button type="button" class="btn big" id="con-tap">Start</button>
           <button type="button" class="btn ghost" id="con-clear">Clear all</button>
         </div>
         <div class="tint lavender" id="con-summary"></div>
+        <details class="info"><summary>How to use it</summary><div class="body"><p class="small muted">Tap when one starts and again when it ends. The timer shows how long each lasts and the gap between them. Real labour gets longer, stronger and closer together whatever she does, and is often felt in the back. Call the doctor before you leave for the hospital. Their instruction outranks anything here.</p></div></details>
       </div>
       <div class="card stack">
         <h3>Last contractions</h3>
@@ -609,16 +682,15 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
 
     <div id="tool-names" class="stack tool-pane hidden">
       <div class="card stack">
-        <h3>Ten names each</h3>
-        <p class="small muted">The book's method: each of you lists ten, swap lists, strike what you can't live with, repeat until a shortlist stands. Check the initials and the obvious nicknames before you get attached. Tap the tick to keep a name on the shortlist, the cross to strike it.</p>
+        <div class="nameform">
+          <input type="text" id="name-input" placeholder="Add a name" aria-label="Add a name">
+          <div class="row" style="gap:6px"><button type="button" class="btn small" id="name-add-you">Mine</button><button type="button" class="btn small ghost" id="name-add-her">Hers</button></div>
+        </div>
         <div class="names">
           <div class="namecol" id="names-you"><span class="eyebrow">Your ten</span></div>
           <div class="namecol" id="names-her"><span class="eyebrow">Her ten</span></div>
         </div>
-        <div class="nameform">
-          <input type="text" id="name-input" placeholder="Add a name">
-          <div class="row" style="gap:6px"><button type="button" class="btn small" id="name-add-you">Mine</button><button type="button" class="btn small ghost" id="name-add-her">Hers</button></div>
-        </div>
+        <details class="info"><summary>The ten names method</summary><div class="body"><p class="small muted">The book's method: each of you lists ten, swap lists, strike what you can't live with, repeat until a shortlist stands. Check the initials and the obvious nicknames before you get attached. Tap the tick to keep a name on the shortlist, the cross to strike it.</p></div></details>
       </div>
       <div class="tint mint stack">
         <h3>Shortlist</h3>
@@ -627,75 +699,58 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     </div>
 
     <div id="tool-bag" class="stack tool-pane hidden">
-      <div class="card stack">
-        <h3>Hospital bag</h3>
-        <p class="small muted">Packed by month 8. The book's list, with the island added: anything you would need if you had to stay near the hospital for days. Tick as you pack.</p>
-        <span class="eyebrow">For her</span>
-        <ul class="check" id="bag-her"></ul>
-        <span class="eyebrow">For the baby</span>
-        <ul class="check" id="bag-baby"></ul>
-        <span class="eyebrow">For you</span>
-        <ul class="check" id="bag-you"></ul>
-        <span class="eyebrow">Papers and the plan</span>
-        <ul class="check" id="bag-papers"></ul>
-      </div>
+      <p class="small muted">Packed by month 8. The book's list, with the island added: anything you would need if you had to stay near the hospital for days. Tick as you pack.</p>
+      <div class="card stack"><h3>For her</h3><ul class="check" id="bag-her"></ul></div>
+      <div class="card stack"><h3>For the baby</h3><ul class="check" id="bag-baby"></ul></div>
+      <div class="card stack"><h3>For you</h3><ul class="check" id="bag-you"></ul></div>
+      <div class="card stack"><h3>Papers and the plan</h3><ul class="check" id="bag-papers"></ul></div>
     </div>
   </section>
 
   <!-- LOG -->
   <section id="screen-log" class="screen hidden" aria-labelledby="log-h">
-    <div class="stack" style="gap:4px">
-      <span class="eyebrow">Log</span>
-      <h2 id="log-h">Her days, your weeks, the appointments</h2>
-      <p class="muted small">Two taps a day for her, one check-in a week for you. Patterns show up here that neither of you would notice day to day.</p>
-    </div>
-    <div class="chips" id="log-nav">
-      <button type="button" class="chip" data-log="her" aria-pressed="true">Her day</button>
-      <button type="button" class="chip" data-log="you" aria-pressed="false">Your check-in</button>
-      <button type="button" class="chip" data-log="appts" aria-pressed="false">Appointments</button>
-      <button type="button" class="chip" data-log="photos" aria-pressed="false">Photos</button>
-      <button type="button" class="chip" data-log="ask" aria-pressed="false">Ask the doctor</button>
-    </div>
-
-    <div id="log-photos" class="stack log-pane hidden">
-      <div class="card stack">
-        <h3>Bump photos</h3>
-        <p class="small muted">The book says one a month, then weekly from month 8, from the front and the side. Each is stored small on this phone and included in the backup.</p>
-        <label class="btn small" style="display:inline-block;width:max-content">Add a photo<input type="file" id="photo-input" accept="image/*" style="display:none"></label>
-        <div class="photos" id="photo-strip"></div>
+    <div class="hub" id="log-hub">
+      <header class="top"><div><span class="eyebrow">Log</span><h1 id="log-h">Her days, your weeks</h1></div></header>
+      <div class="tiles" id="log-nav">
+        <button type="button" class="tile" data-log="her"><span class="ic blush"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><b>Her day</b><small id="st-her"></small></button>
+        <button type="button" class="tile" data-log="you"><span class="ic mint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 14q3 2.6 6 0"/><path d="M9 10h.01M15 10h.01"/></svg></span><b>Your check-in</b><small id="st-you"></small></button>
+        <button type="button" class="tile" data-log="appts"><span class="ic lavender"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><b>Appointments</b><small id="st-appts"></small></button>
+        <button type="button" class="tile" data-log="photos"><span class="ic butter"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.5-2h7l1.5 2h3V19H4z"/><circle cx="12" cy="13.5" r="3.3"/></svg></span><b>Bump photos</b><small id="st-photos"></small></button>
+        <button type="button" class="tile wide" data-log="ask"><span class="ic lavender"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v11h-8l-4 3.5V16H5z"/><path d="M10 9.2a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.4M12 14.2h.01"/></svg></span><span class="t"><b>Ask the doctor</b><small id="st-ask"></small></span><span class="chev">&#8250;</span></button>
       </div>
     </div>
 
-    <div id="log-her" class="stack log-pane">
+    <div id="log-her" class="stack log-pane hidden">
       <div class="tint blush stack">
         <div class="row between"><h3 id="herday-title">Today</h3><input type="date" id="herday-date" style="width:auto" aria-label="Log date"></div>
-        <div class="logrow"><span class="l">Nausea</span><div class="scale" data-field="nausea"><button type="button" data-v="0">None</button><button type="button" data-v="1">A bit</button><button type="button" data-v="2">Rough</button><button type="button" data-v="3">Awful</button></div></div>
-        <div class="logrow"><span class="l">Energy</span><div class="scale" data-field="energy"><button type="button" data-v="0">Fine</button><button type="button" data-v="1">Tired</button><button type="button" data-v="2">Wiped</button><button type="button" data-v="3">Flat out</button></div></div>
-        <div class="logrow"><span class="l">Mood</span><div class="scale" data-field="mood"><button type="button" data-v="0">Good</button><button type="button" data-v="1">So-so</button><button type="button" data-v="2">Low</button><button type="button" data-v="3">Tearful</button></div></div>
-        <div class="logrow"><span class="l">Sleep</span><div class="scale" data-field="sleep"><button type="button" data-v="0">Good</button><button type="button" data-v="1">Broken</button><button type="button" data-v="2">Poor</button><button type="button" data-v="3">Barely</button></div></div>
-        <textarea id="herday-text" placeholder="Anything else: cravings, aches, what helped"></textarea>
+        <div class="field"><span class="l">Nausea</span><div class="scale" data-field="nausea"><button type="button" data-v="0">None</button><button type="button" data-v="1">A bit</button><button type="button" data-v="2">Rough</button><button type="button" data-v="3">Awful</button></div></div>
+        <div class="field"><span class="l">Energy</span><div class="scale" data-field="energy"><button type="button" data-v="0">Fine</button><button type="button" data-v="1">Tired</button><button type="button" data-v="2">Wiped</button><button type="button" data-v="3">Flat out</button></div></div>
+        <div class="field"><span class="l">Mood</span><div class="scale" data-field="mood"><button type="button" data-v="0">Good</button><button type="button" data-v="1">So-so</button><button type="button" data-v="2">Low</button><button type="button" data-v="3">Tearful</button></div></div>
+        <div class="field"><span class="l">Sleep</span><div class="scale" data-field="sleep"><button type="button" data-v="0">Good</button><button type="button" data-v="1">Broken</button><button type="button" data-v="2">Poor</button><button type="button" data-v="3">Barely</button></div></div>
+        <textarea id="herday-text" placeholder="Anything else: cravings, aches, what helped" aria-label="Notes for the day"></textarea>
       </div>
       <div class="card stack">
-        <div class="row between"><h3>This week</h3><div class="row" style="gap:4px"><button type="button" class="btn small ghost" id="week-prev">Earlier</button><button type="button" class="btn small ghost" id="week-next">Later</button></div></div>
+        <div class="row between"><h3>This week</h3><div class="row" style="gap:6px"><button type="button" class="btn small ghost" id="week-prev">Earlier</button><button type="button" class="btn small ghost" id="week-next">Later</button></div></div>
         <div class="week" id="week-strip"></div>
-        <p class="small muted">Each day shows nausea, energy, mood and sleep as four dots. Green is fine, yellow is some, pink is a hard day. The nausea row is the one to watch in months 2 and 3, and the mood row after the birth.</p>
+        <div class="legend"><span><i style="background:var(--sage)"></i>fine</span><span><i style="background:var(--amber)"></i>some</span><span><i style="background:var(--rose)"></i>a hard day</span></div>
         <p class="small" id="week-insight"></p>
+        <details class="info"><summary>How to read the dots</summary><div class="body"><p class="small muted">Each day shows nausea, energy, mood and sleep as four dots, in that order. The nausea dot is the one to watch in months 2 and 3, and the mood dot after the birth. Tap a day to see or change it.</p></div></details>
       </div>
       <div class="card stack">
         <h3>Summary for the doctor</h3>
         <p class="small muted">The last four weeks as plain text: rough days, low days, poor nights, and her notes. Copied to the clipboard to read out or show.</p>
         <div class="row"><button type="button" class="btn small" id="doc-summary">Make summary</button><span class="small muted" id="doc-msg"></span></div>
-        <textarea id="doc-text" hidden style="min-height:140px"></textarea>
+        <textarea id="doc-text" hidden style="min-height:140px" aria-label="Summary for the doctor"></textarea>
       </div>
     </div>
 
     <div id="log-you" class="stack log-pane hidden">
       <div class="tint mint stack checkin">
-        <h3>Your weekly check-in</h3>
-        <p class="small muted">Five questions, once a week. In men the low moods of pregnancy and the postpartum months tend to show as irritability, withdrawal and overwork rather than sadness, which is why people miss them. Answer for the past seven days.</p>
+        <p class="small">Answer for the past seven days.</p>
         <div id="checkin-qs"></div>
         <div class="row between"><button type="button" class="btn" id="checkin-save">Save this week</button><span class="small muted" id="checkin-last"></span></div>
         <p class="small" id="checkin-result"></p>
+        <details class="info"><summary>Why these five questions</summary><div class="body"><p class="small muted">In men the low moods of pregnancy and the postpartum months tend to show as irritability, withdrawal and overwork rather than sadness, which is why people miss them. Five questions, once a week.</p></div></details>
       </div>
       <div class="card stack">
         <h3>Past check-ins</h3>
@@ -705,17 +760,19 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
 
     <div id="log-appts" class="stack log-pane hidden">
       <div class="card stack">
-        <h3>Appointments</h3>
-        <div class="appts" id="appts"></div>
+        <h3>Add a visit</h3>
         <div class="apptform">
-          <label class="small muted" style="display:flex;flex-direction:column;gap:4px">Date<input type="date" id="appt-date"></label>
-          <label class="small muted" style="display:flex;flex-direction:column;gap:4px">Time<input type="time" id="appt-time"></label>
-          <label class="small muted" style="display:flex;flex-direction:column;gap:4px;grid-column:1 / -1">What<input type="text" id="appt-label" placeholder="Scan, bloods, clinic"></label>
+          <label class="small muted">Date<input type="date" id="appt-date"></label>
+          <label class="small muted">Time<input type="time" id="appt-time"></label>
+          <label class="small muted" style="grid-column:1 / -1">What<input type="text" id="appt-label" placeholder="Scan, bloods, clinic"></label>
           <button type="button" class="btn small" id="appt-add">Add</button>
         </div>
       </div>
-      <div class="tint lavender stack">
-        <h3>Worth asking at any visit</h3>
+      <div class="card stack">
+        <h3>Booked</h3>
+        <div class="appts" id="appts"></div>
+      </div>
+      <details class="fold"><summary><div class="t"><h3>Worth asking at any visit</h3></div><span class="chev">&#8250;</span></summary><div class="body">
         <ul>
           <li>What did today's result or scan show, and is anything to be watched?</li>
           <li>Is there anything she should change before the next visit?</li>
@@ -723,25 +780,49 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
           <li>What would make you want us to call before then?</li>
           <li>Is there anything I should be doing?</li>
         </ul>
+      </div></details>
+    </div>
+
+    <div id="log-photos" class="stack log-pane hidden">
+      <div class="card stack">
+        <label class="btn" style="display:inline-flex;align-items:center;justify-content:center;width:max-content">Add a photo<input type="file" id="photo-input" accept="image/*" style="display:none"></label>
+        <div class="photos" id="photo-strip"></div>
+        <p class="small muted">The book says one a month, then weekly from month 8, from the front and the side. Each is stored small on this phone and included in the backup.</p>
       </div>
     </div>
 
     <div id="log-ask" class="stack log-pane hidden">
-      <p class="muted small">Written for the United States, so these need the hospital. Note the answers as you get them.</p>
+      <p class="muted small">The book was written for the United States, so these need the hospital. Note the answers as you get them.</p>
       <div class="stack" id="ask-list"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="screen-settings" class="screen hidden" aria-labelledby="settings-h">
+    <div class="backbar"><button type="button" class="back" id="settings-back">&#8249; Back</button><h1 id="settings-h">Settings</h1></div>
+
+    <div class="card stack">
+      <h3>Due date</h3>
+      <p class="small muted">A scan can move it by a few days. Enter the doctor's date and everything here shifts to match.</p>
+      <div class="duedate">
+        <input type="date" id="due-input" aria-label="Due date">
+        <button type="button" class="btn small" id="due-save">Save</button>
+        <button type="button" class="btn small ghost" id="due-reset">Reset</button>
+      </div>
+      <p class="small" id="due-msg"></p>
     </div>
 
     <div class="card stack" id="sync-card">
-      <h3>Cloud copy</h3>
-      <p class="small muted">Optional. With sync on, every change is saved to your own Cloudflare space and comes back on any phone that has the same key. The key is the only thing that unlocks it, so keep it in your notes.</p>
+      <div class="row" style="flex-wrap:nowrap"><span class="ic lavender"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.9A5.5 5.5 0 0 1 17 9.6 4.2 4.2 0 0 1 17.5 18z"/></svg></span><h3>Cloud copy</h3></div>
       <p class="small sync-status" id="sync-status"></p>
       <input type="text" id="sync-key" placeholder="Sync key" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Sync key">
       <div class="ioform">
-        <button type="button" class="btn small ghost" id="sync-newkey">New key</button>
-        <button type="button" class="btn small ghost" id="sync-copykey">Copy key</button>
         <button type="button" class="btn small" id="sync-toggle">Turn sync on</button>
         <button type="button" class="btn small ghost" id="sync-now">Sync now</button>
+        <button type="button" class="btn small ghost" id="sync-copykey">Copy key</button>
+        <button type="button" class="btn small ghost" id="sync-newkey">New key</button>
       </div>
+      <details class="info"><summary>How the cloud copy works</summary><div class="body"><p class="small muted">Optional. With sync on, every change is saved to your own Cloudflare space and comes back on any phone that has the same key. The key is the only thing that unlocks it, so keep it in your notes.</p></div></details>
     </div>
 
     <div class="card stack">
@@ -752,24 +833,33 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
         <button type="button" class="btn small ghost" id="import-btn">Restore from paste</button>
         <span class="small muted" id="io-msg"></span>
       </div>
-      <textarea id="io-text" placeholder="Backup text appears here, or paste a backup to restore" style="min-height:48px"></textarea>
+      <textarea id="io-text" placeholder="Backup text appears here, or paste a backup to restore" style="min-height:48px" aria-label="Backup text"></textarea>
+    </div>
+
+    <div class="card stack">
+      <h3>About</h3>
+      <p class="small muted">Built from Brott and Ash Rudick, <em>The Expectant Father</em>, 5th edition, as summarised in the vault. Strong on the father's side, US-centric, and loose with some figures. Where it is wrong or dated, that is marked. None of this replaces her doctor.</p>
+      <p class="small muted">Version 5, November 2026.</p>
     </div>
   </section>
-
-  <footer class="small muted" style="margin-top:30px">
-    Built from Brott and Ash Rudick, <em>The Expectant Father</em>, 5th edition, as summarised in the vault. Strong on the father's side, US-centric, and loose with some figures. Where it is wrong or dated, that is marked. None of this replaces her doctor.
-  </footer>
 </div>
 
 <nav class="tabs" aria-label="Screens">
   <div class="in">
-    <button type="button" data-screen="today" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Today</button>
-    <button type="button" data-screen="timeline"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/><circle cx="19" cy="18" r="1.6"/></svg>Journey</button>
+    <button type="button" data-screen="today" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>Today</button>
+    <button type="button" data-screen="timeline"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg>Journey</button>
     <button type="button" data-screen="learn"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>Learn</button>
-    <button type="button" data-screen="tools"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>Tools</button>
-    <button type="button" data-screen="log"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Log</button>
+    <button type="button" data-screen="tools"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 13V9M10 3h4"/></svg>Tools</button>
+    <button type="button" data-screen="log"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Log</button>
   </div>
 </nav>
+
+<div class="sheet hidden" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-text">
+  <div class="sheet-in">
+    <p id="sheet-text"></p>
+    <div class="acts"><button type="button" class="btn" id="sheet-yes"></button><button type="button" class="btn ghost" id="sheet-no"></button><button type="button" class="linkbtn" id="sheet-cancel" style="align-self:center"></button></div>
+  </div>
+</div>
 
 <script src="reads.js"></script>
 <script>
@@ -831,6 +921,20 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
   };
   var FACES = { 1:[32,38,0.75], 2:[32,40,0.9], 3:[32,42,1], 4:[32,44,0.95], 5:[33,41,1], 6:[32,43,0.9], 7:[32,42,1], 8:[32,46,0.95], 9:[32,42,1] };
   function fruitSVG(n){ var f = FACES[n]; return '<svg viewBox="0 0 64 64" aria-hidden="true">'+BODIES[n]+face(f[0],f[1],f[2])+'</svg>'; }
+  function fruitHTML(n){ return '<img class="fr" src="fruit-'+n+'.webp" alt="" data-n="'+n+'">'; }
+  document.addEventListener("error", function(e){ var t = e.target; if (!t || !t.classList) return; if (t.classList.contains("fr") && t.parentNode) t.outerHTML = fruitSVG(parseInt(t.dataset.n,10)); else if (t.classList.contains("mark")) t.remove(); }, true);
+  (function(){ var mk = document.querySelector(".mark"); if (mk && mk.complete && mk.naturalWidth === 0) mk.remove(); })();
+  var IC = {cal:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>',flag:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></svg>',smile:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 14q3 2.6 6 0"/><path d="M9 10h.01M15 10h.01"/></svg>',star:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.3 4.9 5.2.7-3.8 3.7.9 5.3L12 16l-4.6 2.6.9-5.3L4.5 9.6l5.2-.7z"/></svg>',home:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>'};
+  function ask(text, yes, no, cancel){
+    return new Promise(function(resolve){
+      var sh = el("sheet"); el("sheet-text").textContent = text; el("sheet-yes").textContent = yes; el("sheet-no").textContent = no;
+      el("sheet-cancel").textContent = cancel || ""; el("sheet-cancel").hidden = !cancel;
+      function done(v){ sh.classList.add("hidden"); el("sheet-yes").onclick = el("sheet-no").onclick = el("sheet-cancel").onclick = null; resolve(v); }
+      el("sheet-yes").onclick = function(){ done(true); }; el("sheet-no").onclick = function(){ done(false); }; el("sheet-cancel").onclick = function(){ done(null); };
+      sh.classList.remove("hidden"); el("sheet-no").focus();
+    });
+  }
+  function dayWord(n){ return n===0 ? "Today" : n===1 ? "Tomorrow" : n+" days"; }
 
   var MONTHS = [
     { n:1, w:[0,3], title:"Before you knew", baby:"The cells divide and settle in. Nothing to feel yet.", her:["Nothing to notice yet, or a missed period and tiredness."], babyPts:["Implantation. By the end of the month the heart is forming."], you:["Most men find out at the end of this month or into the next."], todo:[] },
@@ -957,25 +1061,27 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
   var TOPICS = {"her-body":"Her body","food":"Food","baby":"The baby","you":"You","money-work":"Money and work","gear":"Gear","birth":"Birth","after":"After the birth","after-prep":"Preparing for after","appointments":"Appointments"};
   function topicClass(t){ return t==="her-body"||t==="after"?"her":t==="food"?"food":t==="you"||t==="money-work"?"you":""; }
   function readsForMonth(mn){ return READS.filter(function(r){ return !r.months || (mn>=r.months[0] && mn<=r.months[1]); }); }
-  var readOffset = 0;
+  var readOffset = 0, pinned = null, readShown = null;
   function currentRead(m, days){
+    if (pinned){ var keep = READS.filter(function(x){ return x.id === pinned; })[0]; if (keep) return keep; }
     var pool = readsForMonth(m.n); if (!pool.length) pool = READS;
     if (!pool.length) return null;
     var reads = store.get("reads", {});
     var unread = pool.filter(function(r){ return !reads[r.id]; });
     var list = unread.length ? unread : pool;
-    return list[((days % list.length) + readOffset) % list.length];
+    var r = list[((days % list.length) + readOffset) % list.length]; pinned = r.id; return r;
   }
   function renderRead(m, days){
     var r = currentRead(m, days), reads = store.get("reads", {});
-    if (!r){ el("read-title").textContent = "The library is loading"; el("read-body").textContent = "If this stays, the reads file did not load."; return; }
-    el("read-tag").textContent = "Today's read · "+(TOPICS[r.topic]||r.topic);
+    if (!r){ el("read-title").textContent = "The library is loading"; el("read-body").textContent = "If this stays, the reads file did not load."; el("read-more").hidden = true; return; }
+    el("read-tag").textContent = "Today's read \u00b7 "+(TOPICS[r.topic]||r.topic);
     el("read-tag").className = "tag "+topicClass(r.topic);
     el("read-title").textContent = r.title; el("read-body").textContent = r.text;
-    el("read-page").textContent = r.page ? "From the book, around p. "+r.page : "";
+    if (readShown !== r.id){ readShown = r.id; el("read-body").classList.add("clamp"); }
+    el("read-more").hidden = false; el("read-more").textContent = el("read-body").classList.contains("clamp") ? "Read more" : "Show less";
+    el("read-page").textContent = r.page ? "From the book, around p. "+r.page : ""; el("read-page").hidden = !r.page;
     el("read-done").textContent = reads[r.id] ? "Read" : "Mark as read";
     el("read-done").setAttribute("aria-pressed", String(!!reads[r.id])); el("read-done").dataset.key = r.id;
-    el("s-read").textContent = Object.keys(reads).length;
   }
   function readItemHTML(r){
     var reads = store.get("reads", {});
@@ -986,7 +1092,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
       b.addEventListener("click", function(){
         var reads = store.get("reads", {}); if (reads[b.dataset.id]) delete reads[b.dataset.id]; else reads[b.dataset.id] = true; store.set("reads", reads);
         document.querySelectorAll('.read-toggle[data-id="'+b.dataset.id+'"]').forEach(function(o){ o.textContent = reads[b.dataset.id]?"Read":"Mark as read"; o.setAttribute("aria-pressed", String(!!reads[b.dataset.id])); var d=o.closest(".readitem"); if(d) d.classList.toggle("done", !!reads[b.dataset.id]); });
-        el("s-read").textContent = Object.keys(reads).length; renderLearnProgress();
+        renderLearnProgress();
       });
     });
   }
@@ -1006,7 +1112,6 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     el("lib-summary").textContent = list.length+" of "+READS.length+" reads"+(q?" matching “"+q+"”":"")+". "+Object.keys(reads).length+" read so far.";
     el("lib-list").innerHTML = list.map(readItemHTML).join("") || '<p class="small muted">Nothing matches.</p>';
     bindReadToggles(el("lib-list"));
-    el("lib-count").textContent = READS.length+" reads";
   }
   function buildChips(){
     var counts = {}; READS.forEach(function(r){ counts[r.topic]=(counts[r.topic]||0)+1; });
@@ -1021,14 +1126,14 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
   function renderLearnProgress(){
     var done = store.get("lessons", {}), n = LESSON_NAMES.filter(function(k){ return done[k]; }).length;
     var reads = store.get("reads", {});
-    el("learn-progress").textContent = n+" of 6 lessons read, "+Object.keys(reads).length+" of "+READS.length+" reads. Lesson 1 is the place to start, Lesson 3 is the food.";
+    el("learn-progress").textContent = n+" of 6 lessons read. "+Object.keys(reads).length+" of "+READS.length+" reads done.";
     document.querySelectorAll("[data-done]").forEach(function(s){ s.textContent = done[s.dataset.done] ? "Read" : ""; });
     document.querySelectorAll(".lesson-done").forEach(function(b){ var k=b.dataset.lesson, i=LESSON_NAMES.indexOf(k)+1; b.textContent = done[k] ? "Lesson "+i+" read" : "Mark lesson "+i+" as read"; b.setAttribute("aria-pressed", String(!!done[k])); });
   }
   function showLesson(name){
     document.querySelectorAll(".lesson-pane").forEach(function(p){ p.classList.toggle("hidden", p.id !== "lesson-"+name); });
-    document.querySelectorAll("#learn-nav button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.lesson===name)); });
-    store.set("lesson", name); if (name==="library") renderLibrary();
+    el("lesson-hub").classList.add("hidden");
+    store.set("lesson", name); if (name==="library") renderLibrary(); window.scrollTo(0,0);
   }
   document.querySelectorAll("#learn-nav button").forEach(function(b){ b.addEventListener("click", function(){ showLesson(b.dataset.lesson); }); });
   document.querySelectorAll(".lesson-done").forEach(function(b){ b.addEventListener("click", function(){ var d=store.get("lessons",{}); if (d[b.dataset.lesson]) delete d[b.dataset.lesson]; else d[b.dataset.lesson]=true; store.set("lessons", d); renderLearnProgress(); }); });
@@ -1036,17 +1141,22 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
   checklist(el("involve-check"), INVOLVE, "inv");
 
   // ---------- her day log ----------
-  var herDate = iso(today), weekOffset = 0;
+  var herDate = iso(today), weekOffset = 0, herEdit = false;
+  var HER_NAMES = {nausea:"Nausea", energy:"Energy", mood:"Mood", sleep:"Sleep"};
+  var HER_LABELS = {nausea:["None","A bit","Rough","Awful"], energy:["Fine","Tired","Wiped","Flat out"], mood:["Good","So-so","Low","Tearful"], sleep:["Good","Broken","Poor","Barely"]};
   function herLog(){ return store.get("herday", {}); }
   function renderHerDay(){
     var log = herLog(), d = log[herDate] || {};
     el("herday-date").value = herDate; el("herday-title").textContent = herDate===iso(today) ? "Today" : fmtY(parse(herDate));
     document.querySelectorAll(".scale[data-field]").forEach(function(sc){
-      var f = sc.dataset.field, v = d[f];
+      var src = sc.closest("#herday-today") ? (log[iso(today)] || {}) : d, f = sc.dataset.field, v = src[f];
       sc.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(v!==undefined && String(v)===b.dataset.v)); });
     });
     el("herday-text").value = d.text || "";
-    var t = log[iso(today)]; el("herday-note").textContent = t && (t.nausea!==undefined||t.energy!==undefined||t.mood!==undefined) ? "Logged for today. Thank you." : "Two taps. It builds a week-by-week picture under Log.";
+    var t = log[iso(today)] || {}, full = t.nausea!==undefined && t.energy!==undefined && t.mood!==undefined, showSum = full && !herEdit;
+    el("herday-note").textContent = full ? "Logged for today." : "Three taps. It builds a week-by-week picture under Log.";
+    el("herday-summary").hidden = !showSum; el("herday-quick").hidden = showSum; el("herday-done").hidden = !(herEdit && full);
+    if (showSum) el("herday-pills").innerHTML = ["nausea","energy","mood"].map(function(f){ return '<span class="pill">'+HER_NAMES[f]+": "+HER_LABELS[f][t[f]].toLowerCase()+'</span>'; }).join("");
     renderWeek();
   }
   document.querySelectorAll(".scale[data-field]").forEach(function(sc){
@@ -1059,6 +1169,8 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
       });
     });
   });
+  el("herday-change").addEventListener("click", function(){ herEdit = true; renderHerDay(); });
+  el("herday-done").addEventListener("click", function(){ herEdit = false; renderHerDay(); });
   el("herday-text").addEventListener("input", function(){ var log=herLog(), d=log[herDate]||{}; d.text=el("herday-text").value; log[herDate]=d; store.set("herday", log); });
   el("herday-date").addEventListener("change", function(){ if (el("herday-date").value){ herDate = el("herday-date").value; renderHerDay(); } });
   function renderWeek(){
@@ -1096,7 +1208,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     var prev = hist.length>1 ? hist[hist.length-2].s : null;
     var msg = s>=8 ? "A high week. The book's point is that this is what low mood looks like in men, and that nobody else will spot it. Tell her, or a friend, and if it holds for two weeks see a doctor." : s>=4 ? "Some strain this week. Normal for the stage, especially in months 3, 6 and 9 and after the birth. Say it out loud to her rather than carrying it." : "A steady week.";
     if (prev!==null && s-prev>=4) msg += " That is a sharp rise on last time.";
-    el("checkin-result").textContent = msg; checkinVals = {}; renderCheckin();
+    el("checkin-result").textContent = msg; checkinVals = {}; renderCheckin(); renderComingUp();
   });
 
   // ---------- appointments ----------
@@ -1107,14 +1219,11 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
       var d = parse(x.d), past = d < today;
       return '<div class="appt"><div class="d'+(past?' muted':'')+'">'+fmt(d)+'<br><span class="small muted" style="font-family:var(--body);font-weight:600">'+DOW[d.getDay()].slice(0,3)+(x.t?' '+esc(x.t):'')+'</span></div><div><div style="font-weight:600">'+esc(x.l)+'</div><textarea data-i="'+i+'" placeholder="'+(past?'What was said, what is next':'Questions to bring')+'">'+esc(x.n||"")+'</textarea></div><button type="button" class="x" data-i="'+i+'" aria-label="Remove">×</button></div>';
     }).join("") : '<p class="small muted">Nothing booked yet. Add the next scan or clinic visit.</p>';
-    el("appts").querySelectorAll(".x").forEach(function(b){ b.addEventListener("click", function(){ var list=appts(); list.splice(parseInt(b.dataset.i,10),1); store.set("appts", list); renderAppts(); }); });
+    el("appts").querySelectorAll(".x").forEach(function(b){ b.addEventListener("click", function(){ var list=appts(), i=parseInt(b.dataset.i,10); ask("Remove \u201c"+list[i].l+"\u201d from the appointments?", "Remove", "Keep it").then(function(ok){ if (!ok) return; list.splice(i,1); store.set("appts", list); renderAppts(); }); }); });
     el("appts").querySelectorAll("textarea").forEach(function(t){ t.addEventListener("input", function(){ var list=appts(); list[parseInt(t.dataset.i,10)].n=t.value; store.set("appts", list); renderNextAppt(); }); });
     renderNextAppt();
   }
-  function renderNextAppt(){
-    var next = appts().filter(function(x){ return parse(x.d) >= today; })[0];
-    el("next-appt").innerHTML = next ? '<div class="row between"><div><strong>'+esc(next.l)+'</strong><div class="small muted">'+DOW[parse(next.d).getDay()]+", "+fmtY(parse(next.d))+(next.t?" at "+esc(next.t):"")+'</div></div><span class="pill">'+Math.round((parse(next.d)-today)/86400000)+' days</span></div>'+(next.n?'<p class="small" style="margin-top:8px">'+esc(next.n)+'</p>':'<p class="small muted" style="margin-top:8px">Add the questions you want to bring, under Log.</p>') : '<p class="small muted">Nothing booked. Add the next visit under Log.</p>';
-  }
+  function renderNextAppt(){ renderComingUp(); }
   el("appt-add").addEventListener("click", function(){ var d=el("appt-date").value, l=el("appt-label").value.trim(), t=el("appt-time").value; if (!d||!l) return; var a=store.get("appts",[]); a.push({d:d,l:l,t:t,n:""}); store.set("appts",a); el("appt-label").value=""; el("appt-time").value=""; renderAppts(); });
 
   // ---------- doctor summary ----------
@@ -1132,7 +1241,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
   function renderPhotos(){
     var p = photos();
     el("photo-strip").innerHTML = p.length ? p.map(function(x,i){ return '<figure class="ph"><img src="'+x.data+'" alt="Bump photo, week '+x.w+'"><figcaption>Week '+x.w+'<br><span class="muted">'+fmt(parse(x.d))+'</span></figcaption><button type="button" class="x" data-i="'+i+'" aria-label="Remove">×</button></figure>'; }).join("") : '<p class="small muted">No photos yet.</p>';
-    el("photo-strip").querySelectorAll(".x").forEach(function(b){ b.addEventListener("click", function(){ var list=photos(); list.splice(parseInt(b.dataset.i,10),1); store.set("photos", list); renderPhotos(); }); });
+    el("photo-strip").querySelectorAll(".x").forEach(function(b){ b.addEventListener("click", function(){ var list=photos(), i=parseInt(b.dataset.i,10); ask("Remove the week "+list[i].w+" photo?", "Remove", "Keep it").then(function(ok){ if (!ok) return; list.splice(i,1); store.set("photos", list); renderPhotos(); }); }); });
   }
   el("photo-input").addEventListener("change", function(){
     var f = el("photo-input").files[0]; if (!f) return;
@@ -1189,7 +1298,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     el("con-history").innerHTML = list.length ? list.slice().reverse().slice(0,15).map(function(c,i,arr){ var nxt=arr[i+1]; return '<div class="hrow"><span>'+hhmm(c.start)+'</span><span>'+mmss(c.len)+'</span><span class="muted">'+(nxt?mmss(c.start-nxt.start)+' apart':'')+'</span></div>'; }).join("") : '<p class="small muted">None timed yet.</p>';
   }
   el("con-tap").addEventListener("click", function(){ if (conOpen){ var list=cons(); list.push({start:conOpen, len:Date.now()-conOpen}); store.set("contractions", list); conOpen=null; } else conOpen=Date.now(); renderCons(); });
-  el("con-clear").addEventListener("click", function(){ store.set("contractions", []); conOpen=null; renderCons(); });
+  el("con-clear").addEventListener("click", function(){ if (!cons().length && !conOpen) return; ask("Clear every timed contraction?", "Clear all", "Keep them").then(function(ok){ if (!ok) return; store.set("contractions", []); conOpen=null; renderCons(); }); });
 
   // ---------- names ----------
   function names(){ return store.get("names", {you:[], her:[]}); }
@@ -1230,7 +1339,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     el("sync-key").value = sync.key; el("sync-toggle").textContent = sync.on ? "Turn sync off" : "Turn sync on";
     el("sync-now").disabled = !syncOn();
     if (!sync.on) syncMsg("Sync is off. Your data is only on this phone.");
-    else if (sync.last) syncMsg("Sync is on. Last saved to the cloud "+hhmm(sync.last)+".");
+    else if (sync.last) syncMsg("Sync is on. Last saved to the cloud "+(iso(new Date(sync.last))===iso(new Date()) ? "today at " : "on "+fmt(new Date(sync.last))+" at ")+hhmm(sync.last)+".");
     else syncMsg("Sync is on.");
   }
   function newKey(){ var a = new Uint8Array(32); crypto.getRandomValues(a); var s = ""; for (var i=0;i<a.length;i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
@@ -1255,15 +1364,24 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     return syncCall("GET").then(function(remote){
       if (!remote || !remote.data) return push();
       if (enabling && JSON.stringify(remote.data) !== JSON.stringify(JSON.parse(snapshot()).data)){
-        if (confirm("The cloud already has a copy. Use the cloud copy on this phone? Cancel keeps what is on this phone and replaces the cloud copy with it.")) return applyRemote(remote);
-        return push();
+        // A phone with nothing on it, such as a fresh install, takes the cloud copy without being asked.
+        if (!Object.keys(JSON.parse(snapshot()).data).length) return applyRemote(remote);
+        return ask("The cloud already has a copy. Which one should this phone keep?", "Use the cloud copy", "Keep this phone's copy", "Cancel and leave sync off").then(function(a){
+          if (a === true) return applyRemote(remote);
+          if (a === false){ touched(); return push(); }
+          sync.on = false; syncSave(); syncUI();
+        });
       }
       if (remote._t > syncStamp) return applyRemote(remote);
       if (syncStamp > remote._t) return push();
       sync.last = Date.now(); syncSave(); syncUI();
     }, function(e){ syncMsg("Could not reach the cloud. "+e.message); });
   }
-  el("sync-newkey").addEventListener("click", function(){ if (sync.key && !confirm("Make a new key? The old one stops working on this phone. If the cloud copy belongs to the old key, it stays there.")) return; sync.key = newKey(); sync.on = false; sync.last = 0; syncSave(); syncUI(); syncMsg("New key made. Copy it into your notes, then turn sync on."); });
+  el("sync-newkey").addEventListener("click", function(){
+    function make(){ sync.key = newKey(); sync.on = false; sync.last = 0; syncSave(); syncUI(); syncMsg("New key made. Copy it into your notes, then turn sync on."); }
+    if (!sync.key) return make();
+    ask("Make a new key? The old one stops working on this phone. If the cloud copy belongs to the old key, it stays there.", "Make a new key", "Keep the current key").then(function(ok){ if (ok) make(); });
+  });
   el("sync-copykey").addEventListener("click", function(){ if (!sync.key) { syncMsg("No key yet. Make one first."); return; } try { navigator.clipboard.writeText(sync.key).then(function(){ syncMsg("Key copied. Paste it into a note you will not lose."); }, function(){ el("sync-key").select(); syncMsg("Select the key and copy it."); }); } catch(e){ el("sync-key").select(); syncMsg("Select the key and copy it."); } });
   el("sync-key").addEventListener("change", function(){ var v = el("sync-key").value.trim(); if (v !== sync.key){ sync.key = v; sync.on = false; sync.last = 0; syncSave(); syncUI(); } });
   el("sync-toggle").addEventListener("click", function(){
@@ -1275,63 +1393,171 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
   document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible" && syncOn() && Date.now() - syncLastPull > 60000) pull(false); });
   syncUI(); if (syncOn()) pull(false);
 
-  // ---------- subnavs ----------
+  // ---------- navigation: tabs, hubs and the panes behind them ----------
+  var BACK_LABEL = { lesson:"Lessons", tool:"Tools", log:"Log" };
+  var PANE_TITLES = { "lesson-feelings":"Your feelings, month by month", "lesson-her":"Looking after her", "lesson-food":"Food and nutrition", "lesson-labour":"Labour and birth", "lesson-prep":"Preparing for after the birth", "lesson-home":"The first weeks home", "lesson-library":"The whole library",
+    "tool-kicks":"Kick counter", "tool-contractions":"Contraction timer", "tool-names":"Ten names each", "tool-bag":"Hospital bag",
+    "log-her":"Her day", "log-you":"Your weekly check-in", "log-appts":"Appointments", "log-photos":"Bump photos", "log-ask":"Ask the doctor" };
+  function showHub(prefix){
+    document.querySelectorAll("."+prefix+"-pane").forEach(function(p){ p.classList.add("hidden"); });
+    el(prefix+"-hub").classList.remove("hidden"); renderHubs(); window.scrollTo(0,0);
+  }
   function showSub(prefix, name, storeKey){
     document.querySelectorAll("."+prefix+"-pane").forEach(function(p){ p.classList.toggle("hidden", p.id !== prefix+"-"+name); });
-    document.querySelectorAll("#"+prefix+"-nav .chip").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset[prefix]===name)); });
+    el(prefix+"-hub").classList.add("hidden");
     if (storeKey) store.set(storeKey, name);
     if (prefix==="log" && name==="her") renderHerDay(); if (prefix==="log" && name==="you") renderCheckin();
     if (prefix==="tool" && name==="names") renderNames(); if (prefix==="tool" && name==="kicks") renderKicks(); if (prefix==="tool" && name==="contractions") renderCons();
+    window.scrollTo(0,0);
   }
-  document.querySelectorAll("#tool-nav .chip").forEach(function(b){ b.addEventListener("click", function(){ showSub("tool", b.dataset.tool, "tool"); }); });
-  document.querySelectorAll("#log-nav .chip").forEach(function(b){ b.addEventListener("click", function(){ showSub("log", b.dataset.log, "log"); }); });
+  document.querySelectorAll("#tool-nav [data-tool]").forEach(function(b){ b.addEventListener("click", function(){ showSub("tool", b.dataset.tool, "tool"); }); });
+  document.querySelectorAll("#log-nav [data-log]").forEach(function(b){ b.addEventListener("click", function(){ showSub("log", b.dataset.log, "log"); }); });
+  document.querySelectorAll(".lesson-pane, .tool-pane, .log-pane").forEach(function(p){
+    var prefix = p.classList.contains("lesson-pane") ? "lesson" : p.classList.contains("tool-pane") ? "tool" : "log";
+    var bar = document.createElement("div"); bar.className = "backbar";
+    bar.innerHTML = '<button type="button" class="back">‹ '+BACK_LABEL[prefix]+'</button><h1>'+esc(PANE_TITLES[p.id]||"")+'</h1>';
+    bar.querySelector(".back").addEventListener("click", function(){ showHub(prefix); });
+    p.insertBefore(bar, p.firstChild);
+  });
+  var SCREENS = ["today","timeline","learn","tools","log","settings"], curScreen = null, prevScreen = "today";
   function showScreen(name){
-    ["today","timeline","learn","tools","log"].forEach(function(s){ el("screen-"+s).classList.toggle("hidden", s!==name); });
+    if (name === curScreen){ if (name==="learn") showHub("lesson"); if (name==="tools") showHub("tool"); if (name==="log") showHub("log"); }
+    else if (name === "settings") prevScreen = curScreen || "today";
+    SCREENS.forEach(function(s){ el("screen-"+s).classList.toggle("hidden", s!==name); });
     document.querySelectorAll("nav.tabs button").forEach(function(b){ if (b.dataset.screen===name) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
-    window.scrollTo(0,0); store.set("screen", name);
+    curScreen = name; window.scrollTo(0,0); if (name !== "settings") store.set("screen", name);
+    herEdit = false;
+    if (name==="today"){ renderHerDay(); renderComingUp(); trimTodo(); }
+    if (name==="timeline") centreStrip();
+    renderHubs();
   }
   document.querySelectorAll("nav.tabs button").forEach(function(b){ b.addEventListener("click", function(){ showScreen(b.dataset.screen); }); });
-  function bindGotos(){ document.querySelectorAll(".goto").forEach(function(b){ if (b.dataset.bound) return; b.dataset.bound="1"; b.addEventListener("click", function(){ var p=b.dataset.goto.split(":"); if (p[0]==="learn"){ showScreen("learn"); showLesson(p[1]); } else if (p[0]==="log"){ showScreen("log"); showSub("log", p[1], "log"); } else if (p[0]==="tools"){ showScreen("tools"); showSub("tool", p[1], "tool"); } else if (p[0]==="timeline"){ showScreen("timeline"); } }); }); }
+  el("settings-back").addEventListener("click", function(){ showScreen(prevScreen); });
+  function go(target){
+    var p = target.split(":");
+    if (p[0]==="learn"){ showScreen("learn"); if (p[1]) showLesson(p[1]); }
+    else if (p[0]==="log"){ showScreen("log"); if (p[1]) showSub("log", p[1], "log"); }
+    else if (p[0]==="tools"){ showScreen("tools"); if (p[1]) showSub("tool", p[1], "tool"); }
+    else showScreen(p[0]);
+  }
+  function bindGotos(){ document.querySelectorAll(".goto").forEach(function(b){ if (b.dataset.bound) return; b.dataset.bound="1"; b.addEventListener("click", function(){ go(b.dataset.goto); }); }); }
+
+  // ---------- hub tiles: one line of status each ----------
+  function renderHubs(){
+    var week = Math.floor(Math.floor((today - lmp)/86400000)/7);
+    var kh = store.get("kicks", []), lastK = kh[kh.length-1];
+    el("st-kicks").textContent = lastK ? "Last: "+lastK.n+" kicks on "+fmt(parse(lastK.d)) : week < 18 ? "From about month 5" : "No sessions yet";
+    var cl = cons(); el("st-contractions").textContent = cl.length ? cl.length+" timed" : "For when labour starts";
+    var nm = names(), all = (nm.you||[]).concat(nm.her||[]), kept = all.filter(function(x){ return x.s==="k"; }).length;
+    el("st-names").textContent = all.length ? all.length+(all.length===1?" name, ":" names, ")+kept+" kept" : "Ten each, then swap";
+    var ch = store.get("checks", {}), bagN = BAG.her.length+BAG.baby.length+BAG.you.length+BAG.papers.length, bagDone = Object.keys(ch).filter(function(k){ return k.indexOf("bag-")===0 && ch[k]; }).length;
+    el("st-bag").textContent = bagDone ? bagDone+" of "+bagN+" packed" : "Pack by month 8";
+    var t = herLog()[iso(today)];
+    el("st-her").textContent = t && (t.nausea!==undefined||t.energy!==undefined||t.mood!==undefined||t.sleep!==undefined) ? "Logged today" : "Not logged today";
+    var hist = store.get("checkins", []), last = hist.length ? parse(hist[hist.length-1].d) : null;
+    el("st-you").textContent = !last ? "Five questions a week" : Math.round((today-last)/86400000) >= 7 ? "Due. Last saved "+fmt(last) : "Saved "+fmt(last);
+    var next = appts().filter(function(x){ return parse(x.d) >= today; })[0];
+    if (next){ var n = Math.round((parse(next.d)-today)/86400000); el("st-appts").textContent = "Next: "+(n===0 ? "today" : n===1 ? "tomorrow" : "in "+n+" days"); }
+    else el("st-appts").textContent = "None booked";
+    var ph = photos(); el("st-photos").textContent = ph.length ? ph.length+(ph.length===1?" photo":" photos") : "None yet";
+    var ans = store.get("answers", {}), an = Object.keys(ans).filter(function(k){ return String(ans[k]||"").trim(); }).length;
+    el("st-ask").textContent = an+" of "+QUESTIONS.length+" answered";
+    el("lib-count").textContent = READS.length+" reads, by topic or search";
+  }
+
+  // ---------- today: coming up, and a short to-do list ----------
+  function upRow(icon, tone, title, sub, pill, target, pillClass){
+    return '<button type="button" class="up goto" data-goto="'+target+'"><span class="ic '+tone+'">'+IC[icon]+'</span><span class="t"><b>'+title+'</b><small>'+sub+'</small></span>'+(pill ? '<span class="pill '+(pillClass||"")+'">'+pill+'</span>' : '<span class="chev">›</span>')+'</button>';
+  }
+  function renderComingUp(){
+    var rows = [], next = appts().filter(function(x){ return parse(x.d) >= today; })[0];
+    if (next){ var nd = parse(next.d), n = Math.round((nd-today)/86400000); rows.push(upRow("cal","lavender", esc(next.l), DOW[nd.getDay()]+", "+fmt(nd)+(next.t ? " at "+esc(next.t) : ""), dayWord(n), "log:appts", n<=1 ? "now" : "")); }
+    else rows.push(upRow("cal","lavender","No appointment booked","Add the next scan or clinic visit","","log:appts"));
+    var kd = keyDates().map(function(k){ return {k:k, d:weekStart(lmp,k.w)}; }).filter(function(x){ return x.d >= today; })[0];
+    if (kd) rows.push(upRow("flag","mint", esc(kd.k.label), fmt(kd.d)+", week "+kd.k.w, dayWord(Math.round((kd.d-today)/86400000)), "timeline:"));
+    var hist = store.get("checkins", []), last = hist.length ? parse(hist[hist.length-1].d) : null;
+    if (!last || Math.round((today-last)/86400000) >= 7) rows.push(upRow("smile","butter","Your weekly check-in", last ? "Last saved "+fmt(last) : "Five questions, once a week", "Due", "log:you", "due"));
+    el("coming-up").innerHTML = '<h3 class="sech">Coming up</h3>'+rows.join(""); bindGotos();
+  }
+  var todoAll = false;
+  function trimTodo(){
+    var lis = Array.prototype.slice.call(el("today-check").querySelectorAll("li")), open = 0, done = 0, shown = 0;
+    lis.forEach(function(li){ if (li.querySelector("input").checked) done++; else open++; });
+    lis.forEach(function(li){ var c = li.querySelector("input").checked, show = todoAll || (!c && shown < 3); if (show && !c) shown++; li.hidden = !show; });
+    var total = open + done;
+    el("todo-count").textContent = done+" of "+total+" done";
+    el("todo-note").hidden = !(open === 0 && !todoAll); el("todo-note").textContent = "All done for this month.";
+    el("todo-all").hidden = !todoAll && open <= 3 && done === 0;
+    el("todo-all").textContent = todoAll ? "Show fewer" : "Show all "+total;
+  }
+  el("today-check").addEventListener("change", function(){ setTimeout(trimTodo, 600); });
+  el("todo-all").addEventListener("click", function(){ todoAll = !todoAll; trimTodo(); });
+
+  // ---------- journey: key dates, the month strip and one month at a time ----------
+  var kdAll = false, selMonth = null, curMonth = 1;
+  function renderKeyDates(){
+    var all = keyDates().map(function(k){ return {k:k, d:weekStart(lmp,k.w)}; }), up = all.filter(function(x){ return x.d >= today; });
+    var list = kdAll || !up.length ? all : up.slice(0,3), firstUp = up[0];
+    el("keydates").innerHTML = list.map(function(x){ var cls = x.d < today ? "past" : x === firstUp ? "next" : ""; return '<div class="kd '+cls+'"><div class="d">'+fmt(x.d)+'<span>week '+x.k.w+'</span></div><div><div>'+esc(x.k.label)+'</div><div class="small muted">'+esc(x.k.sub)+'</div></div></div>'; }).join("");
+    el("kd-toggle").textContent = kdAll ? "Show next three" : "Show all "+all.length; el("kd-toggle").hidden = !up.length;
+  }
+  el("kd-toggle").addEventListener("click", function(){ kdAll = !kdAll; renderKeyDates(); });
+  function renderStrip(){
+    el("month-strip").innerHTML = MONTHS.map(function(mm){ return '<button type="button" class="mbtn'+(mm.n===curMonth ? " cur" : "")+'" data-m="'+mm.n+'" aria-pressed="'+(String(selMonth)===String(mm.n))+'">'+fruitHTML(mm.n)+'<span>Month '+mm.n+'</span></button>'; }).join("")
+      + '<button type="button" class="mbtn" data-m="birth" aria-pressed="'+(selMonth==="birth")+'"><div class="glyph">'+IC.star+'</div><span>Birth</span></button>'
+      + '<button type="button" class="mbtn" data-m="home" aria-pressed="'+(selMonth==="home")+'"><div class="glyph">'+IC.home+'</div><span>Home</span></button>';
+    el("month-strip").querySelectorAll(".mbtn").forEach(function(b){ b.addEventListener("click", function(){
+      selMonth = b.dataset.m; el("month-strip").querySelectorAll(".mbtn").forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); }); renderMonthPanel();
+    }); });
+  }
+  function centreStrip(){ var st = el("month-strip"), b = st.querySelector('[aria-pressed="true"]'); if (b) st.scrollLeft = b.offsetLeft - (st.clientWidth - b.offsetWidth)/2; }
+  function renderMonthPanel(){
+    var box = el("month-panel");
+    if (selMonth === "birth"){ box.innerHTML = '<div class="card stack"><span class="eyebrow">Around '+fmt(weekStart(lmp,37))+' to '+fmt(weekStart(lmp,41))+'</span><h2>Labour and birth</h2><p>Real versus false labour, your job in each stage, a C-section and the emergency-birth steps are in Lesson 4. The contraction timer is under Tools.</p><div class="row"><button type="button" class="btn small goto" data-goto="learn:labour">Open lesson 4</button><button type="button" class="btn small ghost goto" data-goto="tools:contractions">Contraction timer</button></div></div>'; bindGotos(); return; }
+    if (selMonth === "home"){ box.innerHTML = '<div class="card stack"><span class="eyebrow">About six weeks after the birth</span><h2>The first weeks home</h2><p>Preparing for it is Lesson 5. Living it is Lesson 6.</p><div class="row"><button type="button" class="btn small goto" data-goto="learn:prep">Lesson 5</button><button type="button" class="btn small ghost goto" data-goto="learn:home">Lesson 6</button></div></div>'; bindGotos(); return; }
+    var mm = MONTHS[parseInt(selMonth,10)-1], f = FRUIT[mm.n], start = weekStart(lmp,mm.w[0]), end = addDays(weekStart(lmp,mm.w[1]+1),-1);
+    var state = end < today ? "past" : start > today ? "" : "now";
+    var pill = state==="now" ? '<span class="pill now">Now</span>' : state==="past" ? '<span class="pill past">Done</span>' : '<span class="pill">Ahead</span>';
+    var mr = readsForMonth(mm.n).filter(function(r){ return r.months; });
+    box.innerHTML = '<div class="mhead"><div class="mfruit">'+fruitHTML(mm.n)+'</div><div class="stack" style="gap:4px;align-items:flex-start;min-width:0">'+pill+'<h2>'+esc(mm.title)+'</h2><p class="small muted">Month '+mm.n+', '+fmt(start)+' to '+fmt(end)+'. As big as '+esc(f.name)+'.</p></div></div>'
+      + '<div class="facets">'+facetsHTML(mm)+'</div>'
+      + (mm.todo.length ? '<div class="tint butter stack"><h3>To do</h3><ul class="check" id="panel-check"></ul></div>' : '')
+      + (mr.length ? '<details class="fold"><summary><div class="t"><h3>Reads for this month</h3><span class="small muted">'+mr.length+' from the book</span></div><span class="chev">›</span></summary><div class="body"><div class="readlist">'+mr.map(readItemHTML).join("")+'</div></div></details>' : '');
+    if (mm.todo.length) checklist(el("panel-check"), mm.todo, "m"+mm.n);
+    bindReadToggles(box);
+  }
 
   // ---------- main render ----------
   function render(){
     var days = Math.floor((today - lmp)/86400000), week = Math.floor(days/7), day = days - week*7;
     var due = weekStart(lmp, 40), toDue = Math.round((due - today)/86400000), m = monthFor(week), tri = week<14 ? 1 : week<28 ? 2 : 3, f = FRUIT[m.n];
-    el("today-h").textContent = DOW[today.getDay()]+", "+fmtY(today); el("tri-pill").textContent = "Trimester "+tri;
-    el("h-week").textContent = "Week "+Math.max(0,week); el("h-day").textContent = "day "+day;
-    el("h-month").textContent = "Month "+m.n+" of 9, “"+m.title+"”"; el("h-due").textContent = "Due about "+fmtY(due);
-    el("fruit").innerHTML = fruitSVG(m.n)+'<span class="name">'+esc(f.name)+'</span><span class="dim">'+esc(f.dim)+'</span>';
-    var pct = Math.max(0, Math.min(100, Math.round(days/280*100))); el("progress").style.width = pct+"%"; el("p-pct").textContent = pct+"% of the way";
+    curMonth = m.n; if (selMonth === null) selMonth = String(m.n);
+    el("today-h").textContent = DOW[today.getDay()]+", "+fmt(today);
+    el("tri-pill").textContent = "Trimester "+tri+" · Month "+m.n;
+    el("h-week").textContent = "Week "+Math.max(0,week); el("h-day").textContent = day === 0 ? "to the day" : "and "+day+(day === 1 ? " day" : " days");
+    el("h-size").textContent = "As big as "+f.name; el("h-dim").textContent = f.dim.charAt(0).toUpperCase()+f.dim.slice(1);
+    el("h-due").textContent = "Due about "+fmtY(due);
+    el("fruit").innerHTML = fruitHTML(m.n);
+    var pct = Math.max(0, Math.min(100, Math.round(days/280*100))); el("ring").style.setProperty("--p", pct); el("p-pct").textContent = pct+"%";
     el("s-days").textContent = Math.max(0,toDue); el("s-weeks").textContent = Math.max(0, Math.ceil(toDue/7));
     el("month-title").textContent = "This month: "+m.title.toLowerCase();
     el("month-label").textContent = "Weeks "+m.w[0]+" to "+m.w[1]+", "+fmt(weekStart(lmp,m.w[0]))+" to "+fmt(addDays(weekStart(lmp,m.w[1]+1),-1));
     el("today-facets").innerHTML = facetsHTML(m);
-    checklist(el("today-check"), m.todo.length? m.todo : ["Nothing on the list yet. Open the Journey to read ahead."], "m"+m.n);
+    checklist(el("today-check"), m.todo.length ? m.todo : ["Nothing on the list yet. Open the Journey to read ahead."], "m"+m.n); trimTodo();
     el("fullterm-inline").textContent = fmtY(weekStart(lmp,37))+", due "+fmtY(due);
-    renderRead(m, days); renderAppts();
-    var kds = keyDates(), nextMarked = false;
-    el("keydates").innerHTML = kds.map(function(k){ var d=weekStart(lmp,k.w), past=d<today, cls=past?"past":""; if (!past && !nextMarked){ cls="next"; nextMarked=true; } return '<div class="kd '+cls+'"><div class="d">'+fmt(d)+'<span>week '+k.w+'</span></div><div><div>'+esc(k.label)+'</div><div class="small muted">'+esc(k.sub)+'</div></div></div>'; }).join("");
-    el("timeline").innerHTML = MONTHS.map(function(mm){
-      var start = weekStart(lmp,mm.w[0]), end = addDays(weekStart(lmp,mm.w[1]+1),-1), state = end < today ? "past" : start > today ? "" : "now";
-      var pill = state==="now" ? '<span class="pill now">Now</span>' : state==="past" ? '<span class="pill past">Done</span>' : '<span class="pill">Ahead</span>';
-      var mr = readsForMonth(mm.n).filter(function(r){ return r.months; });
-      return '<details id="month-'+mm.n+'"'+(state==="now"?' class="now" open':'')+'><summary><div style="width:44px;height:44px;flex:0 0 auto">'+fruitSVG(mm.n)+'</div><div class="t"><span class="eyebrow">Month '+mm.n+' · '+fmt(start)+' to '+fmt(end)+'</span><h3>'+esc(mm.title)+'</h3></div>'+pill+'<span class="chev">›</span></summary><div class="body"><div class="facets">'+facetsHTML(mm)+'</div>'+(mm.todo.length ? '<div class="facet do"><span class="eyebrow">To do</span><ul class="check" data-month="'+mm.n+'"></ul></div>' : '')+(mr.length ? '<div class="stack"><span class="eyebrow">Reads for this month</span><div class="readlist">'+mr.map(readItemHTML).join("")+'</div></div>' : '')+'</div></details>';
-    }).join("")
-    + '<details id="month-birth"><summary><div class="t"><span class="eyebrow">Around '+fmt(weekStart(lmp,37))+' to '+fmt(weekStart(lmp,41))+'</span><h3>Labour and birth</h3></div><span class="pill">Ahead</span><span class="chev">›</span></summary><div class="body"><p>Real versus false labour, your job in each stage, a C-section and the emergency-birth steps are in Lesson 4. The contraction timer is under Tools.</p><button type="button" class="btn small ghost goto" data-goto="learn:labour">Open lesson 4</button></div></details>'
-    + '<details id="month-home"><summary><div class="t"><span class="eyebrow">About six weeks after the birth</span><h3>The first weeks home</h3></div><span class="pill">Ahead</span><span class="chev">›</span></summary><div class="body"><p>Preparing for it is Lesson 5. Living it is Lesson 6.</p><div class="row"><button type="button" class="btn small ghost goto" data-goto="learn:prep">Lesson 5</button><button type="button" class="btn small ghost goto" data-goto="learn:home">Lesson 6</button></div></div></details>';
-    document.querySelectorAll("#timeline ul.check").forEach(function(ul){ var mm=MONTHS[parseInt(ul.dataset.month,10)-1]; checklist(ul, mm.todo, "m"+mm.n); });
-    bindReadToggles(el("timeline")); bindGotos();
-    el("due-input").value = iso(due); renderHerDay();
+    renderRead(m, days); renderAppts(); renderKeyDates(); renderStrip(); renderMonthPanel(); bindGotos();
+    el("due-input").value = iso(due); renderHerDay(); renderHubs();
   }
-  el("read-done").addEventListener("click", function(){ var r=store.get("reads",{}), k=el("read-done").dataset.key; if (r[k]) delete r[k]; else r[k]=true; store.set("reads", r); var days=Math.floor((today-lmp)/86400000); renderRead(monthFor(Math.floor(days/7)), days); renderLearnProgress(); });
-  el("read-next").addEventListener("click", function(){ readOffset++; var days=Math.floor((today-lmp)/86400000); renderRead(monthFor(Math.floor(days/7)), days); });
-  el("due-save").addEventListener("click", function(){ var v=el("due-input").value; if (!v) return; lmp=addDays(parse(v),-280); store.set("lmp", iso(lmp)); render(); });
-  el("due-reset").addEventListener("click", function(){ lmp=parse(DEFAULT_LMP); store.set("lmp", DEFAULT_LMP); render(); });
+  function reRead(){ var days = Math.floor((today-lmp)/86400000); renderRead(monthFor(Math.floor(days/7)), days); }
+  el("read-done").addEventListener("click", function(){ var r = store.get("reads",{}), k = el("read-done").dataset.key; if (r[k]) delete r[k]; else r[k] = true; store.set("reads", r); reRead(); renderLearnProgress(); });
+  el("read-next").addEventListener("click", function(){ pinned = null; readOffset++; reRead(); });
+  el("read-more").addEventListener("click", function(){ el("read-body").classList.toggle("clamp"); reRead(); });
+  el("due-save").addEventListener("click", function(){ var v = el("due-input").value; if (!v) return; lmp = addDays(parse(v),-280); store.set("lmp", iso(lmp)); selMonth = null; pinned = null; render(); el("due-msg").textContent = "Saved. Every date now counts from a due date of "+fmtY(parse(v))+"."; });
+  el("due-reset").addEventListener("click", function(){ lmp = parse(DEFAULT_LMP); store.set("lmp", DEFAULT_LMP); selMonth = null; pinned = null; render(); el("due-msg").textContent = "Reset to the date counted from her last period."; });
 
   render(); renderLessonReads(); buildChips(); renderLearnProgress(); renderCheckin(); renderKicks(); renderCons(); renderNames(); bindGotos();
   var hash = (location.hash||"").replace("#","");
-  showScreen(["today","timeline","learn","tools","log"].indexOf(hash)>=0 ? hash : store.get("screen","today"));
-  showLesson(store.get("lesson","feelings")); showSub("tool", store.get("tool","kicks")); showSub("log", store.get("log","her"));
+  showScreen(["today","timeline","learn","tools","log"].indexOf(hash) >= 0 ? hash : "today");
 })();
 </script>
 <script>if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("./sw.js").catch(function(){}); }); }</script>
