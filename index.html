@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fdf6f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#211a1f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f0e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141a1a" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -19,42 +19,55 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Fredoka:wght@500;600&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
 /* Layout: one calm column for a phone. A ring hero with the month's character, short cards for today, hubs of tiles for everything else, a floating pill tab bar. */
+/* Three looks, each with a light and a dark set. Sand is the default. The tint names (blush, lavender, mint, butter) are the four soft backgrounds, with clay, plum, sage and amber as their ink. */
 :root{
-  --bg:#fdf6f1; --surface:#ffffff; --surface-2:#fbefeb; --fg:#40313a; --muted:#8b7884; --line:#f1e4e0;
-  --blush:#fbdcd8; --lavender:#e9e1f8; --mint:#d9f0e6; --butter:#fdefd0;
-  --rose:#cf6a68; --on-rose:#ffffff; --rose-deep:#a94b4c; --sage:#4f8a78; --plum:#70609a; --amber:#8f5e14;
-  --warn-soft:#fde2de; --warn:#b0403d; --ring-bg:rgba(255,255,255,.7);
-  --shadow:0 8px 24px rgba(120,70,80,.09); --shadow-sm:0 2px 8px rgba(120,70,80,.07); --scrim:rgba(64,49,58,.42);
-  --display:"Fredoka","Quicksand",ui-rounded,-apple-system,"Segoe UI",sans-serif;
-  --body:"Figtree","Nunito",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --bg:#f5f0e6; --surface:#fffdf9; --surface-2:#eee7d9; --fg:#1e2a2b; --muted:#5d6763; --line:#e3dbca; --blush:#eee0cd; --lavender:#dde4ee; --mint:#d8e7dc; --butter:#f2e5c2; --accent:#2f5d50; --on-accent:#ffffff; --accent-deep:#24493f; --sage:#2c6650; --plum:#34507f; --amber:#76520f; --clay:#8a4a2f; --warn-soft:#f6dcd4; --warn:#a33a2f; --ring-bg:rgba(255,255,255,.7); --hero:linear-gradient(150deg,#2f5d50 0%,#27494f 100%); --hero-fg:#fbf7ee; --hero-muted:#c9d8cf; --hero-chip:rgba(255,255,255,.13); --hero-ring:#e8c26a; --hero-track:rgba(255,255,255,.2); --shadow:0 8px 24px rgba(60,50,30,.08); --shadow-sm:0 2px 8px rgba(60,50,30,.07); --nav-shadow:0 10px 30px rgba(50,45,30,.18); --ring-shade:rgba(60,50,30,.1); --scrim:rgba(30,42,43,.45);
+  --display:"Plus Jakarta Sans","Figtree",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --body:"Figtree",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#211a1f; --surface:#2d242a; --surface-2:#372c33; --fg:#f5e9e8; --muted:#b8a2a9; --line:#44373e;
-    --blush:#4d3238; --lavender:#3c334b; --mint:#2b4039; --butter:#473a28;
-    --rose:#e08f8a; --on-rose:#2a181b; --rose-deep:#f2b5af; --sage:#8fc4b0; --plum:#b9a9dc; --amber:#ecc98d;
-    --warn-soft:#4b2b2c; --warn:#f2a6a0; --ring-bg:rgba(0,0,0,.25);
-    --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-sm:0 2px 8px rgba(0,0,0,.22); --scrim:rgba(0,0,0,.55); color-scheme:dark;
+    --bg:#141a1a; --surface:#1e2626; --surface-2:#283131; --fg:#ece7db; --muted:#a2aba5; --line:#333e3d; --blush:#40302a; --lavender:#29334a; --mint:#213a30; --butter:#3f3620; --accent:#84c4a8; --on-accent:#0e211a; --accent-deep:#a8d9c2; --sage:#8fcbb0; --plum:#a9bfea; --amber:#e3c27c; --clay:#e8b094; --warn-soft:#472925; --warn:#f0a59c; --ring-bg:rgba(0,0,0,.25); --hero:linear-gradient(150deg,#24483e 0%,#1d3740 100%); --hero-fg:#f3eee2; --hero-muted:#b5c7bd; --hero-chip:rgba(255,255,255,.09); --hero-ring:#e3c27c; --hero-track:rgba(255,255,255,.14); --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-sm:0 2px 8px rgba(0,0,0,.22); --nav-shadow:0 10px 30px rgba(0,0,0,.4); --ring-shade:rgba(0,0,0,.2); --scrim:rgba(0,0,0,.55); color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#211a1f; --surface:#2d242a; --surface-2:#372c33; --fg:#f5e9e8; --muted:#b8a2a9; --line:#44373e;
-  --blush:#4d3238; --lavender:#3c334b; --mint:#2b4039; --butter:#473a28;
-  --rose:#e08f8a; --on-rose:#2a181b; --rose-deep:#f2b5af; --sage:#8fc4b0; --plum:#b9a9dc; --amber:#ecc98d;
-  --warn-soft:#4b2b2c; --warn:#f2a6a0; --ring-bg:rgba(0,0,0,.25);
-  --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-sm:0 2px 8px rgba(0,0,0,.22); --scrim:rgba(0,0,0,.55); color-scheme:dark;
+  --bg:#141a1a; --surface:#1e2626; --surface-2:#283131; --fg:#ece7db; --muted:#a2aba5; --line:#333e3d; --blush:#40302a; --lavender:#29334a; --mint:#213a30; --butter:#3f3620; --accent:#84c4a8; --on-accent:#0e211a; --accent-deep:#a8d9c2; --sage:#8fcbb0; --plum:#a9bfea; --amber:#e3c27c; --clay:#e8b094; --warn-soft:#472925; --warn:#f0a59c; --ring-bg:rgba(0,0,0,.25); --hero:linear-gradient(150deg,#24483e 0%,#1d3740 100%); --hero-fg:#f3eee2; --hero-muted:#b5c7bd; --hero-chip:rgba(255,255,255,.09); --hero-ring:#e3c27c; --hero-track:rgba(255,255,255,.14); --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-sm:0 2px 8px rgba(0,0,0,.22); --nav-shadow:0 10px 30px rgba(0,0,0,.4); --ring-shade:rgba(0,0,0,.2); --scrim:rgba(0,0,0,.55); color-scheme:dark;
 }
+:root[data-look="sea"]{
+  --bg:#f1f4f6; --surface:#ffffff; --surface-2:#e6ebef; --fg:#16243a; --muted:#566376; --line:#dbe2e8; --blush:#ebe5db; --lavender:#dfe3f3; --mint:#d5eae6; --butter:#f3e8c8; --accent:#1f4e79; --on-accent:#ffffff; --accent-deep:#173d60; --sage:#1f6b63; --plum:#3d4a8a; --amber:#76520f; --clay:#96482f; --warn-soft:#f6dcd4; --warn:#a33a2f; --ring-bg:rgba(255,255,255,.7); --hero:linear-gradient(150deg,#1f4e79 0%,#1b3a5c 60%,#1d5560 100%); --hero-fg:#f4f7fa; --hero-muted:#c3d0de; --hero-chip:rgba(255,255,255,.13); --hero-ring:#f0b676; --hero-track:rgba(255,255,255,.2); --shadow:0 8px 24px rgba(30,50,80,.08); --shadow-sm:0 2px 8px rgba(30,50,80,.07); --nav-shadow:0 10px 30px rgba(30,50,80,.18); --ring-shade:rgba(30,50,80,.1); --scrim:rgba(22,36,58,.45);
+}
+@media (prefers-color-scheme: dark){
+  :root[data-look="sea"]:not([data-theme="light"]){
+    --bg:#10161d; --surface:#19212b; --surface-2:#222c38; --fg:#e6ebf1; --muted:#9ca9b8; --line:#2c3745; --blush:#3f2e29; --lavender:#2a2f4d; --mint:#1d3936; --butter:#3d3521; --accent:#8bb8e3; --on-accent:#0c1b2b; --accent-deep:#b0d0ef; --sage:#86cbc0; --plum:#b0b9ee; --amber:#e3c27c; --clay:#e8b094; --warn-soft:#472925; --warn:#f0a59c; --ring-bg:rgba(0,0,0,.25); --hero:linear-gradient(150deg,#1b3f63 0%,#18304b 60%,#19434c 100%); --hero-fg:#eef3f8; --hero-muted:#b3c2d3; --hero-chip:rgba(255,255,255,.09); --hero-ring:#f0b676; --hero-track:rgba(255,255,255,.14); --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-sm:0 2px 8px rgba(0,0,0,.22); --nav-shadow:0 10px 30px rgba(0,0,0,.4); --ring-shade:rgba(0,0,0,.2); --scrim:rgba(0,0,0,.55);
+  }
+}
+:root[data-look="sea"][data-theme="dark"]{
+  --bg:#10161d; --surface:#19212b; --surface-2:#222c38; --fg:#e6ebf1; --muted:#9ca9b8; --line:#2c3745; --blush:#3f2e29; --lavender:#2a2f4d; --mint:#1d3936; --butter:#3d3521; --accent:#8bb8e3; --on-accent:#0c1b2b; --accent-deep:#b0d0ef; --sage:#86cbc0; --plum:#b0b9ee; --amber:#e3c27c; --clay:#e8b094; --warn-soft:#472925; --warn:#f0a59c; --ring-bg:rgba(0,0,0,.25); --hero:linear-gradient(150deg,#1b3f63 0%,#18304b 60%,#19434c 100%); --hero-fg:#eef3f8; --hero-muted:#b3c2d3; --hero-chip:rgba(255,255,255,.09); --hero-ring:#f0b676; --hero-track:rgba(255,255,255,.14); --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-sm:0 2px 8px rgba(0,0,0,.22); --nav-shadow:0 10px 30px rgba(0,0,0,.4); --ring-shade:rgba(0,0,0,.2); --scrim:rgba(0,0,0,.55);
+}
+:root[data-look="blossom"]{
+  --bg:#fdf6f1; --surface:#ffffff; --surface-2:#fbefeb; --fg:#40313a; --muted:#75626d; --line:#f1e4e0; --blush:#fbdcd8; --lavender:#e9e1f8; --mint:#d9f0e6; --butter:#fdefd0; --accent:#b54c4b; --on-accent:#ffffff; --accent-deep:#9c4243; --sage:#35705d; --plum:#5f4f8a; --amber:#80530f; --clay:#9c4243; --warn-soft:#fde2de; --warn:#b0403d; --ring-bg:rgba(255,255,255,.7); --hero:linear-gradient(140deg,#fbdcd8 0%,#e9e1f8 58%,#d9f0e6 100%); --hero-fg:#40313a; --hero-muted:#6f5c67; --hero-chip:rgba(255,255,255,.7); --hero-ring:#b54c4b; --hero-track:rgba(255,255,255,.7); --shadow:0 8px 24px rgba(120,70,80,.09); --shadow-sm:0 2px 8px rgba(120,70,80,.07); --nav-shadow:0 10px 30px rgba(90,60,60,.2); --ring-shade:rgba(120,70,80,.08); --scrim:rgba(64,49,58,.42);
+}
+@media (prefers-color-scheme: dark){
+  :root[data-look="blossom"]:not([data-theme="light"]){
+    --bg:#211a1f; --surface:#2d242a; --surface-2:#372c33; --fg:#f5e9e8; --muted:#b8a2a9; --line:#44373e; --blush:#4d3238; --lavender:#3c334b; --mint:#2b4039; --butter:#473a28; --accent:#e08f8a; --on-accent:#2a181b; --accent-deep:#f2b5af; --sage:#8fc4b0; --plum:#b9a9dc; --amber:#ecc98d; --clay:#f2b5af; --warn-soft:#4b2b2c; --warn:#f2a6a0; --ring-bg:rgba(0,0,0,.25); --hero:linear-gradient(140deg,#4d3238 0%,#3c334b 58%,#2b4039 100%); --hero-fg:#f5e9e8; --hero-muted:#b8a2a9; --hero-chip:rgba(0,0,0,.25); --hero-ring:#e08f8a; --hero-track:rgba(0,0,0,.25); --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-sm:0 2px 8px rgba(0,0,0,.22); --nav-shadow:0 10px 30px rgba(0,0,0,.4); --ring-shade:rgba(0,0,0,.2); --scrim:rgba(0,0,0,.55);
+  }
+}
+:root[data-look="blossom"][data-theme="dark"]{
+  --bg:#211a1f; --surface:#2d242a; --surface-2:#372c33; --fg:#f5e9e8; --muted:#b8a2a9; --line:#44373e; --blush:#4d3238; --lavender:#3c334b; --mint:#2b4039; --butter:#473a28; --accent:#e08f8a; --on-accent:#2a181b; --accent-deep:#f2b5af; --sage:#8fc4b0; --plum:#b9a9dc; --amber:#ecc98d; --clay:#f2b5af; --warn-soft:#4b2b2c; --warn:#f2a6a0; --ring-bg:rgba(0,0,0,.25); --hero:linear-gradient(140deg,#4d3238 0%,#3c334b 58%,#2b4039 100%); --hero-fg:#f5e9e8; --hero-muted:#b8a2a9; --hero-chip:rgba(0,0,0,.25); --hero-ring:#e08f8a; --hero-track:rgba(0,0,0,.25); --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-sm:0 2px 8px rgba(0,0,0,.22); --nav-shadow:0 10px 30px rgba(0,0,0,.4); --ring-shade:rgba(0,0,0,.2); --scrim:rgba(0,0,0,.55);
+}
+:root[data-font="serif"]{ --display:"Fraunces",Georgia,"Times New Roman",serif; }
+:root[data-font="rounded"]{ --display:"Fredoka","Quicksand",ui-rounded,-apple-system,"Segoe UI",sans-serif; }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;margin:0;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 124px}
-h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2;text-wrap:balance;margin:0;letter-spacing:.005em}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2;text-wrap:balance;margin:0;letter-spacing:-.01em}
 h1{font-size:1.6rem} h2{font-size:1.35rem} h3{font-size:1.08rem}
 p{margin:0}
-a{color:var(--rose-deep)}
+a{color:var(--accent-deep)}
 button{font:inherit;color:inherit}
 .eyebrow{font-family:var(--display);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .muted{color:var(--muted)} .small{font-size:.9rem}
@@ -73,31 +86,32 @@ button{font:inherit;color:inherit}
 .iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);box-shadow:var(--shadow-sm);display:grid;place-items:center;cursor:pointer;color:var(--muted);flex:0 0 auto}
 svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
 .backbar{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.back{font-family:var(--display);font-weight:600;font-size:.92rem;background:var(--surface);border:0;border-radius:999px;padding:8px 14px 8px 10px;box-shadow:var(--shadow-sm);color:var(--rose-deep);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.back{font-family:var(--display);font-weight:600;font-size:.92rem;background:var(--surface);border:0;border-radius:999px;padding:8px 14px 8px 10px;box-shadow:var(--shadow-sm);color:var(--accent-deep);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 
 /* surfaces */
-.card{background:var(--surface);border-radius:24px;padding:18px;box-shadow:var(--shadow);min-width:0}
-.tint{border-radius:24px;padding:18px;min-width:0}
+.card{background:var(--surface);border-radius:20px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.tint{border-radius:20px;padding:18px;min-width:0}
 .tint.blush{background:var(--blush)} .tint.lavender{background:var(--lavender)} .tint.mint{background:var(--mint)} .tint.butter{background:var(--butter)}
 .pill{display:inline-block;font-family:var(--display);font-size:.74rem;font-weight:600;letter-spacing:.03em;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--sage);white-space:nowrap}
-.pill.now{background:var(--rose);color:var(--on-rose)} .pill.past{background:var(--line);color:var(--muted)} .pill.soft{background:var(--ring-bg);color:var(--fg)}
+.pill.now{background:var(--accent);color:var(--on-accent)} .pill.past{background:var(--line);color:var(--muted)} .pill.soft{background:var(--hero-chip);color:var(--hero-fg)}
 .pill.due{background:var(--butter);color:var(--amber)}
 
 /* hero */
-.hero{border-radius:30px;padding:18px;background:linear-gradient(140deg,var(--blush) 0%,var(--lavender) 58%,var(--mint) 100%);box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center}
-.ring{--p:0;width:128px;height:128px;border-radius:50%;background:conic-gradient(var(--rose) calc(var(--p)*1%),var(--ring-bg) 0);display:grid;place-items:center;flex:0 0 auto}
-.ring-in{width:108px;height:108px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:inset 0 2px 8px rgba(120,70,80,.08)}
+.hero{border-radius:24px;padding:18px;background:var(--hero);color:var(--hero-fg);box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center}
+.ring{--p:0;width:128px;height:128px;border-radius:50%;background:conic-gradient(var(--hero-ring) calc(var(--p)*1%),var(--hero-track) 0);display:grid;place-items:center;flex:0 0 auto}
+.ring-in{width:108px;height:108px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:inset 0 2px 8px var(--ring-shade)}
 .ring-in .fr,.ring-in svg{width:84px;height:84px}
 .fr{display:block;object-fit:contain}
 .hero-txt{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .hero .big{font-family:var(--display);font-size:2.3rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.hero .big small{display:block;font-size:.95rem;font-weight:500;color:var(--muted);margin-top:4px}
+.hero .big small{display:block;font-size:.95rem;font-weight:500;color:var(--hero-muted);margin-top:4px}
 .hero .sub{font-family:var(--display);font-weight:500;font-size:1.05rem;line-height:1.25}
 .hero-stats{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.hero-stats div{background:var(--ring-bg);border-radius:16px;padding:8px 6px;text-align:center}
+.hero-stats div{background:var(--hero-chip);border-radius:16px;padding:8px 6px;text-align:center}
 .hero-stats b{display:block;font-family:var(--display);font-size:1.25rem;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
-.hero-stats span{font-size:.72rem;color:var(--muted);font-weight:600}
-.hero-due{grid-column:1 / -1;text-align:center;color:var(--muted);font-weight:600}
+.hero-stats span{font-size:.72rem;color:var(--hero-muted);font-weight:600}
+.hero-due{grid-column:1 / -1;text-align:center;color:var(--hero-muted);font-weight:600}
+.hero .muted{color:var(--hero-muted)}
 @media (max-width:350px){.ring{width:108px;height:108px}.ring-in{width:90px;height:90px}.ring-in .fr,.ring-in svg{width:68px;height:68px}.hero .big{font-size:2rem}}
 
 /* coming up rows */
@@ -107,22 +121,22 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .up .t b{font-weight:600;line-height:1.3}
 .up .t small{color:var(--muted);font-size:.84rem;line-height:1.3}
 .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto}
-.ic.blush{background:var(--blush);color:var(--rose-deep)} .ic.lavender{background:var(--lavender);color:var(--plum)} .ic.mint{background:var(--mint);color:var(--sage)} .ic.butter{background:var(--butter);color:var(--amber)}
+.ic.blush{background:var(--blush);color:var(--clay)} .ic.lavender{background:var(--lavender);color:var(--plum)} .ic.mint{background:var(--mint);color:var(--sage)} .ic.butter{background:var(--butter);color:var(--amber)}
 
 /* buttons */
-.btn{font-family:var(--display);font-weight:600;font-size:.95rem;padding:10px 18px;border-radius:999px;border:0;background:var(--rose);color:var(--on-rose);cursor:pointer;box-shadow:var(--shadow-sm);min-height:42px}
-.btn.ghost{background:var(--surface);color:var(--rose-deep);box-shadow:inset 0 0 0 2px var(--blush)}
+.btn{font-family:var(--display);font-weight:600;font-size:.95rem;padding:10px 18px;border-radius:999px;border:0;background:var(--accent);color:var(--on-accent);cursor:pointer;box-shadow:var(--shadow-sm);min-height:42px}
+.btn.ghost{background:var(--surface);color:var(--accent-deep);box-shadow:inset 0 0 0 2px var(--line)}
 .btn.small{padding:7px 14px;font-size:.84rem;min-height:36px}
 .btn.big{font-size:1.15rem;padding:16px 30px;min-height:56px}
-.btn[aria-pressed="true"]{background:var(--sage);color:var(--on-rose);box-shadow:none}
+.btn[aria-pressed="true"]{background:var(--mint);color:var(--sage);box-shadow:none}
 .btn:disabled{opacity:.5;cursor:default}
-.linkbtn{background:none;border:0;padding:4px 0;font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--rose-deep);cursor:pointer;align-self:flex-start}
+.linkbtn{background:none;border:0;padding:4px 0;font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--accent-deep);cursor:pointer;align-self:flex-start}
 textarea:focus,input:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
 
 /* read card */
-.read{background:var(--surface);border-radius:24px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.read{background:var(--surface);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
 .tag{display:inline-flex;align-items:center;gap:6px;background:var(--lavender);color:var(--plum);font-family:var(--display);font-weight:600;font-size:.72rem;padding:4px 10px;border-radius:999px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
-.tag.her{background:var(--blush);color:var(--rose-deep)} .tag.food{background:var(--butter);color:var(--amber)} .tag.you{background:var(--mint);color:var(--sage)}
+.tag.her{background:var(--blush);color:var(--clay)} .tag.food{background:var(--butter);color:var(--amber)} .tag.you{background:var(--mint);color:var(--sage)}
 .read h3{font-size:1.2rem}
 .clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 
@@ -131,14 +145,14 @@ ul{margin:0;padding-left:1.15em} li{margin:5px 0}
 .check{list-style:none;padding:0;display:flex;flex-direction:column;gap:2px}
 .check li{margin:0}
 .check label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:8px 0}
-.check input{appearance:none;-webkit-appearance:none;margin:1px 0 0;width:24px;height:24px;flex:0 0 auto;border-radius:50%;border:2px solid var(--rose);background:var(--surface);position:relative;cursor:pointer}
-.check input:checked{background:var(--rose);border-color:var(--rose)}
-.check input:checked::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid var(--on-rose);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.check input,.tick{appearance:none;-webkit-appearance:none;margin:1px 0 0;width:24px;height:24px;flex:0 0 auto;border-radius:50%;border:2px solid var(--accent);background:var(--surface);position:relative;cursor:pointer}
+.check input:checked,.tick:checked{background:var(--accent);border-color:var(--accent)}
+.check input:checked::after,.tick:checked::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid var(--on-accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .check input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
 
 /* folds */
-details{background:var(--surface);border-radius:24px;box-shadow:var(--shadow);min-width:0}
-summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:center;border-radius:24px}
+details{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);min-width:0}
+summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:center;border-radius:20px}
 summary::-webkit-details-marker{display:none}
 summary .t{flex:1;min-width:0}
 .chev{color:var(--muted);transition:transform .2s;font-size:1.3rem;line-height:1;font-family:var(--display)}
@@ -156,7 +170,7 @@ details.callout summary strong{color:var(--warn);font-family:var(--display);font
 .facets{display:grid;grid-template-columns:1fr;gap:10px}
 .facet{border-radius:20px;padding:14px 16px;min-width:0}
 .facet .eyebrow{display:block;margin-bottom:4px}
-.facet.her{background:var(--blush)} .facet.her .eyebrow{color:var(--rose-deep)}
+.facet.her{background:var(--blush)} .facet.her .eyebrow{color:var(--clay)}
 .facet.baby{background:var(--lavender)} .facet.baby .eyebrow{color:var(--plum)}
 .facet.you{background:var(--mint)} .facet.you .eyebrow{color:var(--sage)}
 
@@ -167,7 +181,7 @@ details.callout summary strong{color:var(--warn);font-family:var(--display);font
 .mbtn .fr,.mbtn svg{width:42px;height:42px}
 .mbtn .glyph{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--lavender);color:var(--plum)}
 .mbtn span{font-family:var(--display);font-weight:600;font-size:.74rem;color:var(--muted);line-height:1.2}
-.mbtn[aria-pressed="true"]{background:var(--rose)} .mbtn[aria-pressed="true"] span{color:var(--on-rose)}
+.mbtn[aria-pressed="true"]{background:var(--accent)} .mbtn[aria-pressed="true"] span{color:var(--on-accent)}
 .mbtn.cur::after{content:"";position:absolute;top:7px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 2px var(--surface)}
 .mhead{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
 .mfruit{width:84px;height:84px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-sm);display:grid;place-items:center}
@@ -177,7 +191,7 @@ details.callout summary strong{color:var(--warn);font-family:var(--display);font
 .kd:first-child{border-top:0}
 .kd .d{font-family:var(--display);font-variant-numeric:tabular-nums;font-weight:600;font-size:.92rem;line-height:1.25}
 .kd .d span{display:block;font-family:var(--body);font-weight:600;font-size:.72rem;color:var(--muted)}
-.kd.past{opacity:.55} .kd.next .d{color:var(--rose-deep)}
+.kd.past{opacity:.55} .kd.next .d{color:var(--accent-deep)}
 
 /* tables */
 table{border-collapse:collapse;width:100%;font-size:.9rem}
@@ -214,7 +228,7 @@ th{font-family:var(--display);font-weight:600;border-top:0}
 
 /* tiles */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:var(--surface);border:0;border-radius:24px;padding:16px;box-shadow:var(--shadow);cursor:pointer;min-height:132px;min-width:0}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:var(--surface);border:0;border-radius:20px;padding:16px;box-shadow:var(--shadow);cursor:pointer;min-height:132px;min-width:0}
 .tile b{font-family:var(--display);font-weight:600;font-size:1.05rem;line-height:1.2}
 .tile small{color:var(--muted);font-size:.84rem;line-height:1.3}
 .tile.wide{grid-column:1 / -1;flex-direction:row;align-items:center;min-height:0}
@@ -227,7 +241,7 @@ textarea{min-height:64px;resize:vertical}
 .field .l{font-weight:600;font-family:var(--display);font-size:.9rem}
 .scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .scale button{font-family:var(--display);font-weight:600;font-size:.82rem;padding:10px 2px;border-radius:14px;border:0;background:var(--surface);box-shadow:var(--shadow-sm);color:var(--fg);cursor:pointer;line-height:1.1;white-space:nowrap;min-height:42px}
-.scale button[aria-pressed="true"]{background:var(--rose);color:var(--on-rose)}
+.scale button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 .sumrow{display:flex;gap:6px;flex-wrap:wrap}
 .sumrow .pill{background:var(--surface);color:var(--fg);font-size:.8rem;padding:5px 12px}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -235,8 +249,8 @@ textarea{min-height:64px;resize:vertical}
 .day .dn{font-family:var(--display);font-weight:600}
 .day .dots{display:flex;justify-content:center;gap:2px;margin-top:3px}
 .day .dots i{width:6px;height:6px;flex:0 0 auto;border-radius:50%;background:var(--line);display:block}
-.day .dots i.l1{background:var(--sage)} .day .dots i.l2{background:var(--amber)} .day .dots i.l3{background:var(--rose)}
-.day.today{box-shadow:inset 0 0 0 2px var(--rose)}
+.day .dots i.l1{background:var(--sage)} .day .dots i.l2{background:var(--amber)} .day .dots i.l3{background:var(--warn)}
+.day.today{box-shadow:inset 0 0 0 2px var(--accent)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 .checkin .q{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
@@ -278,12 +292,41 @@ textarea{min-height:64px;resize:vertical}
 .namecol .n .keep{color:var(--sage)}
 .nameform{display:grid;grid-template-columns:1fr auto;gap:6px}
 
+/* medicines, movement, notes, appearance */
+.meds{display:flex;flex-direction:column}
+.med{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.med:first-child{border-top:0}
+.med .t{min-width:0;display:flex;flex-direction:column}
+.med .t b{font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.med .t small{color:var(--muted);font-size:.84rem;line-height:1.35;overflow-wrap:anywhere}
+.med .acts{display:flex;align-items:center}
+.med.off .t b{color:var(--muted)}
+.bar{height:10px;border-radius:999px;background:var(--ring-bg);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--sage);transition:width .3s}
+.mv{display:grid;grid-template-columns:4.6em 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.mv:first-child{border-top:0}
+.mv .d{font-family:var(--display);font-weight:600;font-size:.92rem;line-height:1.25}
+.mv small{display:block;color:var(--muted);font-size:.84rem;line-height:1.35;overflow-wrap:anywhere}
+.three{grid-template-columns:repeat(3,1fr)}
+#mv-acts{flex-wrap:wrap;overflow:visible}
+.note{background:var(--surface);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;min-width:0}
+.note p{white-space:pre-wrap;overflow-wrap:anywhere}
+.note .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.note .meta span{font-family:var(--display);font-weight:600;font-size:.8rem;color:var(--muted)}
+.look{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.look button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;border-radius:16px;padding:10px 4px;background:var(--surface-2);color:var(--fg);cursor:pointer;font-family:var(--display);font-weight:600;font-size:.84rem;min-height:44px}
+.look button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
+.look .sw{display:flex;gap:3px}
+.look .sw i{width:14px;height:14px;border-radius:50%;display:block}
+.look .aa{font-size:1.3rem;line-height:1;font-weight:600}
+.top .acts{display:flex;gap:8px}
+
 /* tab bar */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none}
-nav.tabs .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-radius:28px;padding:6px;box-shadow:0 10px 30px rgba(90,60,60,.2);pointer-events:auto}
+nav.tabs .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-radius:28px;padding:6px;box-shadow:var(--nav-shadow);pointer-events:auto}
 nav.tabs button{font-family:var(--display);font-size:.7rem;font-weight:600;background:none;border:0;color:var(--muted);padding:7px 2px 6px;border-radius:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px}
 nav.tabs button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blush)}
+nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--blush)}
 
 /* confirm sheet */
 .sheet{position:fixed;inset:0;z-index:40;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
@@ -292,6 +335,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
 .sheet-in .acts .btn{width:100%}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;scroll-behavior:auto !important}}
 </style>
+<script>(function(){try{var l=JSON.parse(localStorage.getItem("father-look")||"{}"),r=document.documentElement;if(l.c&&l.c!=="sand")r.setAttribute("data-look",l.c);if(l.f&&l.f!=="clean")r.setAttribute("data-font",l.f);}catch(e){}})();</script>
 
 <div class="wrap">
 
@@ -299,7 +343,8 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
   <section id="screen-today" class="screen" aria-labelledby="today-h">
     <header class="top">
       <div class="brand"><img class="mark" src="mark.webp" alt="" width="40" height="40"><div><span class="eyebrow">Father</span><h1 id="today-h"></h1></div></div>
-      <button type="button" class="iconbtn goto" data-goto="settings:" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button>
+      <div class="acts"><button type="button" class="iconbtn goto" data-goto="log:notes" aria-label="Notes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M14.5 6.5l3 3"/></svg></button>
+      <button type="button" class="iconbtn goto" data-goto="settings:" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button></div>
     </header>
 
     <div class="hero">
@@ -436,7 +481,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
         <h3>The rules for the first trimester</h3>
         <ul>
           <li><strong>Folic acid daily.</strong> The main window for organ development runs to about mid November.</li>
-          <li>No alcohol, smoking, vaping or recreational drugs. Caffeine kept low.</li>
+          <li>No smoking, vaping or recreational drugs. Caffeine kept low.</li>
           <li>No medicine, prescription or over the counter, without checking with her doctor.</li>
           <li>Nothing that pushes her temperature above 39°C, especially in the first 6 to 8 weeks. Worth remembering in this climate.</li>
           <li>Keep exercising if her doctor agrees. Swimming, walking and snorkelling are fine. No scuba, no contact sports, nothing with a risk of falling.</li>
@@ -535,7 +580,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
       </div>
       <div class="card stack">
         <h3>If the baby comes before you can get there</h3>
-        <p class="small muted">A bigger risk on an island than in the book's settings. Follow the emergency operator over anything here.</p>
+        <p class="small muted">Unlikely with the hospital a short trip away, and still worth knowing. Follow the emergency operator over anything here.</p>
         <ol class="steps">
           <li>Call emergency services first.</li>
           <li>Keep her sheltered, with a pillow under her hips.</li>
@@ -699,7 +744,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     </div>
 
     <div id="tool-bag" class="stack tool-pane hidden">
-      <p class="small muted">Packed by month 8. The book's list, with the island added: anything you would need if you had to stay near the hospital for days. Tick as you pack.</p>
+      <p class="small muted">Packed by month 8. Tick as you pack.</p>
       <div class="card stack"><h3>For her</h3><ul class="check" id="bag-her"></ul></div>
       <div class="card stack"><h3>For the baby</h3><ul class="check" id="bag-baby"></ul></div>
       <div class="card stack"><h3>For you</h3><ul class="check" id="bag-you"></ul></div>
@@ -710,13 +755,16 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
   <!-- LOG -->
   <section id="screen-log" class="screen hidden" aria-labelledby="log-h">
     <div class="hub" id="log-hub">
-      <header class="top"><div><span class="eyebrow">Log</span><h1 id="log-h">Her days, your weeks</h1></div></header>
+      <header class="top"><div><span class="eyebrow">Log</span><h1 id="log-h">Her days, your notes</h1></div></header>
       <div class="tiles" id="log-nav">
         <button type="button" class="tile" data-log="her"><span class="ic blush"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><b>Her day</b><small id="st-her"></small></button>
         <button type="button" class="tile" data-log="you"><span class="ic mint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 14q3 2.6 6 0"/><path d="M9 10h.01M15 10h.01"/></svg></span><b>Your check-in</b><small id="st-you"></small></button>
         <button type="button" class="tile" data-log="appts"><span class="ic lavender"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><b>Appointments</b><small id="st-appts"></small></button>
+        <button type="button" class="tile" data-log="meds"><span class="ic blush"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-40 12 12)"/><path d="M9.8 9.3l4.9 5.9"/></svg></span><b>Medicines</b><small id="st-meds"></small></button>
+        <button type="button" class="tile" data-log="moves"><span class="ic mint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 21l2.2-6-2.4-2.6 1.3-4.6 3.4 1.2 2 2.7 3 .8M10.1 7.8L7 9.4l-1 3.2M13.6 14.2l1.9 2.6.6 4.2"/></svg></span><b>Movement</b><small id="st-moves"></small></button>
+        <button type="button" class="tile" data-log="notes"><span class="ic butter"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M14.5 6.5l3 3"/></svg></span><b>Notes</b><small id="st-notes"></small></button>
         <button type="button" class="tile" data-log="photos"><span class="ic butter"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.5-2h7l1.5 2h3V19H4z"/><circle cx="12" cy="13.5" r="3.3"/></svg></span><b>Bump photos</b><small id="st-photos"></small></button>
-        <button type="button" class="tile wide" data-log="ask"><span class="ic lavender"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v11h-8l-4 3.5V16H5z"/><path d="M10 9.2a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.4M12 14.2h.01"/></svg></span><span class="t"><b>Ask the doctor</b><small id="st-ask"></small></span><span class="chev">&#8250;</span></button>
+        <button type="button" class="tile" data-log="ask"><span class="ic lavender"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v11h-8l-4 3.5V16H5z"/><path d="M10 9.2a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.4M12 14.2h.01"/></svg></span><b>Ask the doctor</b><small id="st-ask"></small></button>
       </div>
     </div>
 
@@ -732,7 +780,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
       <div class="card stack">
         <div class="row between"><h3>This week</h3><div class="row" style="gap:6px"><button type="button" class="btn small ghost" id="week-prev">Earlier</button><button type="button" class="btn small ghost" id="week-next">Later</button></div></div>
         <div class="week" id="week-strip"></div>
-        <div class="legend"><span><i style="background:var(--sage)"></i>fine</span><span><i style="background:var(--amber)"></i>some</span><span><i style="background:var(--rose)"></i>a hard day</span></div>
+        <div class="legend"><span><i style="background:var(--sage)"></i>fine</span><span><i style="background:var(--amber)"></i>some</span><span><i style="background:var(--warn)"></i>a hard day</span></div>
         <p class="small" id="week-insight"></p>
         <details class="info"><summary>How to read the dots</summary><div class="body"><p class="small muted">Each day shows nausea, energy, mood and sleep as four dots, in that order. The nausea dot is the one to watch in months 2 and 3, and the mood dot after the birth. Tap a day to see or change it.</p></div></details>
       </div>
@@ -783,6 +831,64 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
       </div></details>
     </div>
 
+    <div id="log-meds" class="stack log-pane hidden">
+      <div class="card stack">
+        <div class="row between"><h3>Taken today</h3><span class="small muted" id="med-count"></span></div>
+        <div class="meds" id="med-list"></div>
+      </div>
+      <div class="card stack">
+        <h3>Add a medicine or vitamin</h3>
+        <div class="apptform">
+          <label class="small muted" style="grid-column:1 / -1">Name<input type="text" id="med-name" placeholder="As written on the pack"></label>
+          <label class="small muted">Dose<input type="text" id="med-dose" placeholder="1 tablet"></label>
+          <label class="small muted">When<input type="text" id="med-when" placeholder="With breakfast"></label>
+          <label class="small muted" style="grid-column:1 / -1">What it is for, or who prescribed it<input type="text" id="med-note" placeholder="Optional"></label>
+          <button type="button" class="btn small" id="med-add">Add</button>
+        </div>
+      </div>
+      <details class="fold" id="med-off-fold" hidden><summary><div class="t"><h3 id="med-off-title">Stopped</h3></div><span class="chev">&#8250;</span></summary><div class="body"><div class="meds" id="med-off-list"></div></div></details>
+      <div class="card stack">
+        <h3>List for the doctor</h3>
+        <p class="small muted">Everything she takes now, as plain text, to show or read out at a visit or the pharmacy. Her doctor decides what she takes. This is only the list.</p>
+        <div class="row"><button type="button" class="btn small" id="med-copy">Copy the list</button><span class="small muted" id="med-msg"></span></div>
+        <textarea id="med-text" hidden style="min-height:110px" aria-label="Medicines list"></textarea>
+      </div>
+    </div>
+
+    <div id="log-moves" class="stack log-pane hidden">
+      <div class="tint mint stack">
+        <div class="row between"><h3>This week</h3><span class="pill" id="mv-total"></span></div>
+        <div class="bar" role="img" aria-label="Minutes this week"><i id="mv-bar"></i></div>
+        <p class="small" id="mv-line"></p>
+        <details class="info"><summary>Where the 150 minutes comes from</summary><div class="body"><p class="small muted">The book cites obstetric guidance of 150 minutes a week of moderate activity for a healthy pregnancy, about thirty minutes on most days. Her doctor's advice comes first. A week here runs from Sunday.</p></div></details>
+      </div>
+      <div class="card stack">
+        <h3>Add a session</h3>
+        <div class="chips" id="mv-acts"></div>
+        <div class="apptform">
+          <label class="small muted">Date<input type="date" id="mv-date"></label>
+          <label class="small muted">Minutes<input type="text" inputmode="numeric" id="mv-min" placeholder="30"></label>
+          <div class="field" style="grid-column:1 / -1"><span class="l">How it felt for her</span><div class="scale three" id="mv-feel"><button type="button" data-v="1">Easy</button><button type="button" data-v="2">Fine</button><button type="button" data-v="3">Hard</button></div></div>
+          <label class="small muted" style="grid-column:1 / -1">Note<input type="text" id="mv-note" placeholder="Back ache, short of breath, what helped"></label>
+          <button type="button" class="btn small" id="mv-add">Add</button>
+        </div>
+      </div>
+      <div class="card stack">
+        <h3>Sessions</h3>
+        <div class="history" id="mv-list"></div>
+      </div>
+      <div class="stack"><span class="eyebrow">From the book</span><div class="readlist" id="mv-reads"></div></div>
+    </div>
+
+    <div id="log-notes" class="stack log-pane hidden">
+      <div class="card stack">
+        <textarea id="note-text" style="min-height:96px" placeholder="What the doctor said, something to buy, a thought to keep" aria-label="New note"></textarea>
+        <div class="row between"><button type="button" class="btn small" id="note-add">Save note</button><span class="small muted" id="note-msg"></span></div>
+      </div>
+      <input type="search" id="note-q" placeholder="Search notes" aria-label="Search notes" hidden>
+      <div class="stack" id="note-list"></div>
+    </div>
+
     <div id="log-photos" class="stack log-pane hidden">
       <div class="card stack">
         <label class="btn" style="display:inline-flex;align-items:center;justify-content:center;width:max-content">Add a photo<input type="file" id="photo-input" accept="image/*" style="display:none"></label>
@@ -803,13 +909,28 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
 
     <div class="card stack">
       <h3>Due date</h3>
-      <p class="small muted">A scan can move it by a few days. Enter the doctor's date and everything here shifts to match.</p>
+      <p class="small muted">Set from the first scan. If the doctor gives a different date, enter it and everything here shifts to match.</p>
       <div class="duedate">
         <input type="date" id="due-input" aria-label="Due date">
         <button type="button" class="btn small" id="due-save">Save</button>
         <button type="button" class="btn small ghost" id="due-reset">Reset</button>
       </div>
       <p class="small" id="due-msg"></p>
+    </div>
+
+    <div class="card stack">
+      <h3>Appearance</h3>
+      <div class="field"><span class="l">Colours</span><div class="look" id="look-c">
+        <button type="button" data-v="sand"><span class="sw"><i style="background:#2f5d50"></i><i style="background:#f5f0e6"></i><i style="background:#e8c26a"></i></span>Sand</button>
+        <button type="button" data-v="sea"><span class="sw"><i style="background:#1f4e79"></i><i style="background:#f1f4f6"></i><i style="background:#f0b676"></i></span>Sea</button>
+        <button type="button" data-v="blossom"><span class="sw"><i style="background:#b54c4b"></i><i style="background:#fbdcd8"></i><i style="background:#e9e1f8"></i></span>Blossom</button>
+      </div></div>
+      <div class="field"><span class="l">Headings</span><div class="look" id="look-f">
+        <button type="button" data-v="clean"><span class="aa" style="font-family:'Plus Jakarta Sans',sans-serif">Aa</span>Clean</button>
+        <button type="button" data-v="serif"><span class="aa" style="font-family:'Fraunces',Georgia,serif">Aa</span>Serif</button>
+        <button type="button" data-v="rounded"><span class="aa" style="font-family:'Fredoka',sans-serif">Aa</span>Rounded</button>
+      </div></div>
+      <p class="small muted">Saved on this phone only.</p>
     </div>
 
     <div class="card stack" id="sync-card">
@@ -838,8 +959,8 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
 
     <div class="card stack">
       <h3>About</h3>
-      <p class="small muted">Built from Brott and Ash Rudick, <em>The Expectant Father</em>, 5th edition, as summarised in the vault. Strong on the father's side, US-centric, and loose with some figures. Where it is wrong or dated, that is marked. None of this replaces her doctor.</p>
-      <p class="small muted">Version 5, November 2026.</p>
+      <p class="small muted">Built from Brott and Ash Rudick, <em>The Expectant Father</em>, 5th edition, as summarised in the vault. Strong on the father's side, written for the United States, and loose with some figures. The most clearly US-only material has been taken out, and where the book is wrong or dated, that is marked. None of this replaces her doctor.</p>
+      <p class="small muted">Version 6, November 2026.</p>
     </div>
   </section>
 </div>
@@ -864,14 +985,16 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
 <script src="reads.js"></script>
 <script>
 (function(){
-  var DEFAULT_LMP = "2026-09-06";
-  var KEYS = ["lmp","checks","reads","lessons","appts","answers","herday","checkins","kicks","contractions","names","photos","screen","lesson","tool","log"];
+  var DEFAULT_LMP = "2026-09-08"; // due 15 June 2027, the date the first scan gives
+  var KEYS = ["lmp","checks","reads","lessons","appts","answers","herday","checkins","kicks","contractions","names","photos","father-meds","father-moves","father-notes","father-look","screen","lesson","tool","log"];
   var store = {
     get: function(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
     set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} if (SYNC_KEYS.indexOf(k) >= 0 && !syncApplying) touched(); }
   };
   var SYNC_URL = "https://father-sync.ali-ajeel-rasheed.workers.dev/";
-  var SYNC_KEYS = ["lmp","checks","reads","lessons","appts","answers","herday","checkins","kicks","contractions","names","photos"];
+  var SYNC_KEYS = ["lmp","checks","reads","lessons","appts","answers","herday","checkins","kicks","contractions","names","photos","father-meds","father-moves","father-notes"];
+  // Keys added in version 6. A cloud record written by an older copy of the app has none of them, and that must not erase them here.
+  var SYNC_ADDED = ["father-meds","father-moves","father-notes"];
   var syncApplying = false, syncT = null, syncStamp = 0, syncLastPull = 0;
   function touched(){ syncStamp = Date.now(); try { localStorage.setItem("father-synct", String(syncStamp)); } catch(e){} schedulePush(); }
   function parse(s){ var p = s.split("-"); return new Date(p[0], p[1]-1, p[2]); }
@@ -940,7 +1063,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     { n:1, w:[0,3], title:"Before you knew", baby:"The cells divide and settle in. Nothing to feel yet.", her:["Nothing to notice yet, or a missed period and tiredness."], babyPts:["Implantation. By the end of the month the heart is forming."], you:["Most men find out at the end of this month or into the next."], todo:[] },
     { n:2, w:[4,8], title:"Finding out", baby:"By the end of the month it is officially a fetus, about the size of an almond, with a beating heart and stubby arms.",
       her:["Nausea, exhaustion, tender breasts, needing to pee often.","Thrilled and frightened at once. Mood swings and sudden crying.","Fear of early miscarriage. Fear that you will not find her attractive."],
-      babyPts:["The main window for organ development runs through to about mid November. Folic acid, no alcohol, no unchecked medicines."],
+      babyPts:["The main window for organ development runs through to about mid November. Folic acid, no smoking, no unchecked medicines."],
       you:["It may feel abstract. You run about a trimester behind her.","You may be holding back excitement in case of miscarriage. That is self-protection, not not caring.","Her nausea affects you too: disrupted work, helplessness."],
       todo:["Choose the doctor and the hospital together","Go to the first appointment and say you want to be involved","Take over the cooking and the shopping","Water bottle and crackers by her bed","Take over cat litter, garden chemicals and pesticides","Ask whether you have both been screened for thalassaemia","Decide together what you would want to know from screening"] },
     { n:3, w:[9,13], title:"Spreading the word", baby:"About 5 to 8 cm and under 30 g. All the organs are present. It can curl its toes and frown.",
@@ -952,7 +1075,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
       her:["Appetite and sex drive return as nausea fades. She may start to show.","Forgetful, clumsy, needs reassurance that you still love her.","Gum problems are common. Mention them to the dentist."],
       babyPts:["The second trimester. Nausea usually eases and the miscarriage risk has dropped."],
       you:["The ultrasound is often the turning point.","Money panic is common. The book's point: worrying about money is often how men express fear and love, and the worry is usually out of proportion to the need. Don't take on extra jobs or gamble to fix it.","Over-protection: fixating on her food, sleep and safety. Encourage rather than police."],
-      todo:["Pay down any high-interest debt","Set up a small automatic saving","Check life and disability cover","Get local advice on a will and guardianship, since inheritance here follows Islamic law","Learn a few recipes she likes","Unprompted chores and back rubs, and never a word about her weight"] },
+      todo:["Pay down any high-interest debt","Set up a small automatic saving","Ask the hospital what the birth will cost and what your cover pays","Get local advice on a will and guardianship, since inheritance here follows Islamic law","Learn a few recipes she likes","Unprompted chores and back rubs, and never a word about her weight"] },
     { n:5, w:[18,22], title:"The lights are on and somebody is home", baby:"About 23 cm and nearly 450 g by the end of the month. Sleeps most of the time. Can hear sounds from outside, and low and middle pitches like a man's voice come through best.",
       her:["Feels the baby move and knows what it is.","Painless practice contractions. A dark line down the belly.","Needier, sometimes jealous, may need reassurance you won't leave."],
       babyPts:["The detailed anatomy scan is usually in this window."],
@@ -962,17 +1085,17 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
       her:["The biggest weight gain begins.","Backache, swelling, tingling hands, short of breath. Moodiness eases."],
       babyPts:["Pica, craving non-food things like clay, chalk or ash, is not normal. Call the doctor."],
       you:["Memories of your own father come up and shape the father you will be. You can copy him or compensate, and you can choose.","Thoughts of mortality: safer driving, interest in family history.","Feeling trapped by her dependence just as you turn inward. Say it gently and never joke about leaving."],
-      todo:["Find out your leave position and write a plan for how the work gets covered","Take a belly photo this month","Start asking the hospital about fathers in the delivery room and in theatre","Book a childbirth class if one is available"] },
+      todo:["Write the plan for how your work gets covered while you are away","Take a belly photo this month","Start asking the hospital about fathers in the delivery room and in theatre","Book a childbirth class if one is available"] },
     { n:7, w:[28,31], title:"Entering the home stretch", baby:"Lungs maturing, with a good chance of survival if born now. About 1 to 1.5 kg.",
       her:["Cramps, heartburn, clumsiness, more practice contractions.","Anxious about labour."],
       babyPts:["The third trimester. Visits usually move to every two weeks."],
       you:["The baby may still not feel real until you meet. Strange dreams are common.","Most men dread falling apart in labour. In one study of more than 200 fathers, none did.","As many as half of expectant fathers have some doubts about being in the delivery room. Say so now if you do."],
-      todo:["Start on names, under Tools","Take a childbirth class and an infant CPR class","Agree her position on pain relief, and a code word","Decide your part: cutting the cord, holding the baby first, what if there is a C-section","Ask what pain relief the hospital actually offers","Read Lesson 5, preparing for after the birth"] },
+      todo:["Start on names, under Tools","Ask the hospital about a childbirth class and an infant first-aid session","Agree her position on pain relief, and a code word","Decide your part: cutting the cord, holding the baby first, what if there is a C-section","Ask what pain relief the hospital actually offers","Read Lesson 5, preparing for after the birth"] },
     { n:8, w:[32,35], title:"Making a list and checking it twice", baby:"About 45 cm and 2.3 kg. Most are head-down by now.",
       her:["Sleepless, short of breath, swollen, more practice contractions.","Strangers touch her belly."],
       babyPts:["About one baby in ten is born before 37 weeks. The signs of early labour are the same as real labour, just early. Call the doctor at once."],
-      you:["A last burst of freedom. Nesting, fixing things, finally sorting insurance and the will. Your first chance to do something for the baby."],
-      todo:["Register at the hospital","Choose the baby's doctor","Plan how you get to the hospital, with a backup for the backup. On an island this is the biggest job on the list","Find out where the nearest NICU is and how transfers work","Pack the bags, under Tools","Cook double and freeze portions for the first week home","Decide about cord blood, if you want it","Learn the signs of early labour"] },
+      you:["A last burst of freedom. Nesting, fixing things, finally sorting the paperwork and the will. Your first chance to do something for the baby."],
+      todo:["Register at the hospital","Choose the baby's doctor","Plan how you get to the hospital at any hour, with a backup","Ask whether the hospital has a newborn intensive care unit, and what happens if the baby needs one","Pack the bags, under Tools","Cook double and freeze portions for the first week home","Put the doctor's and the hospital's numbers in both your phones","Learn the signs of early labour"] },
     { n:9, w:[36,40], title:"Dear, it's time", baby:"Gains about 110 to 230 g a week, ending around 2.7 to 4 kg and 50 cm. From 37 weeks the baby is no longer premature.",
       her:["The baby drops lower, so breathing eases but sleep gets worse.","More dependent on you, impatient with “any news?” questions, nesting."],
       babyPts:["Visits usually weekly. Doctors usually start tests if she passes about 41 weeks."],
@@ -998,13 +1121,13 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     ["Confusion","Month 9","Expected to be strong just when you feel least in control."],
     ["Pushed out, no instant bond","After the birth","Nearly every father feels pushed out at some point, and a quarter to 40 percent of parents feel no instant bond. Hands-on care fixes both within about two months."]
   ];
-  var INVOLVE = ["Talk about the pregnancy with her, often","Hear the heartbeat","Feel the baby move","Go to a class","Buy something for the baby"];
+  var INVOLVE = ["Talk about the pregnancy with her, often","Hear the heartbeat","Feel the baby move","Go to a class, if the hospital runs one","Buy something for the baby"];
   var QUESTIONS = [
     ["What are the danger signs, in one place?","The most important gap in the book. Ask for the hospital's own call-now and go-now lists for pregnancy, for her recovery after the birth, and for the newborn."],
     ["Will I be allowed in the delivery room, and in theatre for a C-section?","The book assumes yes. Hospitals here may differ, and theatres often have stricter rules. It decides how much of the labour lesson applies."],
-    ["What pain relief is on offer, and is an anaesthetist on call?","The book's options assume one is. It may depend on the hospital, and on whether the birth is in Malé."],
-    ["How do we get to the hospital, and where is the nearest NICU?","On an island the transport plan needs a boat or flight, a lead time, and possibly a plan to stay near the hospital in the last weeks. Ask how transfers are handled."],
-    ["What paternity leave applies, and how will my work be covered?","The book's leave chapter is US law. Check the Employment Act, then plan the cover."],
+    ["What pain relief is on offer, and is an anaesthetist on call?","The book's options assume one is. Ask what the hospital offers at night and at weekends."],
+    ["How do we get to the hospital, and where is the nearest NICU?","A short trip, so plan it for 2 am: who drives, the backup, and which entrance. Ask whether the hospital has a newborn intensive care unit and what happens if the baby needs one."],
+    ["What paternity leave applies, and how will my work be covered?","The book's leave chapter is US law and does not apply here. Check what applies to you, then plan the cover."],
     ["Have we both been screened for thalassaemia?","Common in the Maldives. If both parents are carriers, the baby can be affected."],
     ["Which local fish are safe for her to eat?","The book's mercury list is American. Ask about the tuna species and reef fish eaten here."],
     ["Will and guardianship","Inheritance follows Islamic law, which fixes shares in ways a US-style will cannot override. Get local legal advice."],
@@ -1015,7 +1138,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     her:["Her own clothes to go home in, loose","Nightwear that opens at the front","Toiletries, lip balm, hair ties","Nursing bra and pads","Big comfortable underwear and maternity pads","Slippers, warm socks","Phone, charger, headphones","Snacks and drinks she likes","Pillow from home"],
     baby:["Two or three babygrows and vests","Hat, socks, a light blanket","Newborn nappies, wipes, cotton wool","Muslin cloths","A going-home outfit","Car seat fitted in advance, if you are driving home"],
     you:["Snacks and water for you","Charger and a power bank","Change of clothes, toothbrush","Something for back rubs, two tennis balls in a sock","Notebook and pen for timing and questions","Cash and cards","Swimwear or shorts if you may be in a shower or pool with her"],
-    papers:["Her hospital registration and antenatal notes","ID for both of you","Birth preferences, one page","The doctor's and hospital's numbers written down","The transport plan and the backup, including the boat or flight","List of people to call, in order","If staying near the hospital: a bag for several days and somewhere booked"]
+    papers:["Her hospital registration and antenatal notes","ID for both of you","Birth preferences, one page","The doctor's and hospital's numbers written down","The transport plan and the backup","List of people to call, in order","The list of medicines she takes, from the Log"]
   };
   var CHECKIN = [
     ["Short-tempered or irritable more than usual","irritable"],
@@ -1029,12 +1152,11 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     return [
       { w:6, label:"First scan window opens", sub:"6 to 8 weeks, if the doctor orders one" },
       { w:9, label:"NIPT available from here", sub:"Cell-free DNA blood test, 9 to 10 weeks" },
-      { w:10, label:"End of the main organ-development window", sub:"Folic acid, no alcohol, no unchecked medicines until here" },
+      { w:10, label:"End of the main organ-development window", sub:"Folic acid and no unchecked medicines until here" },
       { w:11, label:"Combined screen window", sub:"Nuchal scan and bloods, 11 to 14 weeks" },
       { w:13, label:"End of the first trimester", sub:"Nausea usually eases. The usual time to tell people" },
       { w:18, label:"She feels the baby move", sub:"Also the detailed anatomy scan, 18 to 22 weeks" },
       { w:28, label:"Third trimester", sub:"Classes, names, the pain relief talk" },
-      { w:34, label:"Decide about cord blood by here", sub:"If you want it" },
       { w:37, label:"Full term", sub:"From here the baby is no longer premature" },
       { w:40, label:"Due date", sub:"About one baby in twenty arrives on the day" },
       { w:41, label:"Tests usually start", sub:"If she passes about 41 weeks" }
@@ -1109,7 +1231,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     var q = (el("lib-search").value||"").trim().toLowerCase();
     var list = READS.filter(function(r){ return (libTopic==="all"||r.topic===libTopic) && (!q || (r.title+" "+r.text).toLowerCase().indexOf(q)>=0); });
     var reads = store.get("reads", {});
-    el("lib-summary").textContent = list.length+" of "+READS.length+" reads"+(q?" matching “"+q+"”":"")+". "+Object.keys(reads).length+" read so far.";
+    el("lib-summary").textContent = list.length+" of "+READS.length+" reads"+(q?" matching “"+q+"”":"")+". "+READS.filter(function(r){ return reads[r.id]; }).length+" read so far.";
     el("lib-list").innerHTML = list.map(readItemHTML).join("") || '<p class="small muted">Nothing matches.</p>';
     bindReadToggles(el("lib-list"));
   }
@@ -1126,7 +1248,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
   function renderLearnProgress(){
     var done = store.get("lessons", {}), n = LESSON_NAMES.filter(function(k){ return done[k]; }).length;
     var reads = store.get("reads", {});
-    el("learn-progress").textContent = n+" of 6 lessons read. "+Object.keys(reads).length+" of "+READS.length+" reads done.";
+    el("learn-progress").textContent = n+" of 6 lessons read. "+READS.filter(function(r){ return reads[r.id]; }).length+" of "+READS.length+" reads done.";
     document.querySelectorAll("[data-done]").forEach(function(s){ s.textContent = done[s.dataset.done] ? "Read" : ""; });
     document.querySelectorAll(".lesson-done").forEach(function(b){ var k=b.dataset.lesson, i=LESSON_NAMES.indexOf(k)+1; b.textContent = done[k] ? "Lesson "+i+" read" : "Mark lesson "+i+" as read"; b.setAttribute("aria-pressed", String(!!done[k])); });
   }
@@ -1235,6 +1357,105 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     el("doc-text").value=txt; el("doc-text").hidden=false;
     try { navigator.clipboard.writeText(txt).then(function(){ el("doc-msg").textContent="Copied."; }, function(){ el("doc-msg").textContent="Select the text and copy it."; }); } catch(e){ el("doc-msg").textContent="Select the text and copy it."; }
   });
+
+  // ---------- medicines and vitamins ----------
+  // father-meds: { list:[{id, n, dose, when, note, off}], log:{ "YYYY-MM-DD":[id, ...] } }
+  function meds(){ var m = store.get("father-meds", null); if (!m || typeof m !== "object") m = {}; if (!Array.isArray(m.list)) m.list = []; if (!m.log || typeof m.log !== "object") m.log = {}; return m; }
+  function medLine(x){ return [x.dose, x.when].filter(Boolean).join(", "); }
+  function renderMeds(){
+    var m = meds(), k = iso(today), took = m.log[k] || [], act = m.list.filter(function(x){ return !x.off; }), off = m.list.filter(function(x){ return x.off; });
+    el("med-count").textContent = act.length ? act.filter(function(x){ return took.indexOf(x.id) >= 0; }).length+" of "+act.length : "";
+    el("med-list").innerHTML = act.length ? act.map(function(x){
+      return '<div class="med"><input type="checkbox" class="tick" data-id="'+esc(x.id)+'"'+(took.indexOf(x.id)>=0?' checked':'')+' aria-label="'+esc(x.n)+' taken today"><div class="t"><b>'+esc(x.n)+'</b>'+(medLine(x)?'<small>'+esc(medLine(x))+'</small>':'')+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</div><div class="acts"><button type="button" class="linkbtn stop" data-id="'+esc(x.id)+'">Stop</button></div></div>';
+    }).join("") : '<p class="small muted">Nothing listed yet. Add what she takes, copied from the pack or the prescription.</p>';
+    el("med-off-fold").hidden = !off.length; el("med-off-title").textContent = "Stopped ("+off.length+")";
+    el("med-off-list").innerHTML = off.map(function(x){
+      return '<div class="med off"><span></span><div class="t"><b>'+esc(x.n)+'</b>'+(medLine(x)?'<small>'+esc(medLine(x))+'</small>':'')+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</div><div class="acts"><button type="button" class="linkbtn restart" data-id="'+esc(x.id)+'">Restart</button><button type="button" class="x" data-id="'+esc(x.id)+'" aria-label="Remove">×</button></div></div>';
+    }).join("");
+    function find(mm, id){ return mm.list.filter(function(x){ return x.id === id; })[0]; }
+    el("med-list").querySelectorAll(".tick").forEach(function(c){ c.addEventListener("change", function(){ var mm = meds(), t = mm.log[k] || [], i = t.indexOf(c.dataset.id); if (c.checked && i < 0) t.push(c.dataset.id); if (!c.checked && i >= 0) t.splice(i,1); mm.log[k] = t; store.set("father-meds", mm); renderMeds(); renderHubs(); }); });
+    el("med-list").querySelectorAll(".stop").forEach(function(b){ b.addEventListener("click", function(){ var mm = meds(), x = find(mm, b.dataset.id); if (!x) return; x.off = true; store.set("father-meds", mm); renderMeds(); }); });
+    el("med-off-list").querySelectorAll(".restart").forEach(function(b){ b.addEventListener("click", function(){ var mm = meds(), x = find(mm, b.dataset.id); if (!x) return; x.off = false; store.set("father-meds", mm); renderMeds(); }); });
+    el("med-off-list").querySelectorAll(".x").forEach(function(b){ b.addEventListener("click", function(){ var mm = meds(), x = find(mm, b.dataset.id); if (!x) return; ask("Remove “"+x.n+"” from the list for good?", "Remove", "Keep it").then(function(ok){ if (!ok) return; var m2 = meds(); m2.list = m2.list.filter(function(y){ return y.id !== b.dataset.id; }); store.set("father-meds", m2); renderMeds(); }); }); });
+  }
+  el("med-add").addEventListener("click", function(){
+    var n = el("med-name").value.trim(); if (!n) return;
+    var m = meds(); m.list.push({ id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), n:n, dose:el("med-dose").value.trim(), when:el("med-when").value.trim(), note:el("med-note").value.trim(), off:false });
+    store.set("father-meds", m); ["med-name","med-dose","med-when","med-note"].forEach(function(i){ el(i).value = ""; }); renderMeds();
+  });
+  el("med-copy").addEventListener("click", function(){
+    var act = meds().list.filter(function(x){ return !x.off; });
+    var txt = "Medicines and vitamins, "+fmtY(today)+"\n"+(act.length ? act.map(function(x){ return "- "+x.n+(medLine(x)?": "+medLine(x):"")+(x.note?" ("+x.note+")":""); }).join("\n") : "None listed.");
+    el("med-text").value = txt; el("med-text").hidden = false;
+    try { navigator.clipboard.writeText(txt).then(function(){ el("med-msg").textContent="Copied."; }, function(){ el("med-msg").textContent="Select the text and copy it."; }); } catch(e){ el("med-msg").textContent="Select the text and copy it."; }
+  });
+
+  // ---------- movement ----------
+  // father-moves: [{d, a, m, f, n}] date, activity, minutes, how it felt (1 to 3), note
+  var MOVE_ACTS = ["Walk","Swim","Stretch or yoga","Other"], MOVE_FEEL = {1:"easy", 2:"fine", 3:"hard"}, mvAct = "Walk", mvFeel = 0;
+  function moves(){ var v = store.get("father-moves", []); return Array.isArray(v) ? v : []; }
+  function weekOf(d){ return addDays(d, -d.getDay()); } // Sunday, the same week the her-day strip shows
+  function weekMinutes(){ var from = iso(weekOf(today)), to = iso(addDays(weekOf(today), 6)); return moves().reduce(function(t,x){ return x.d >= from && x.d <= to ? t+(x.m||0) : t; }, 0); }
+  function renderMoves(){
+    var wk = weekMinutes(), list = moves().map(function(x,i){ return {x:x,i:i}; }).sort(function(a,b){ return a.x.d < b.x.d ? 1 : a.x.d > b.x.d ? -1 : b.i-a.i; });
+    el("mv-total").textContent = wk+" min"; el("mv-bar").style.width = Math.min(100, Math.round(wk/150*100))+"%";
+    el("mv-line").textContent = wk >= 150 ? "Past 150 minutes this week." : wk ? (150-wk)+" minutes short of 150 this week. Regular beats heroic." : "Nothing logged this week yet. A walk together counts.";
+    el("mv-acts").innerHTML = MOVE_ACTS.map(function(a){ return '<button type="button" class="chip" data-a="'+a+'" aria-pressed="'+(a===mvAct)+'">'+a+'</button>'; }).join("");
+    el("mv-acts").querySelectorAll(".chip").forEach(function(b){ b.addEventListener("click", function(){ mvAct = b.dataset.a; renderMoves(); }); });
+    el("mv-feel").querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(parseInt(b.dataset.v,10)===mvFeel)); });
+    if (!el("mv-date").value) el("mv-date").value = iso(today);
+    el("mv-list").innerHTML = list.length ? list.slice(0,40).map(function(o){ var x = o.x, d = parse(x.d);
+      return '<div class="mv"><div class="d">'+fmt(d)+'</div><div><div style="font-weight:600">'+esc(x.a)+', '+(x.m||0)+' min'+(x.f?' · '+MOVE_FEEL[x.f]:'')+'</div>'+(x.n?'<small>'+esc(x.n)+'</small>':'')+'</div><button type="button" class="x" data-i="'+o.i+'" aria-label="Remove">×</button></div>';
+    }).join("") : '<p class="small muted">No sessions yet.</p>';
+    el("mv-list").querySelectorAll(".x").forEach(function(b){ b.addEventListener("click", function(){ ask("Remove this session?", "Remove", "Keep it").then(function(ok){ if (!ok) return; var l = moves(); l.splice(parseInt(b.dataset.i,10),1); store.set("father-moves", l); renderMoves(); renderHubs(); }); }); });
+    var box = el("mv-reads"); if (!box.dataset.done){ box.dataset.done = "1"; box.innerHTML = ["keep-moving","train-together","not-do"].map(function(id){ var r = READS.filter(function(y){ return y.id===id; })[0]; return r ? readItemHTML(r) : ""; }).join(""); bindReadToggles(box); }
+  }
+  el("mv-feel").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ var v = parseInt(b.dataset.v,10); mvFeel = mvFeel===v ? 0 : v; renderMoves(); }); });
+  el("mv-add").addEventListener("click", function(){
+    var d = el("mv-date").value, m = parseInt(el("mv-min").value, 10); if (!d || !(m > 0) || m > 600){ el("mv-min").value = ""; el("mv-min").focus(); return; }
+    var l = moves(), e = { d:d, a:mvAct, m:m }; if (mvFeel) e.f = mvFeel; var n = el("mv-note").value.trim(); if (n) e.n = n;
+    l.push(e); store.set("father-moves", l); el("mv-min").value = ""; el("mv-note").value = ""; mvFeel = 0; renderMoves(); renderHubs();
+  });
+
+  // ---------- notes ----------
+  // father-notes: [{t, d, x}] time saved (also the id), date, text
+  var noteEdit = null;
+  function notes(){ var v = store.get("father-notes", []); return Array.isArray(v) ? v : []; }
+  function renderNotes(){
+    var all = notes().slice().sort(function(a,b){ return b.t-a.t; }), q = (el("note-q").value||"").trim().toLowerCase();
+    el("note-q").hidden = all.length < 6;
+    var list = q ? all.filter(function(n){ return n.x.toLowerCase().indexOf(q) >= 0; }) : all;
+    el("note-list").innerHTML = list.length ? list.map(function(n){
+      var d = parse(n.d), head = '<div class="meta"><span>'+DOW[d.getDay()].slice(0,3)+' '+fmtY(d)+'</span><span><button type="button" class="linkbtn edit" data-t="'+n.t+'">'+(noteEdit===n.t?"Done":"Edit")+'</button><button type="button" class="x" data-t="'+n.t+'" aria-label="Remove">×</button></span></div>';
+      return '<div class="note">'+head+(noteEdit===n.t ? '<textarea data-t="'+n.t+'" style="min-height:96px" aria-label="Edit note">'+esc(n.x)+'</textarea>' : '<p>'+esc(n.x)+'</p>')+'</div>';
+    }).join("") : '<p class="small muted">'+(q ? "Nothing matches." : "No notes yet.")+'</p>';
+    el("note-list").querySelectorAll(".edit").forEach(function(b){ b.addEventListener("click", function(){ var t = parseInt(b.dataset.t,10); noteEdit = noteEdit===t ? null : t; renderNotes(); }); });
+    el("note-list").querySelectorAll("textarea").forEach(function(a){ a.addEventListener("input", function(){ var l = notes(), t = parseInt(a.dataset.t,10); l.forEach(function(n){ if (n.t===t) n.x = a.value; }); store.set("father-notes", l); }); });
+    el("note-list").querySelectorAll(".x").forEach(function(b){ b.addEventListener("click", function(){ ask("Remove this note?", "Remove", "Keep it").then(function(ok){ if (!ok) return; var t = parseInt(b.dataset.t,10); store.set("father-notes", notes().filter(function(n){ return n.t !== t; })); renderNotes(); renderHubs(); }); }); });
+  }
+  el("note-add").addEventListener("click", function(){
+    var x = el("note-text").value.trim(); if (!x) return;
+    var l = notes(), t = Date.now(); while (l.some(function(n){ return n.t === t; })) t++; l.push({ t:t, d:iso(today), x:x }); store.set("father-notes", l);
+    el("note-text").value = ""; el("note-msg").textContent = "Saved."; setTimeout(function(){ el("note-msg").textContent = ""; }, 2000); renderNotes(); renderHubs();
+  });
+  el("note-q").addEventListener("input", renderNotes);
+
+  // ---------- appearance: colours and heading typeface, kept on this phone ----------
+  function look(){ var l = store.get("father-look", null); if (!l || typeof l !== "object") l = {}; return { c: ["sand","sea","blossom"].indexOf(l.c) >= 0 ? l.c : "sand", f: ["clean","serif","rounded"].indexOf(l.f) >= 0 ? l.f : "clean" }; }
+  function applyLook(){
+    var l = look(), r = document.documentElement;
+    if (l.c === "sand") r.removeAttribute("data-look"); else r.setAttribute("data-look", l.c);
+    if (l.f === "clean") r.removeAttribute("data-font"); else r.setAttribute("data-font", l.f);
+    el("look-c").querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.v===l.c)); });
+    el("look-f").querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.v===l.f)); });
+    // The installed app paints the status bar from this tag.
+    var bg = getComputedStyle(r).getPropertyValue("--bg").trim();
+    if (bg) document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.setAttribute("content", bg); });
+  }
+  el("look-c").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ var l = look(); l.c = b.dataset.v; store.set("father-look", l); applyLook(); }); });
+  el("look-f").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ var l = look(); l.f = b.dataset.v; store.set("father-look", l); applyLook(); }); });
+  try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyLook); } catch(e){}
+  applyLook();
 
   // ---------- photos ----------
   function photos(){ return store.get("photos", []); }
@@ -1355,9 +1576,16 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
   }
   function applyRemote(remote){
     syncApplying = true;
-    try { SYNC_KEYS.forEach(function(k){ if (remote.data[k] !== undefined) store.set(k, remote.data[k]); else try { localStorage.removeItem(k); } catch(e){} }); } finally { syncApplying = false; }
-    syncStamp = remote._t; try { localStorage.setItem("father-synct", String(syncStamp)); } catch(e){}
-    sync.last = Date.now(); syncSave(); syncMsg("Newer data came from the cloud. Reloading."); setTimeout(function(){ location.reload(); }, 600);
+    var kept = false;
+    try { SYNC_KEYS.forEach(function(k){
+      if (remote.data[k] !== undefined) store.set(k, remote.data[k]);
+      else if (SYNC_ADDED.indexOf(k) >= 0){ if (store.get(k, null) !== null) kept = true; }
+      else try { localStorage.removeItem(k); } catch(e){}
+    }); } finally { syncApplying = false; }
+    syncStamp = kept ? Math.max(Date.now(), remote._t + 1) : remote._t; try { localStorage.setItem("father-synct", String(syncStamp)); } catch(e){}
+    sync.last = Date.now(); syncSave(); syncMsg("Newer data came from the cloud. Reloading.");
+    var reload = function(){ setTimeout(function(){ location.reload(); }, 600); };
+    if (kept) push().then(reload, reload); else reload();
   }
   function pull(manual, enabling){
     if (!syncOn()) return Promise.resolve(); syncLastPull = Date.now(); if (manual) syncMsg("Checking the cloud.");
@@ -1397,7 +1625,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
   var BACK_LABEL = { lesson:"Lessons", tool:"Tools", log:"Log" };
   var PANE_TITLES = { "lesson-feelings":"Your feelings, month by month", "lesson-her":"Looking after her", "lesson-food":"Food and nutrition", "lesson-labour":"Labour and birth", "lesson-prep":"Preparing for after the birth", "lesson-home":"The first weeks home", "lesson-library":"The whole library",
     "tool-kicks":"Kick counter", "tool-contractions":"Contraction timer", "tool-names":"Ten names each", "tool-bag":"Hospital bag",
-    "log-her":"Her day", "log-you":"Your weekly check-in", "log-appts":"Appointments", "log-photos":"Bump photos", "log-ask":"Ask the doctor" };
+    "log-her":"Her day", "log-you":"Your weekly check-in", "log-appts":"Appointments", "log-photos":"Bump photos", "log-ask":"Ask the doctor", "log-meds":"Medicines and vitamins", "log-moves":"Movement", "log-notes":"Notes" };
   function showHub(prefix){
     document.querySelectorAll("."+prefix+"-pane").forEach(function(p){ p.classList.add("hidden"); });
     el(prefix+"-hub").classList.remove("hidden"); renderHubs(); window.scrollTo(0,0);
@@ -1407,6 +1635,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     el(prefix+"-hub").classList.add("hidden");
     if (storeKey) store.set(storeKey, name);
     if (prefix==="log" && name==="her") renderHerDay(); if (prefix==="log" && name==="you") renderCheckin();
+    if (prefix==="log" && name==="meds") renderMeds(); if (prefix==="log" && name==="moves") renderMoves(); if (prefix==="log" && name==="notes") renderNotes();
     if (prefix==="tool" && name==="names") renderNames(); if (prefix==="tool" && name==="kicks") renderKicks(); if (prefix==="tool" && name==="contractions") renderCons();
     window.scrollTo(0,0);
   }
@@ -1462,6 +1691,10 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
     var ph = photos(); el("st-photos").textContent = ph.length ? ph.length+(ph.length===1?" photo":" photos") : "None yet";
     var ans = store.get("answers", {}), an = Object.keys(ans).filter(function(k){ return String(ans[k]||"").trim(); }).length;
     el("st-ask").textContent = an+" of "+QUESTIONS.length+" answered";
+    var md = meds(), act = md.list.filter(function(x){ return !x.off; }), took = (md.log[iso(today)]||[]).filter(function(id){ return act.some(function(x){ return x.id===id; }); }).length;
+    el("st-meds").textContent = act.length ? took+" of "+act.length+" taken today" : "Add what she takes";
+    var wk = weekMinutes(); el("st-moves").textContent = wk ? wk+" minutes this week" : "Nothing this week";
+    var nt = store.get("father-notes", []); el("st-notes").textContent = nt.length ? nt.length+(nt.length===1?" note":" notes") : "Write the first one";
     el("lib-count").textContent = READS.length+" reads, by topic or search";
   }
 
@@ -1553,7 +1786,7 @@ nav.tabs button[aria-current="page"]{color:var(--rose-deep);background:var(--blu
   el("read-next").addEventListener("click", function(){ pinned = null; readOffset++; reRead(); });
   el("read-more").addEventListener("click", function(){ el("read-body").classList.toggle("clamp"); reRead(); });
   el("due-save").addEventListener("click", function(){ var v = el("due-input").value; if (!v) return; lmp = addDays(parse(v),-280); store.set("lmp", iso(lmp)); selMonth = null; pinned = null; render(); el("due-msg").textContent = "Saved. Every date now counts from a due date of "+fmtY(parse(v))+"."; });
-  el("due-reset").addEventListener("click", function(){ lmp = parse(DEFAULT_LMP); store.set("lmp", DEFAULT_LMP); selMonth = null; pinned = null; render(); el("due-msg").textContent = "Reset to the date counted from her last period."; });
+  el("due-reset").addEventListener("click", function(){ lmp = parse(DEFAULT_LMP); store.set("lmp", DEFAULT_LMP); selMonth = null; pinned = null; render(); el("due-msg").textContent = "Reset to 15 June 2027, the date from the first scan."; });
 
   render(); renderLessonReads(); buildChips(); renderLearnProgress(); renderCheckin(); renderKicks(); renderCons(); renderNames(); bindGotos();
   var hash = (location.hash||"").replace("#","");
