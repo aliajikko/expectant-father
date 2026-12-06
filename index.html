@@ -676,7 +676,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     </div>
 
     <div id="lesson-home" class="stack lesson-pane hidden">
-      <div class="callout soft">Roughly mid June to late July 2027. The book gives no list of newborn danger signs and none for her recovery, such as heavy bleeding, fever or wound problems. Get that list from the hospital before you leave it.</div>
+      <div class="callout soft">Roughly early June to mid July 2027. The book gives no list of newborn danger signs and none for her recovery, such as heavy bleeding, fever or wound problems. Get that list from the hospital before you leave it.</div>
       <div class="tint blush stack">
         <h3>Her recovery</h3>
         <ul>
@@ -987,7 +987,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
 
     <div class="card stack">
       <h3>Due date</h3>
-      <p class="small muted">Set from the first scan. If the doctor gives a different date, enter it and everything here shifts to match.</p>
+      <p class="small muted">Set from the dating scan of 6 December. If the doctor gives a different date, enter it and everything here shifts to match.</p>
       <div class="duedate">
         <input type="date" id="due-input" aria-label="Due date">
         <button type="button" class="btn small" id="due-save">Save</button>
@@ -1032,7 +1032,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     <div class="card stack">
       <h3>About</h3>
       <p class="small muted">Built from Brott and Ash Rudick, <em>The Expectant Father</em>, 5th edition, as summarised in the vault. Strong on the father's side, written for the United States, and loose with some figures. The most clearly US-only material has been taken out, and where the book is wrong or dated, that is marked. The weekly line about the baby comes from the NHS week-by-week guide. None of this replaces her doctor.</p>
-      <p class="small muted">Version 9, November 2026.</p>
+      <p class="small muted">Version 10, December 2026.</p>
     </div>
   </section>
 </div>
@@ -1057,7 +1057,12 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
 <script src="reads.js"></script>
 <script>
 (function(){
-  var DEFAULT_LMP = "2026-09-08"; // due 15 June 2027, the date the first scan gives
+  var DEFAULT_LMP = "2026-09-01"; // due 8 June 2027, the corrected date from the dating scan of 6 December 2026
+  // Dates the app used before. A stored value equal to one of these was never a date he chose, so it follows the current one.
+  // If he saves a date himself, even one of these, it is kept: the flag below is set on Save and cleared on Reset.
+  var OLD_LMPS = ["2026-09-06","2026-09-08"];
+  function ownDue(){ try { return localStorage.getItem("father-due-own") === "1"; } catch(e){ return false; } }
+  function startLmp(){ var v = store.get("lmp", DEFAULT_LMP); return (!ownDue() && OLD_LMPS.indexOf(v) >= 0) ? DEFAULT_LMP : v; }
   // The look is fixed for the life of the page by the small script in the head. Changing it in Settings reloads.
   var LOOK = document.documentElement.getAttribute("data-look") === "sand" ? "sand" : "hatchery";
   document.documentElement.setAttribute("data-look", LOOK);
@@ -1081,7 +1086,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
     document.querySelectorAll("img.mama").forEach(function(i){ i.src = "raptor-mama.webp"; i.hidden = false; });
     var mi = document.getElementById("mama-intro"); if (mi) mi.hidden = false;
   })();
-  var KEYS = ["lmp","checks","reads","lessons","appts","answers","herday","checkins","kicks","contractions","names","photos","father-meds","father-moves","father-notes","father-visits","father-sos","father-look","screen","lesson","tool","log"];
+  var KEYS = ["lmp","checks","reads","lessons","appts","answers","herday","checkins","kicks","contractions","names","photos","father-meds","father-moves","father-notes","father-visits","father-sos","father-look","father-due-own","screen","lesson","tool","log"];
   var store = {
     get: function(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
     // Returns false when the phone refused the write. A full store is the one case worth telling the user about.
@@ -1107,7 +1112,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
   function mmss(ms){ var s=Math.round(ms/1000); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
   function hhmm(t){ var d=new Date(t); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
 
-  var lmp = parse(store.get("lmp", DEFAULT_LMP));
+  var lmp = parse(startLmp());
   var today = new Date(); today.setHours(0,0,0,0);
   var READS = (window.READS || []);
 
@@ -2013,8 +2018,8 @@ nav.tabs button[aria-current="page"]{color:var(--accent-deep);background:var(--b
   el("read-done").addEventListener("click", function(){ var r = store.get("reads",{}), k = el("read-done").dataset.key; if (r[k]) delete r[k]; else r[k] = true; store.set("reads", r); reRead(); renderLearnProgress(); });
   el("read-next").addEventListener("click", function(){ pinned = null; readOffset++; reRead(); });
   el("read-more").addEventListener("click", function(){ el("read-body").classList.toggle("clamp"); reRead(); });
-  el("due-save").addEventListener("click", function(){ var v = el("due-input").value; if (!v) return; lmp = addDays(parse(v),-280); store.set("lmp", iso(lmp)); selMonth = null; pinned = null; render(); el("due-msg").textContent = "Saved. Every date now counts from a due date of "+fmtY(parse(v))+"."; });
-  el("due-reset").addEventListener("click", function(){ lmp = parse(DEFAULT_LMP); store.set("lmp", DEFAULT_LMP); selMonth = null; pinned = null; render(); el("due-msg").textContent = "Reset to 15 June 2027, the date from the first scan."; });
+  el("due-save").addEventListener("click", function(){ var v = el("due-input").value; if (!v) return; lmp = addDays(parse(v),-280); store.set("lmp", iso(lmp)); try { localStorage.setItem("father-due-own", "1"); } catch(e){} selMonth = null; pinned = null; render(); el("due-msg").textContent = "Saved. Every date now counts from a due date of "+fmtY(parse(v))+"."; });
+  el("due-reset").addEventListener("click", function(){ lmp = parse(DEFAULT_LMP); store.set("lmp", DEFAULT_LMP); try { localStorage.removeItem("father-due-own"); } catch(e){} selMonth = null; pinned = null; render(); el("due-msg").textContent = "Reset to 8 June 2027, the date from the dating scan."; });
 
   render(); renderLessonReads(); buildChips(); renderLearnProgress(); renderCheckin(); renderKicks(); renderCons(); renderNames(); bindGotos();
   var hash = (location.hash||"").replace("#","");
